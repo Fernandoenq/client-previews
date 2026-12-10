@@ -1,0 +1,1316 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>Mkt Pra ti — Vídeos 2D e 3D, Design e Jornalismo por Ariane Pratti | São Paulo</title>
+  <meta name="description" content="Produção de vídeos animados 2D e 3D com sincronia labial, marketing de conteúdo, design editorial e tradução pela jornalista e professora Ariane Pratti. Av. Paulista, 575 — São Paulo. Emissão de NF.">
+  <meta name="theme-color" content="#7A1232">
+
+  <!-- Open Graph / WhatsApp Preview Card -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Mkt Pra ti — Vídeos 2D/3D, Conteúdo & Jornalismo por Ariane Pratti">
+  <meta property="og:description" content="Comerciais animados com sincronia labial, design em Canva Pro, tradução e comunicação especializada desde 1998. Av. Paulista, 575 — SP. Emitimos NF.">
+  <meta property="og:image" content="https://fernandoenq.github.io/client-previews/mkt-pra-ti/assets/og-preview.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://fernandoenq.github.io/client-previews/mkt-pra-ti/assets/og-preview.jpg">
+
+  <!-- Editorial Journalism Serif + Clean Studio Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-main: #FAF7F5;
+      --bg-alt: #F1EBE7;
+      --bg-card: #FFFFFF;
+      --bg-dark: #180B10;
+      --bg-dark-card: #241119;
+      --ink: #1C1215;
+      --muted: #5A484E;
+      --ink-on-dark: #F7F1F3;
+      --muted-on-dark: #C6B3BA;
+      --accent: #7A1232;
+      --accent-hover: #5E0C25;
+      --accent-soft: #F5E6EB;
+      --line: rgba(28, 18, 21, 0.12);
+      --line-dark: rgba(247, 241, 243, 0.14);
+      --font-serif: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --wrap: 1200px;
+      --nav-h: 72px;
+      --r-sm: 6px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); }
+    section[id] { scroll-margin-top: calc(var(--nav-h) + 16px); }
+    body {
+      background: var(--bg-main);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      z-index: 200;
+      background: var(--accent);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: var(--r-sm);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .skip-link:focus { left: 16px; }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--wrap);
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    /* Discrete Preview Homologation Banner */
+    .preview-notice {
+      background: #230F17;
+      color: #F3E9EC;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-size: 13px;
+      line-height: 1.4;
+    }
+    .preview-notice__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+    .preview-notice__text {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .preview-notice__badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 4px;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 600;
+      font-size: 12px;
+    }
+    .preview-notice__actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+    .preview-notice__link {
+      color: #F8D3DF;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      white-space: nowrap;
+    }
+    .preview-notice__close {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #F3E9EC;
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 15px;
+      line-height: 1;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    /* Fixed / Sticky Opaque Header */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      height: var(--nav-h);
+      background: var(--bg-main);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+    }
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand__mark {
+      width: 38px;
+      height: 38px;
+      border-radius: var(--r-sm);
+      background: var(--accent);
+      color: #fff;
+      font-family: var(--font-serif);
+      font-weight: 600;
+      font-size: 19px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand__text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+    .brand__name {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .brand__sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav__links a {
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      padding: 6px 0;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .nav__links a:hover,
+    .nav__links a:focus-visible {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Unified Button Pair (One Strict System) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 46px;
+      padding: 0 22px;
+      border-radius: var(--r-sm);
+      font-family: var(--font-sans);
+      font-size: 15.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .btn--primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn--primary:hover { background: var(--accent-hover); }
+    .btn--secondary {
+      background: transparent;
+      color: var(--ink);
+      border-color: rgba(28, 18, 21, 0.26);
+    }
+    .btn--secondary:hover {
+      background: var(--bg-alt);
+      border-color: var(--ink);
+    }
+    .btn--sm {
+      min-height: 42px;
+      padding: 0 18px;
+      font-size: 14.5px;
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 64px 0 72px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero__grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 56px;
+      align-items: center;
+    }
+    .hero__grid > *,
+    .cases-grid > *,
+    .services-grid > *,
+    .story-grid > *,
+    .contact-grid > * {
+      min-width: 0;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .eyebrow__dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(2.15rem, 3.8vw, 3.35rem);
+      font-weight: 600;
+      line-height: 1.11;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+    .hero__lead {
+      font-size: 17.5px;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 58ch;
+      margin-bottom: 30px;
+    }
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 38px;
+    }
+    .facts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding-top: 26px;
+      border-top: 1px solid var(--line);
+    }
+    .fact__val {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .fact__label {
+      font-size: 13.5px;
+      line-height: 1.4;
+      color: var(--muted);
+    }
+
+    .hero__portrait-card {
+      background: var(--bg-alt);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      overflow: hidden;
+    }
+    .hero__photo-wrap {
+      aspect-ratio: 4 / 4.15;
+      overflow: hidden;
+      background: #231519;
+    }
+    .hero__photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 18%;
+    }
+    .hero__bio-strip {
+      padding: 20px 24px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--line);
+    }
+    .hero__bio-name {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .hero__bio-role {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Standard Section Scaffold */
+    .section {
+      padding: 88px 0;
+    }
+    .section--alt {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .section--dark {
+      background: var(--bg-dark);
+      color: var(--ink-on-dark);
+    }
+    .section__head {
+      max-width: 720px;
+      margin-bottom: 48px;
+    }
+    .section__head h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 2.9vw, 2.55rem);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .section__head p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .section--dark .section__head p {
+      color: var(--muted-on-dark);
+    }
+
+    /* Section 2: Interactive Video Showreel (Dark Editorial Band) */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .case-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--line-dark);
+      border-radius: var(--r-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .case-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(247, 241, 243, 0.36);
+    }
+    .case-card__trigger {
+      position: relative;
+      display: block;
+      width: 100%;
+      border: 0;
+      padding: 0;
+      background: #0f070a;
+      cursor: pointer;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      text-align: left;
+    }
+    .case-card__trigger img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.28s ease, opacity 0.2s ease;
+    }
+    .case-card:hover .case-card__trigger img {
+      transform: scale(1.03);
+    }
+    .case-card__play {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: var(--r-sm);
+      background: rgba(24, 11, 16, 0.9);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+    .case-card__play svg {
+      width: 15px;
+      height: 15px;
+      fill: currentColor;
+    }
+    .case-card__body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .case-card__tag {
+      font-size: 13px;
+      font-weight: 600;
+      color: #F0A3BA;
+      margin-bottom: 8px;
+    }
+    .case-card__title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--ink-on-dark);
+      margin-bottom: 10px;
+    }
+    .case-card__desc {
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--muted-on-dark);
+    }
+    .showreel-foot {
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line-dark);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 15px;
+      color: var(--muted-on-dark);
+    }
+    .showreel-foot a {
+      color: #fff;
+      font-weight: 600;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Section 3: Services 2x2 Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-md);
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .service-card__num {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .service-card h3 {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+    .service-card p {
+      font-size: 16px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+    .service-card__deliverables {
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* Section 4: Editorial Trajectory & Authority */
+    .story-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .story-lead p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+    .credential-note {
+      margin-top: 28px;
+      padding: 22px 24px;
+      background: var(--bg-card);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 var(--r-sm) var(--r-sm) 0;
+      font-size: 15.5px;
+      color: var(--ink);
+    }
+    .timeline {
+      list-style: none;
+      border-top: 1px solid var(--line);
+    }
+    .timeline__item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 126px 1fr;
+      gap: 20px;
+    }
+    .timeline__year {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .timeline__title {
+      font-weight: 600;
+      font-size: 16.5px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .timeline__body {
+      font-size: 15.5px;
+      color: var(--muted);
+      line-height: 1.58;
+    }
+
+    /* Section 5: Interactive WhatsApp Briefing & Location */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .brief-form {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--r-lg);
+      padding: 36px;
+    }
+    .field {
+      margin-bottom: 20px;
+    }
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid rgba(28, 18, 21, 0.24);
+      border-radius: var(--r-sm);
+      background: var(--bg-main);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      transition: border-color 0.15s ease;
+    }
+    .field textarea {
+      min-height: 104px;
+      resize: vertical;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(122, 18, 50, 0.14);
+    }
+    .brief-form .btn {
+      width: 100%;
+      min-height: 50px;
+    }
+    .form-hint {
+      margin-top: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .office-panel {
+      padding: 8px 0;
+    }
+    .office-rows {
+      list-style: none;
+      border-top: 1px solid var(--line);
+      margin-top: 24px;
+    }
+    .office-rows li {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .office-rows__label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .office-rows__val {
+      font-size: 16.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .office-rows__val a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--bg-alt);
+      border-top: 1px solid var(--line);
+      padding: 48px 0 56px;
+    }
+    .footer__inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .footer__links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      list-style: none;
+      font-size: 14.5px;
+    }
+    .footer__links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .footer__links a:hover { color: var(--accent); }
+    .footer__legal {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    /* Native Video Modal */
+    dialog.video-modal {
+      margin: auto;
+      width: min(920px, 94vw);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: var(--r-md);
+      background: #0d0609;
+      color: #fff;
+      padding: 0;
+      overflow: hidden;
+    }
+    dialog.video-modal::backdrop {
+      background: rgba(12, 5, 8, 0.82);
+    }
+    .video-modal__bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: #180B10;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .video-modal__title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .video-modal__close {
+      background: rgba(255,255,255,0.1);
+      border: 0;
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .video-modal__frame {
+      aspect-ratio: 16 / 9;
+      width: 100%;
+      background: #000;
+    }
+    .video-modal__frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Mobile Fixed Bottom Action Bar (<640px) */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 980px) {
+      .hero__grid,
+      .story-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero__portrait-card {
+        max-width: 460px;
+      }
+      .nav__links {
+        display: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .wrap { padding: 0 20px; }
+      .hero { padding: 36px 0 48px; }
+      .section { padding: 60px 0; }
+      .facts-row {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .btn-row {
+        flex-direction: column;
+      }
+      .btn-row .btn {
+        width: 100%;
+      }
+      .timeline__item {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      .brief-form {
+        padding: 24px 20px;
+      }
+      .preview-notice__inner {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      body {
+        padding-bottom: 74px;
+      }
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        display: flex;
+        gap: 10px;
+        padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+        background: var(--bg-main);
+        border-top: 1px solid var(--line);
+        transition: transform 0.2s ease, opacity 0.2s ease;
+      }
+      .mobile-bar.is-hidden {
+        transform: translateY(105%);
+        opacity: 0;
+        pointer-events: none;
+      }
+      .mobile-bar .btn {
+        flex: 1;
+        min-height: 46px;
+        font-size: 14.5px;
+        padding: 0 14px;
+      }
+      .nav__cta {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo principal</a>
+
+  <!-- Barra discreta de demonstração (pode ser ocultada em 1 clique pela cliente) -->
+  <div class="preview-notice" id="previewBar" role="region" aria-label="Aviso de demonstração">
+    <div class="wrap preview-notice__inner">
+      <div class="preview-notice__text">
+        <span class="preview-notice__badge">Prévia Exclusiva</span>
+        <span>Nova página oficial preparada sob medida para <strong>Mkt Pra ti (Ariane Pratti)</strong>.</span>
+      </div>
+      <div class="preview-notice__actions">
+        <a class="preview-notice__link" href="https://fernandoenq.github.io/" target="_blank" rel="noopener">Por Fernando Filho</a>
+        <button class="preview-notice__close" type="button" aria-label="Ocultar barra de prévia" onclick="document.getElementById('previewBar').hidden = true">&times;</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav">
+    <div class="wrap nav__inner">
+      <a class="brand" href="#topo">
+        <span class="brand__mark" aria-hidden="true">AP</span>
+        <span class="brand__text">
+          <span class="brand__name">Mkt Pra ti</span>
+          <span class="brand__sub">Jornalista e Prof. Ariane Pratti</span>
+        </span>
+      </a>
+
+      <ul class="nav__links">
+        <li><a href="#portfolio">Portfólio em vídeo</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#trajetoria">Trajetória</a></li>
+        <li><a href="#orcamento">Orçamento</a></li>
+      </ul>
+
+      <a class="btn btn--primary btn--sm nav__cta" href="#orcamento">Pedir orçamento</a>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <!-- 1. HERO -->
+    <section class="hero" id="topo">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow__dot" aria-hidden="true"></span>
+            Av. Paulista, 575 · São Paulo, SP · Emitimos Nota Fiscal
+          </p>
+          <h1>Vídeos animados 2D e 3D, design e conteúdo jornalístico para negócios.</h1>
+          <p class="hero__lead">
+            Produzimos comerciais com sincronia labial, peças gráficas em Canva Pro, textos estratégicos e traduções para clínicas, marcas de saúde, esporte e empresas que precisam vender com constância sem depender de gravações em estúdio.
+          </p>
+
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://wa.me/5511985003667?text=Ol%C3%A1%20Ariane%2C%20acessei%20o%20site%20da%20Mkt%20Pra%20ti%20e%20gostaria%20de%20solicitar%20um%20or%C3%A7amento%20de%20v%C3%ADdeo%20e%20conte%C3%BAdo." target="_blank" rel="noopener">
+              Pedir orçamento no WhatsApp
+            </a>
+            <a class="btn btn--secondary" href="#portfolio">
+              Assistir portfólio em vídeo
+            </a>
+          </div>
+
+          <div class="facts-row">
+            <div>
+              <span class="fact__val">Desde 1998</span>
+              <span class="fact__label">Atuação editorial em jornalismo, saúde, esporte e marketing</span>
+            </div>
+            <div>
+              <span class="fact__val">2D &amp; 3D</span>
+              <span class="fact__label">Animações comerciais com locução e sincronia labial</span>
+            </div>
+            <div>
+              <span class="fact__val">PT &amp; EN</span>
+              <span class="fact__label">Roteiro, legendagem e tradução bilíngue sob demanda</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero__portrait-card" aria-label="Ariane Pratti">
+          <div class="hero__photo-wrap">
+            <img src="assets/ariane-pratti.jpg" alt="Jornalista e professora Ariane Pratti, fundadora da Mkt Pra ti" width="864" height="882" fetchpriority="high">
+          </div>
+          <div class="hero__bio-strip">
+            <p class="hero__bio-name">Ariane Pratti</p>
+            <p class="hero__bio-role">Jornalista, professora e pós-graduada em Comunicação e Marketing. Diretora da Mkt Pra ti e do canal Saúde pra ti.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. PORTFÓLIO EM VÍDEO (CONTRASTING DARK EDITORIAL BAND) -->
+    <section class="section section--dark" id="portfolio">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Produções em animação 2D, 3D e reportagem em campo.</h2>
+          <p>Clique em qualquer produção abaixo para assistir na própria página. Unimos roteiro jornalístico objetivo e direção visual para explicar serviços em poucos segundos.</p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <button class="case-card__trigger" type="button" data-video-id="gNLOY4E6jLM" data-video-title="Comerciais Animados 2D e 3D — Venda mais, grave menos">
+              <img src="assets/case-2d-3d.jpg" alt="Demonstração de vídeo animado comercial com personagem segurando tablet" width="800" height="500" loading="lazy">
+              <span class="case-card__play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Assistir vídeo
+              </span>
+            </button>
+            <div class="case-card__body">
+              <span class="case-card__tag">Animação 2D / 3D · Sincronia Labial</span>
+              <h3 class="case-card__title">Venda mais, grave menos: comerciais animados</h3>
+              <p class="case-card__desc">Apresentação dinâmica para profissionais e empresas que desejam divulgar serviços nas redes sem precisar aparecer diante da câmera.</p>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <button class="case-card__trigger" type="button" data-video-id="fvqZdpSiSk4" data-video-title="Animação Publicitária para o Mercado Fitness e Saúde">
+              <img src="assets/case-fitness.jpg" alt="Personagem 3D de campanha publicitária para academias, clínicas e estúdios fitness" width="800" height="500" loading="lazy">
+              <span class="case-card__play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Assistir vídeo
+              </span>
+            </button>
+            <div class="case-card__body">
+              <span class="case-card__tag">Publicidade Saúde &amp; Fitness</span>
+              <h3 class="case-card__title">Campanhas constantes para academias e clínicas</h3>
+              <p class="case-card__desc">Peça publicitária em 3D criada para estúdios de pilates, funcional, nutricionistas e clínicas manterem captação ativa de alunos e pacientes.</p>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <button class="case-card__trigger" type="button" data-video-id="uhAkhYxrxJY" data-video-title="Entrevista com Edwin Rotich — Bicampeão da São Silvestre">
+              <img src="assets/case-saosilvestre.jpg" alt="Jornalista Ariane Pratti entrevistando o atleta bicampeão da Corrida de São Silvestre" width="800" height="500" loading="lazy">
+              <span class="case-card__play">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Assistir reportagem
+              </span>
+            </button>
+            <div class="case-card__body">
+              <span class="case-card__tag">Jornalismo &amp; Tradução · Cobertura Oficial</span>
+              <h3 class="case-card__title">Entrevista bilíngue: bicampeão da São Silvestre</h3>
+              <p class="case-card__desc">Condução de entrevista internacional, tradução e legendagem pela jornalista Ariane Pratti na cobertura presencial da Corrida de São Silvestre.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="showreel-foot">
+          <span>Quer ver mais vídeos educativos, dicas de saúde e produções recentes?</span>
+          <a href="https://www.youtube.com/@arianepratti/videos" target="_blank" rel="noopener">Acessar canal oficial no YouTube (@arianepratti) &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SERVIÇOS -->
+    <section class="section" id="servicos">
+      <div class="wrap">
+        <div class="section__head">
+          <h2>Serviços de vídeo, design, redação e tradução para empresas.</h2>
+          <p>Você contrata direto com quem apura, escreve e produz, com atendimento ágil em São Paulo e emissão de Nota Fiscal para pessoa jurídica.</p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div>
+              <p class="service-card__num">01 · Produção Audiovisual</p>
+              <h3>Vídeos 2D e 3D com sincronia labial</h3>
+              <p>Criamos vídeos explicativos, comerciais para Reels, Shorts e YouTube com avatares 2D/3D e sincronia labial natural. Ideal para explicar tratamentos, planos e serviços complexos de forma visual.</p>
+            </div>
+            <p class="service-card__deliverables">Entregáveis: Roteiro comercial + animação 2D/3D + locução sincronizada + formato vertical ou 16:9.</p>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <p class="service-card__num">02 · Jornalismo &amp; Estratégia</p>
+              <h3>Marketing de conteúdo para saúde e negócios</h3>
+              <p>Produção de artigos, roteiros de vídeo, releases e pautas educativas com rigor jornalístico. Especialidade construída em mais de duas décadas cobrindo medicina esportiva, bem-estar e carreiras.</p>
+            </div>
+            <p class="service-card__deliverables">Entregáveis: Artigos para blog/portais + roteiros para redes sociais + revisão editorial.</p>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <p class="service-card__num">03 · Identidade &amp; Peças Gráficas</p>
+              <h3>Design editorial e social media (Canva Pro)</h3>
+              <p>Desenvolvimento de carrosséis estratégicos, apresentações corporativas, e-books, mídia kits e artes promocionais padronizadas para manter sua marca profissional em todos os pontos de contato.</p>
+            </div>
+            <p class="service-card__deliverables">Entregáveis: Pacotes mensais de criativos + apresentações + materiais editáveis sob demanda.</p>
+          </article>
+
+          <article class="service-card">
+            <div>
+              <p class="service-card__num">04 · Comunicação Bilíngue</p>
+              <h3>Tradução, versão e legendagem (Português / Inglês)</h3>
+              <p>Adaptação precisa de vídeos institucionais, entrevistas, artigos e materiais de marketing entre português e inglês, preservando clareza técnica e fluidez para o público final.</p>
+            </div>
+            <p class="service-card__deliverables">Entregáveis: Vídeos legendados + tradução de textos corporativos e acadêmicos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. TRAJETÓRIA REAL -->
+    <section class="section section--alt" id="trajetoria">
+      <div class="wrap story-grid">
+        <div class="story-lead">
+          <div class="section__head" style="margin-bottom: 24px;">
+            <h2>De 10.000 exemplares impressos nas maiores corridas do país ao vídeo digital.</h2>
+          </div>
+          <p>
+            Antes de se tornar a <strong>Mkt Pra ti</strong>, nossa história começou em 1998 na imprensa esportiva e de saúde. Durante 17 anos, editamos e distribuímos o jornal impresso <em>Atividade Física</em> diretamente nos kits de grandes corridas de rua e triathlons pelo Brasil.
+          </p>
+          <p>
+            Essa bagagem de redação real, docência e pós-graduação em Comunicação e Marketing garante que cada vídeo ou peça da sua empresa tenha texto claro, credibilidade técnica e foco no cliente certo.
+          </p>
+          <div class="credential-note">
+            <strong>Faturamento corporativo descomplicado:</strong> atendimento direto com a jornalista responsável e emissão de Nota Fiscal para agências, clínicas, escolas e empresas.
+          </div>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item">
+            <span class="timeline__year">1998 – 2015</span>
+            <div>
+              <p class="timeline__title">Jornal Impresso Atividade Física (10.000 exemplares)</p>
+              <p class="timeline__body">Circulação nos kits dos maiores organizadores de corridas e triathlons do país e distribuição junto à Federação Paulista de Atletismo (FPA), incluindo apoio de arte finalização de O Primeiramão em 2004.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__year">2016 – 2019</span>
+            <div>
+              <p class="timeline__title">Portal S2 Atividade Física</p>
+              <p class="timeline__body">Migração integral para o ambiente on-line com coberturas esportivas, entrevistas internacionais, guias de medicina esportiva, pilates, nutrição e gestão para espaços fitness.</p>
+            </div>
+          </li>
+          <li class="timeline__item">
+            <span class="timeline__year">2020 – Hoje</span>
+            <div>
+              <p class="timeline__title">Mkt Pra ti &amp; Canal Saúde pra ti (Av. Paulista, SP)</p>
+              <p class="timeline__body">Expansão para produção de vídeos animados 2D e 3D com sincronia labial, design estratégico em Canva Pro, tradução e consultoria de conteúdo para profissionais e empresas.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 5. ORÇAMENTO RÁPIDO DIRETO NO WHATSAPP -->
+    <section class="section" id="orcamento">
+      <div class="wrap contact-grid">
+        <form class="brief-form" id="whatsappBriefForm">
+          <div class="section__head" style="margin-bottom: 26px;">
+            <h2 style="font-size: clamp(1.55rem, 2.4vw, 2.05rem);">Solicite um orçamento direto no WhatsApp.</h2>
+            <p style="font-size: 15.5px;">Preencha os três campos abaixo para abrir a conversa já com o resumo da sua demanda.</p>
+          </div>
+
+          <div class="field">
+            <label for="clientName">Seu nome e empresa</label>
+            <input id="clientName" name="clientName" type="text" autocomplete="name" required placeholder="Ex.: Dra. Camila — Clínica Vida">
+          </div>
+
+          <div class="field">
+            <label for="serviceType">O que você precisa produzir?</label>
+            <select id="serviceType" name="serviceType">
+              <option value="Vídeo animado 2D ou 3D com sincronia labial">Vídeo animado 2D ou 3D com sincronia labial</option>
+              <option value="Pacote mensal de vídeos e posts para redes sociais">Pacote mensal de vídeos e posts para redes sociais</option>
+              <option value="Conteúdo jornalístico / artigos para saúde e bem-estar">Conteúdo jornalístico / artigos para saúde e bem-estar</option>
+              <option value="Design em Canva Pro (apresentação, carrosséis ou e-book)">Design em Canva Pro (apresentação, carrosséis ou e-book)</option>
+              <option value="Tradução ou legendagem de vídeo (PT/EN)">Tradução ou legendagem de vídeo (PT/EN)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="projectGoal">Resumo rápido do projeto ou prazo</label>
+            <textarea id="projectGoal" name="projectGoal" placeholder="Conte brevemente sobre seu negócio, quantidade de vídeos/peças ou se precisa de Nota Fiscal."></textarea>
+          </div>
+
+          <button class="btn btn--primary" type="submit">Enviar briefing no WhatsApp (11) 98500-3667</button>
+          <p class="form-hint">Resposta direta pela jornalista Ariane Pratti em horário comercial.</p>
+        </form>
+
+        <div class="office-panel">
+          <div class="section__head" style="margin-bottom: 16px;">
+            <h2 style="font-size: clamp(1.55rem, 2.4vw, 2.05rem);">Contato direto e endereço</h2>
+            <p style="font-size: 16px;">Atendimento remoto para todo o Brasil e base comercial na região da Avenida Paulista, em São Paulo.</p>
+          </div>
+
+          <ul class="office-rows">
+            <li>
+              <span class="office-rows__label">WhatsApp Comercial (Vídeo, Design e Conteúdo)</span>
+              <span class="office-rows__val"><a href="https://wa.me/5511985003667" target="_blank" rel="noopener">(11) 98500-3667</a></span>
+            </li>
+            <li>
+              <span class="office-rows__label">Endereço Comercial</span>
+              <span class="office-rows__val">Av. Paulista, 575 — Jardins / Bela Vista, São Paulo - SP</span>
+            </li>
+            <li>
+              <span class="office-rows__label">Faturamento</span>
+              <span class="office-rows__val">Emissão de Nota Fiscal (PJ) para empresas e agências</span>
+            </li>
+            <li>
+              <span class="office-rows__label">Canais Oficiais</span>
+              <span class="office-rows__val">
+                <a href="https://www.youtube.com/@arianepratti" target="_blank" rel="noopener">YouTube (@arianepratti)</a> &nbsp;·&nbsp;
+                <a href="https://www.instagram.com/arianepratti_designer/" target="_blank" rel="noopener">Instagram</a> &nbsp;·&nbsp;
+                <a href="https://www.linkedin.com/in/ariane-pratti/" target="_blank" rel="noopener">LinkedIn</a>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer__inner">
+        <a class="brand" href="#topo">
+          <span class="brand__mark" aria-hidden="true">AP</span>
+          <span class="brand__text">
+            <span class="brand__name">Mkt Pra ti</span>
+            <span class="brand__sub">Jornalista e Prof. Ariane Pratti</span>
+          </span>
+        </a>
+
+        <ul class="footer__links">
+          <li><a href="#portfolio">Portfólio</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#trajetoria">Trajetória</a></li>
+          <li><a href="#orcamento">Solicitar orçamento</a></li>
+          <li><a href="https://www.youtube.com/@arianepratti" target="_blank" rel="noopener">Canal Saúde pra ti</a></li>
+        </ul>
+      </div>
+
+      <div class="footer__legal">
+        <span>&copy; 2026 Mkt Pra ti — Ariane Pratti. Av. Paulista, 575, São Paulo - SP.</span>
+        <span>Vídeos 2D/3D · Design · Jornalismo · Tradução · Emissão de NF.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Barra fixa mobile para conversão em 1 toque -->
+  <nav class="mobile-bar" aria-label="Ações rápidas">
+    <a class="btn btn--secondary" href="#portfolio">Ver vídeos</a>
+    <a class="btn btn--primary" href="https://wa.me/5511985003667?text=Ol%C3%A1%20Ariane%2C%20acessei%20o%20site%20da%20Mkt%20Pra%20ti%20e%20gostaria%20de%20pedir%20um%20or%C3%A7amento." target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+
+  <!-- Modal Nativo de Vídeo do Portfólio -->
+  <dialog class="video-modal" id="videoModal" aria-labelledby="videoModalTitle">
+    <div class="video-modal__bar">
+      <span class="video-modal__title" id="videoModalTitle">Portfólio Mkt Pra ti</span>
+      <button class="video-modal__close" type="button" id="closeVideoModal">Fechar &times;</button>
+    </div>
+    <div class="video-modal__frame" id="videoModalContainer"></div>
+  </dialog>
+
+  <script>
+    (function () {
+      // 1. Player de vídeo sob demanda (zero peso inicial no carregamento 4G)
+      var modal = document.getElementById('videoModal');
+      var container = document.getElementById('videoModalContainer');
+      var titleEl = document.getElementById('videoModalTitle');
+      var closeBtn = document.getElementById('closeVideoModal');
+
+      function closePlayer() {
+        container.innerHTML = '';
+        if (modal && modal.open) modal.close();
+      }
+
+      document.querySelectorAll('[data-video-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var vid = btn.getAttribute('data-video-id');
+          var vtitle = btn.getAttribute('data-video-title') || 'Produção Mkt Pra ti';
+          if (modal && typeof modal.showModal === 'function') {
+            titleEl.textContent = vtitle;
+            container.innerHTML =
+              '<iframe src="https://www.youtube-nocookie.com/embed/' +
+              encodeURIComponent(vid) +
+              '?autoplay=1&rel=0" title="' +
+              vtitle.replace(/"/g, '') +
+              '" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>';
+            modal.showModal();
+          } else {
+            window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(vid), '_blank', 'noopener');
+          }
+        });
+      });
+
+      if (closeBtn) closeBtn.addEventListener('click', closePlayer);
+      if (modal) {
+        modal.addEventListener('click', function (e) {
+          if (e.target === modal) closePlayer();
+        });
+        modal.addEventListener('close', function () {
+          container.innerHTML = '';
+        });
+      }
+
+      // 2. Formulário de Briefing estruturado direto para o WhatsApp real da Ariane Pratti
+      var form = document.getElementById('whatsappBriefForm');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var name = (document.getElementById('clientName').value || '').trim();
+          var service = document.getElementById('serviceType').value;
+          var goal = (document.getElementById('projectGoal').value || '').trim();
+
+          var lines = [
+            'Olá Ariane! Vim pelo site da *Mkt Pra ti* e gostaria de solicitar um orçamento:',
+            '',
+            '*Nome/Empresa:* ' + name,
+            '*Serviço:* ' + service
+          ];
+          if (goal) {
+            lines.push('*Resumo:* ' + goal);
+          }
+          var url = 'https://wa.me/5511985003667?text=' + encodeURIComponent(lines.join('\n'));
+          window.open(url, '_blank', 'noopener');
+        });
+      }
+
+      // 3. Mobile bar inteligente: oculta quando o CTA do Hero ou formulário já está na tela (evita ação duplicada)
+      var mobileBar = document.querySelector('.mobile-bar');
+      var heroCta = document.querySelector('.hero .btn--primary');
+      var formSection = document.getElementById('orcamento');
+      if (mobileBar && 'IntersectionObserver' in window && heroCta) {
+        var visibleTargets = new Set();
+        mobileBar.classList.add('is-hidden');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) visibleTargets.add(entry.target);
+            else visibleTargets.delete(entry.target);
+          });
+          if (visibleTargets.size > 0) mobileBar.classList.add('is-hidden');
+          else mobileBar.classList.remove('is-hidden');
+        }, { threshold: 0.15 });
+        io.observe(heroCta);
+        if (formSection) io.observe(formSection);
+      }
+    })();
+  </script>
+</body>
+</html>
