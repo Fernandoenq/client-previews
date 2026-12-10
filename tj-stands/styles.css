@@ -51,6 +51,9 @@ html {
   color: var(--ink);
   color-scheme: dark;
   scroll-padding-top: calc(var(--nav-h) + 20px);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 html.lenis, html.lenis body {
@@ -68,7 +71,11 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: clip;
 }
 
 img {
@@ -90,8 +97,8 @@ section[id] {
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
+  left: 16px;
   top: 14px;
   z-index: 999;
   background: var(--brass);
@@ -100,9 +107,11 @@ section[id] {
   border-radius: var(--r-sm);
   font-weight: 700;
   text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 150ms var(--ease-out);
 }
 .skip-link:focus {
-  left: 16px;
+  transform: translateY(0);
 }
 
 .wrap {
@@ -219,6 +228,8 @@ section[id] {
   align-items: center;
   gap: 13px;
   text-decoration: none;
+  min-width: 0;
+  max-width: 100%;
 }
 .brand__emblem {
   width: 42px;
@@ -240,6 +251,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   line-height: 1.12;
+  min-width: 0;
 }
 .brand__title {
   font-family: var(--font-display);
@@ -247,14 +259,12 @@ section[id] {
   font-weight: 400;
   letter-spacing: 0.01em;
   color: var(--ink);
-  white-space: nowrap;
 }
 .brand__meta {
   font-size: 11px;
   font-family: var(--font-mono);
   color: var(--ink-muted);
   letter-spacing: 0.04em;
-  white-space: nowrap;
 }
 
 .nav__menu {

@@ -50,6 +50,9 @@ html {
   color: var(--ink);
   color-scheme: dark;
   scroll-padding-top: calc(var(--nav-h) + 20px);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 html.lenis, html.lenis body {
@@ -70,7 +73,11 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: clip;
 }
 
 img {
@@ -92,8 +99,8 @@ section[id] {
 }
 
 .skip-link {
-  position: absolute;
-  left: -9999px;
+  position: fixed;
+  left: 16px;
   top: 14px;
   z-index: 999;
   background: var(--crimson);
@@ -102,9 +109,11 @@ section[id] {
   border-radius: var(--r-sm);
   font-weight: 600;
   text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 150ms var(--ease-out);
 }
 .skip-link:focus {
-  left: 16px;
+  transform: translateY(0);
 }
 
 .wrap {
@@ -221,6 +230,8 @@ section[id] {
   align-items: center;
   gap: 13px;
   text-decoration: none;
+  min-width: 0;
+  max-width: 100%;
 }
 .brand__emblem {
   position: relative;
@@ -243,6 +254,7 @@ section[id] {
   display: flex;
   flex-direction: column;
   line-height: 1.12;
+  min-width: 0;
 }
 .brand__title {
   font-family: var(--font-display);
