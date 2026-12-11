@@ -233,6 +233,115 @@
       ral_notice:
         "Law 144/2015 (ADR): Consumer disputes may be submitted to CICAP — Porto Consumer Arbitration Centre (cicap.pt) · Electronic Complaints Book.",
       mob_cta: "Get Quote"
+    },
+    fr: {
+      skip: "Aller au contenu principal",
+      nav_3d: "Configurateur 3D & Thermique",
+      nav_sys: "Profilés & Matériaux",
+      nav_ind: "Unités Industrielles",
+      nav_showroom: "Showroom Porto",
+      nav_cta: "Configurer en 3D",
+      hero_h1: "Menuiseries Classe A+ et ingénierie métallique, 60 ans de fabrication.",
+      hero_lead:
+        "Fabricant certifié et partenaire officiel Schüco au Portugal. Conception et production à Marco de Canaveses de menuiseries aluminium à rupture de pont thermique, PVC renforcé acier et façades structurelles.",
+      hero_btn_1: "Simuler une fenêtre en 3D",
+      hero_btn_2: "Visiter le Showroom de Porto",
+      hl_1_dt: "Statut IAPMEI",
+      hl_2_dt: "Certification",
+      hl_3_dt: "Performance énergétique",
+      hl_3_dd: "Classe A+ · Haute isolation",
+      plate_title: "Showroom Menuiseries Performantes · Porto",
+      plate_addr: "Rua da Boavista, 389 · Usine à Marco de Canaveses",
+      cfg_h2:
+        'Configurateur technique 3D et calcul thermique en temps réel. <span class="muted">Faites pivoter le modèle à 360°, testez l’ouverture et comparez les performances Uw et acoustiques avant votre demande de devis.</span>',
+      vp_hint: "Glisser pour pivoter à 360° · Rupture thermique visible",
+      tel_uw: "Transmission Uw",
+      tel_rw: "Affaiblissement acoustique",
+      tel_cls: "Classe énergétique",
+      tel_area: "Surface vitrée",
+      lbl_sys: "1. Système d’ouverture",
+      sys_osc: "Oscillo-Battant",
+      sys_cor: "Coulissant Minimaliste",
+      sys_fix: "Châssis Fixe / Façade",
+      lbl_mat: "2. Matériau du profilé",
+      mat_alu: "Alu RPT (Schüco)",
+      mat_pvc: "PVC + Acier Galv.",
+      mat_aco: "Acier Architectural",
+      lbl_glass: "3. Vitrage isolant",
+      gl_dup: "Double Bas-Émissif Argon",
+      gl_tri: "Triple Acoustique Feuilleté",
+      lbl_ral: "4. Finition (Thermolaquage / Anodisation intégrés)",
+      fin_1: "Anthracite RAL 7016",
+      fin_2: "Aluminium Anodisé",
+      fin_3: "Blanc Satiné RAL 9016",
+      fin_4: "Bronze Architectural",
+      lbl_w: "Largeur",
+      lbl_h: "Hauteur",
+      cfg_note:
+        "Valeurs Uw et Rw indicatives selon l’ensemble profilé/vitrage ; l’étude hygrothermique définitive est validée par le bureau d’études Monteiros selon la zone climatique du projet.",
+      cfg_cta: "Joindre cette configuration à la demande de devis →",
+      sys_h2:
+        'Trois matériaux fabriqués sur mesure pour chaque chantier. <span class="muted">Nous adaptons les profilés selon l’exposition solaire, l’exigence acoustique et la portée structurelle.</span>',
+      st_h1: "Critère technique",
+      st_h2: "Aluminium Rupture Thermique",
+      st_h3: "PVC Renforcé Acier",
+      st_h4: "Acier Carbone / Inox",
+      st_r1_c1: "Isolation thermique",
+      st_r1_c2: "Barrière polyamide haute performance (systèmes officiels Schüco)",
+      st_r1_c3: "Étanchéité maximale et très faible conductivité thermique",
+      st_r1_c4: "Systèmes dédiés à la réhabilitation et à la protection incendie",
+      st_r2_c1: "Finesse visuelle",
+      st_r2_c2: "Profilés minimalistes à masse vue réduite pour grands vitrages",
+      st_r2_c3: "Profilés multichambres avec large palette de teintes et aspect bois",
+      st_r2_c4: "Finesse industrielle classique et rigidité mécanique extrême",
+      st_r3_c1: "Structure & portées",
+      st_r3_c2: "Baies coulissantes grand format, murs-rideaux et verrières",
+      st_r3_c3: "Renfort interne en acier galvanisé anticorrosion longue durée",
+      st_r3_c4: "Ouvrages architecturaux spéciaux, façades commerciales et patrimoine",
+      st_r4_c1: "Finition de surface",
+      st_r4_c2: "Pré-traitement et thermolaquage en ligne propre (nuancier RAL)",
+      st_r4_c3: "Entretien minimal et haute tenue en atmosphère saline",
+      st_r4_c4: "Protection anticorrosion et laquage industriel ou inox brossé",
+      fund_h3: "Certification Énergétique Classe A+",
+      fund_p:
+        "Les menuiseries Classe A+ fabriquées par Monteiros répondent aux exigences européennes les plus strictes en matière d’efficacité énergétique et de construction durable.",
+      ind_h2:
+        'Intégration industrielle complète au sein du Groupe Monteiros. <span class="muted">De la découpe laser CNC TRUMPF et charpente métallique jusqu’au thermolaquage intégré à Marco de Canaveses.</span>',
+      d1_t: "Pôle Industriel · Marco de Canaveses",
+      d1_d:
+        "Plus de six décennies de production industrielle au Nord du Portugal, distinguée chaque année par l’IAPMEI avec le statut PME Líder de 2009 à 2025.",
+      d2_t: "Charpentes Métalliques & Enveloppes",
+      d2_m: "Génie civil",
+      d2_d:
+        "Étude, fabrication et montage de structures métalliques pour le bâtiment et sous-structures de façades vitrées.",
+      d3_t: "Technologie Laser 2D & 3D (TRUMPF)",
+      d3_m: "Découpe sans bavure",
+      d3_d:
+        "Découpe laser CNC haute précision sur divers alliages et épaisseurs métalliques, avec tolérances serrées et délais maîtrisés.",
+      d4_t: "Thermolaquage & Marque M.DETACH",
+      d4_d:
+        "Pré-traitement anticorrosion et peinture poudre électrostatique intégrés, ainsi que la marque M.DETACH dédiée au mobilier et design métallique d’auteur.",
+      orc_h2:
+        'Demande de chiffrage technique ou visite du Showroom de Porto. <span class="muted">La configuration choisie dans le simulateur 3D est automatiquement jointe à votre demande.</span>',
+      q_lbl_type: "Type de projet",
+      qt_1: "Rénovation / Menuiseries Classe A+",
+      qt_2: "Construction Neuve (Architecture)",
+      qt_3: "Mur-Rideau / Charpente Métallique",
+      q_lbl_qty: "Volume estimé du lot",
+      q_lbl_name: "Nom, Entreprise ou Cabinet d’Architecture",
+      q_lbl_city: "Ville / Pays du chantier",
+      btn_send_mail: "Envoyer la Demande Technique par E-mail (monteiros@monteiros.pt)",
+      btn_send_wa: "Contact Direct Showroom Porto (+351 915‑234‑013)",
+      f_desc:
+        "L’innovation et la qualité comme garantie de durabilité. Structures métalliques, menuiseries Classe A+, découpe laser 2D/3D, thermolaquage et M.DETACH.",
+      f_hq_h: "Siège & Usine",
+      call_fix: "(Appel vers le réseau fixe national portugais)",
+      f_hours: "Lun–Ven : 08h00–12h30 · 13h30–18h30",
+      f_sh_h: "Showroom Porto · Menuiseries",
+      call_mob: "(Appel vers le réseau mobile national portugais)",
+      ral_notice:
+        "Loi portugaise n° 144/2015 (Médiation) : CICAP — Centre d’Arbitrage de Consommation de Porto (cicap.pt) · Livre de Réclamations Électronique.",
+      mob_cta: "Devis"
     }
   };
 
@@ -241,11 +350,18 @@
     if (!btn) return;
     if (cfg.system === "fixo") {
       btn.disabled = true;
-      btn.textContent = lang === "pt" ? "Vão fixo (sem folha móvel)" : "Fixed glazing";
+      btn.textContent =
+        lang === "pt"
+          ? "Vão fixo (sem folha móvel)"
+          : lang === "fr"
+          ? "Châssis fixe"
+          : "Fixed glazing";
     } else {
       btn.disabled = false;
       if (lang === "pt") {
         btn.textContent = cfg.sashOpen ? "Fechar folha 3D" : "Abrir folha 3D";
+      } else if (lang === "fr") {
+        btn.textContent = cfg.sashOpen ? "Fermer l’ouvrant 3D" : "Ouvrir l’ouvrant 3D";
       } else {
         btn.textContent = cfg.sashOpen ? "Close 3D sash" : "Open 3D sash";
       }
@@ -268,12 +384,13 @@
     var cls = uw <= 1.3 ? "Classe A+" : "Classe A";
     if (lang === "en") cls = uw <= 1.3 ? "Class A+" : "Class A";
 
+    var useComma = lang === "pt" || lang === "fr";
     var uwStr =
-      lang === "pt"
+      useComma
         ? uw.toFixed(2).replace(".", ",") + " W/(m²K)"
         : uw.toFixed(2) + " W/(m²K)";
     var areaStr =
-      lang === "pt"
+      useComma
         ? area.toFixed(2).replace(".", ",") + " m²"
         : area.toFixed(2) + " m²";
 
@@ -310,24 +427,43 @@
       : "Antracite RAL 7016";
 
     var sysLabel = {
-      oscilo: lang === "pt" ? "Oscilo-Batente" : "Tilt & Turn",
-      correr: lang === "pt" ? "Correr Minimalista" : "Minimalist Sliding",
-      fixo: lang === "pt" ? "Fixo / Fachada" : "Fixed Glazing"
+      oscilo: lang === "pt" ? "Oscilo-Batente" : lang === "fr" ? "Oscillo-Battant" : "Tilt & Turn",
+      correr: lang === "pt" ? "Correr Minimalista" : lang === "fr" ? "Coulissant Minimaliste" : "Minimalist Sliding",
+      fixo: lang === "pt" ? "Fixo / Fachada" : lang === "fr" ? "Châssis Fixe / Façade" : "Fixed Glazing"
     }[cfg.system];
 
     var matLabel = {
-      aluminio: lang === "pt" ? "Alumínio c/ Rotura Térmica (Schüco)" : "Thermal-Break Aluminium (Schüco)",
-      pvc: lang === "pt" ? "PVC Reforçado a Aço" : "Steel-Reinforced PVC",
-      aco: lang === "pt" ? "Aço Arquitetónico" : "Architectural Steel"
+      aluminio:
+        lang === "pt"
+          ? "Alumínio c/ Rotura Térmica (Schüco)"
+          : lang === "fr"
+          ? "Aluminium RPT (Schüco)"
+          : "Thermal-Break Aluminium (Schüco)",
+      pvc:
+        lang === "pt"
+          ? "PVC Reforçado a Aço"
+          : lang === "fr"
+          ? "PVC Renforcé Acier"
+          : "Steel-Reinforced PVC",
+      aco:
+        lang === "pt"
+          ? "Aço Arquitetónico"
+          : lang === "fr"
+          ? "Acier Architectural"
+          : "Architectural Steel"
     }[cfg.material];
 
     var glLabel =
       cfg.glass === "triplo"
         ? lang === "pt"
           ? "Triplo Acústico Laminado"
+          : lang === "fr"
+          ? "Triple Acoustique Feuilleté"
           : "Triple Acoustic Laminated"
         : lang === "pt"
         ? "Duplo ATR Baixo Emissivo"
+        : lang === "fr"
+        ? "Double Bas-Émissif Argon"
         : "Double Low-E Argon";
 
     var client = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "";
@@ -365,6 +501,35 @@
         (rwStr || "43 dB") +
         " · " +
         (clsStr || "Classe A+") +
+        ")";
+    } else if (lang === "fr") {
+      subject = "Demande de Devis Technique / Spécification 3D — " + scope + (city ? " (" + city + ")" : "");
+      text =
+        "Bonjour l’équipe Monteiros," +
+        (client ? "\nContact : " + client : "") +
+        (city ? " | Chantier : " + city : "") +
+        "\n\nMerci de bien vouloir chiffrer la configuration suivante :\n" +
+        "• Projet : " +
+        scope +
+        " (" +
+        qty +
+        ")\n" +
+        "• Système 3D : " +
+        sysLabel +
+        " — " +
+        matLabel +
+        "\n• Vitrage & Finition : " +
+        glLabel +
+        " · " +
+        finName +
+        "\n• Dimensions de référence : " +
+        cfg.widthCm +
+        " × " +
+        cfg.heightCm +
+        " cm (" +
+        (uwStr || "1,05 W/m²K") +
+        " · " +
+        (rwStr || "43 dB") +
         ")";
     } else {
       subject = "Technical Quotation Request — " + scope + (city ? " (" + city + ")" : "");
@@ -521,7 +686,10 @@
       var next = btn.getAttribute("data-lang");
       if (!next || !I18N[next]) return;
       lang = next;
-      document.documentElement.setAttribute("lang", lang === "pt" ? "pt-PT" : "en");
+      document.documentElement.setAttribute(
+        "lang",
+        lang === "pt" ? "pt-PT" : lang === "fr" ? "fr" : "en"
+      );
       document.querySelectorAll(".lang-bar__btn").forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
       });
