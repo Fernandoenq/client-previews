@@ -436,26 +436,29 @@ section[id], footer[id] {
 }
 
 /* --------------------------------------------------------------------------
-   Screen 2: Interactive Architectural Stand Floorplan & Touch-Screen Planner
+   Screen 2: Complete Architectural CAD 1:50 + 3D Maquette Stand Planner
    -------------------------------------------------------------------------- */
 .planner-shell {
   display: grid;
-  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
-  gap: 36px;
-  align-items: stretch;
+  grid-template-columns: minmax(0, 4.7fr) minmax(0, 7.3fr);
+  gap: 32px;
+  align-items: start;
 }
 
 .planner-controls {
   min-width: 0;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--r-md);
+  padding: 24px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 22px;
+  gap: 20px;
 }
 
 .p-label {
   display: block;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink);
   margin-bottom: 8px;
@@ -464,22 +467,17 @@ section[id], footer[id] {
 .p-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-.p-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8px;
+  gap: 7px;
 }
 
 .p-btn {
-  background: var(--bg-card);
+  background: var(--bg);
   border: 1px solid var(--rule-strong);
   color: var(--ink-body);
-  padding: 10px 12px;
-  min-height: 44px;
+  padding: 9px 11px;
+  min-height: 42px;
   border-radius: var(--r-sm);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 500;
   text-align: left;
   cursor: pointer;
@@ -497,15 +495,41 @@ section[id], footer[id] {
   color: #FFFFFF;
 }
 
-.sqm-head {
+.dims-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 14px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+}
+.dim-top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 8px;
+  font-size: 12.5px;
+  margin-bottom: 6px;
+}
+.dim-top strong {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.sqm-summary-row {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 10px;
+  border-top: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--muted);
 }
 .sqm-val {
   font-family: var(--font-serif);
-  font-size: 30px;
+  font-size: 26px;
   line-height: 1;
   color: var(--crimson);
   font-variant-numeric: tabular-nums;
@@ -516,58 +540,175 @@ section[id], footer[id] {
   cursor: pointer;
 }
 
-/* Architectural SVG Blueprint Board */
+/* Right Architectural CAD + 3D Maquette Workbench */
 .blueprint-board {
   min-width: 0;
   background: var(--bg-card);
   border: 1px solid var(--ink);
   border-radius: var(--r-md);
-  padding: 26px;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
 }
-.blueprint-top {
+.blueprint-toolbar {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: baseline;
-  gap: 10px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--rule);
+  align-items: center;
+  gap: 12px;
+  padding: 14px 20px;
+  background: #F2EFE9;
+  border-bottom: 1px solid var(--rule-strong);
 }
-.blueprint-top strong {
-  font-size: 17px;
+.view-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: var(--r-sm);
+  background: var(--bg-plaster);
+  border: 1px solid var(--rule-strong);
+  gap: 3px;
+}
+.view-switch__btn {
+  border: 0;
+  background: transparent;
+  padding: 6px 13px;
+  border-radius: 4px;
+  font-size: 12.5px;
   font-weight: 600;
+  color: var(--ink-body);
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
-.blueprint-top span {
-  font-size: 13px;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
+.view-switch__btn.is-active {
+  background: var(--ink);
+  color: #FFFFFF;
 }
 
-.blueprint-svg-wrap {
-  background: #F2EFE9;
-  border: 1px solid var(--rule);
-  border-radius: var(--r-sm);
-  padding: 16px;
+.toolbar-right {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  gap: 8px;
+}
+.cam-btn {
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-body);
+  cursor: pointer;
+}
+.cam-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.workbench-stage {
+  position: relative;
+  width: 100%;
+  background: #F6F3EC;
+}
+.cad-pane {
+  padding: 16px 20px;
+}
+.cad-pane[hidden] {
+  display: none !important;
 }
 .blueprint-svg {
   width: 100%;
-  max-width: 520px;
   height: auto;
   display: block;
+}
+
+.maquette-pane {
+  position: relative;
+  width: 100%;
+  height: 455px;
+  background: #EAE6DD;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.maquette-pane[hidden] {
+  display: none !important;
+}
+.maquette-pane:active {
+  cursor: grabbing;
+}
+.maquette-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.maquette-overlay {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  right: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.maquette-tag {
+  background: rgba(248, 246, 242, 0.92);
+  border: 1px solid var(--rule-strong);
+  padding: 5px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.maquette-cam-bar {
+  display: flex;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+/* Complete Zone & Engineering Schedule Table */
+.tech-schedule {
+  padding: 18px 20px 20px;
+  border-top: 1px solid var(--rule-strong);
+  background: var(--bg-card);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.zone-bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.zone-cell {
+  min-width: 0;
+  padding: 10px 12px;
+  border-radius: var(--r-sm);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+}
+.zone-cell span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+.zone-cell strong {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
 }
 
 .blueprint-specs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
-  padding-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--rule);
 }
 .blueprint-specs dt {
@@ -576,7 +717,7 @@ section[id], footer[id] {
   margin-bottom: 2px;
 }
 .blueprint-specs dd {
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -912,14 +1053,18 @@ section[id], footer[id] {
     display: none;
   }
   .p-grid-2,
-  .p-grid-3,
+  .dims-grid,
+  .zone-bars,
   .blueprint-specs,
   .b-row-2 {
     grid-template-columns: minmax(0, 1fr);
   }
-  .blueprint-board,
+  .maquette-pane {
+    height: 340px;
+  }
+  .planner-controls,
   .brief-card {
-    padding: 20px 16px;
+    padding: 18px 15px;
   }
   .case-detail {
     padding-left: 0;

@@ -1,20 +1,25 @@
 /* ==========================================================================
-   NEXO EVENTS BARCELONA — PARAMETRIC FLOORPLAN ENGINE, ES/CA/EN & B2B BRIEF
+   NEXO EVENTS BARCELONA — COMPLETE DUAL-MODE 1:50 CAD + 3D MAQUETTE CONTROLLER
    100% Peninsular Castellano (es-ES) default + Català (CA) + English (EN).
    ========================================================================== */
 (function () {
   "use strict";
 
   var lang = "es";
+  var viewMode = "cad"; // cad | 3d
+  var maquette3D = null;
+
   var plan = {
     fair: "Fira Barcelona Gran Via (MWC / ISE)",
-    layout: "isla", // isla | esquina | doble
-    sqm: 64,
+    layout: "isla", // isla | peninsula | esquina | doble
+    widthM: 8,
+    depthM: 8,
     addons: {
       carpinteria: true,
       tactil: true,
-      led: false,
-      catering: false
+      led: true,
+      catering: false,
+      podios: true
     }
   };
 
@@ -33,22 +38,37 @@
       hero_btn_1: "Configurar planta de stand",
       hero_btn_2: "Ver proyectos reales",
       plan_h2:
-        'Planificador espacial de stand y activaciones en feria. <span class="muted">Dimensione la planta arquitectónica, añada pantallas táctiles interactivas o audiovisuales y envíe el briefing directo a nuestro equipo técnico.</span>',
+        'Planificador espacial de stand y activaciones en feria. <span class="muted">Dimensione frente y fondo al metro, alterne entre el plano técnico CAD acotado 1:50 y la maqueta 3D interactiva, y envíe el desglose completo a nuestro estudio.</span>',
       pl_lbl_fair: "1. Recinto ferial o congreso",
       pl_lbl_type: "2. Implantación arquitectónica en pabellón",
-      ly_isla: "Isla (4 caras)",
+      ly_isla: "Isla (4 caras abiertas)",
+      ly_pen: "Península (3 caras)",
       ly_esq: "Esquina (2 caras)",
-      ly_dob: "Doble Altura VIP",
-      pl_lbl_sqm: "3. Superficie del stand",
-      pl_lbl_addons: "4. Equipamiento y captación interactiva (multiselección)",
-      ad_carp: "Carpintería a medida (Taller BCN)",
-      ad_touch: "Tótem Táctil / Juego Captación Leads",
-      ad_led: "Pantalla LED & Iluminación Aérea",
-      ad_cat: "Zona Hospitality, Catering & Azafatas",
-      bs_1_dt: "Capacidad simultánea",
-      bs_2_dt: "Zonas integradas",
-      bs_3_dt: "Producción recomendada",
-      bp_cta: "Cargar esta planta en la solicitud de presupuesto →",
+      ly_dob: "Doble Altura Mezzanine VIP",
+      pl_lbl_sqm: "3. Dimensiones reales de parcela (Frente × Fondo)",
+      lbl_front: "Frente pasillo",
+      lbl_depth: "Fondo parcela",
+      pl_lbl_addons: "4. Partidas de arquitectura y captación interactiva",
+      ad_carp: "Celosía & Carpintería Taller BCN",
+      ad_touch: 'Tótem Táctil 55" / Juego Leads',
+      ad_led: "Videowall LED & Pórtico Rigging",
+      ad_cat: "Barra Hospitality / Cata VIP",
+      ad_pod: "Podios Expositores Producto",
+      vw_cad: "Plano CAD Acotado 1:50",
+      vw_3d: "Maqueta 3D Interactiva (360°)",
+      btn_dl_svg: "Descargar Plano .SVG",
+      mq_hint: "Arrastre para orbitar 360° · Maqueta arquitectónica a escala",
+      cam_iso: "3/4 Iso",
+      cam_front: "Acceso Pasillo",
+      cam_top: "Cenital",
+      zn_1: "Exposición & Flujo",
+      zn_2: "Reuniones B2B / VIP",
+      zn_3: "Almacén & Cuadro DB",
+      zn_4: "Cuadro Eléctrico Est.",
+      bs_1_dt: "Aforo operativo simultáneo",
+      bs_2_dt: "Altura normativa & Rigging",
+      bs_3_dt: "Cronograma Taller Barcelona",
+      bp_cta: "Adjuntar esta memoria técnica y plano a la solicitud de presupuesto →",
       proj_h2:
         'Proyectos construidos en Fira Barcelona y recintos europeos. <span class="muted">Desde pabellones tecnológicos para HP y NVIDIA hasta escenografía corporativa en edificios históricos de Barcelona.</span>',
       c1_desc:
@@ -105,22 +125,37 @@
       hero_btn_1: "Configurar planta d'estand",
       hero_btn_2: "Veure projectes reals",
       plan_h2:
-        'Planificador espacial d’estand i activacions a fira. <span class="muted">Dimensioneu la planta arquitectònica, afegiu pantalles tàctils interactives o audiovisuals i envieu el brífing directe al nostre equip tècnic.</span>',
+        'Planificador espacial d’estand i activacions a fira. <span class="muted">Dimensioneu front i fons al metre, alterneu entre el plànol tècnic CAD acotat 1:50 i la maqueta 3D interactiva, i envieu el desglossament al nostre estudi.</span>',
       pl_lbl_fair: "1. Recinte firal o congrés",
       pl_lbl_type: "2. Implantació arquitectònica al pavelló",
-      ly_isla: "Illa (4 cares)",
+      ly_isla: "Illa (4 cares obertes)",
+      ly_pen: "Península (3 cares)",
       ly_esq: "Cantonada (2 cares)",
-      ly_dob: "Doble Alçada VIP",
-      pl_lbl_sqm: "3. Superfície de l'estand",
-      pl_lbl_addons: "4. Equipament i captació interactiva (multiselecció)",
-      ad_carp: "Fusteria a mida (Taller BCN)",
-      ad_touch: "Tòtem Tàctil / Joc Captació Leads",
-      ad_led: "Pantalla LED & Il·luminació Aèria",
-      ad_cat: "Zona Hospitality, Càtering & Hostesses",
-      bs_1_dt: "Capacitat simultània",
-      bs_2_dt: "Zones integrades",
-      bs_3_dt: "Producció recomanada",
-      bp_cta: "Carregar aquesta planta a la sol·licitud de pressupost →",
+      ly_dob: "Doble Alçada Mezzanine VIP",
+      pl_lbl_sqm: "3. Dimensions reals de parcel·la (Front × Fons)",
+      lbl_front: "Front passadís",
+      lbl_depth: "Fons parcel·la",
+      pl_lbl_addons: "4. Partides d'arquitectura i captació interactiva",
+      ad_carp: "Gelosia & Fusteria Taller BCN",
+      ad_touch: 'Tòtem Tàctil 55" / Joc Leads',
+      ad_led: "Videowall LED & Pòrtic Rigging",
+      ad_cat: "Barra Hospitality / Tast VIP",
+      ad_pod: "Podis Expositors Producte",
+      vw_cad: "Plànol CAD Acotat 1:50",
+      vw_3d: "Maqueta 3D Interactiva (360°)",
+      btn_dl_svg: "Descarregar Plànol .SVG",
+      mq_hint: "Arrossegueu per orbitar 360° · Maqueta arquitectònica a escala",
+      cam_iso: "3/4 Iso",
+      cam_front: "Accés Passadís",
+      cam_top: "Zenital",
+      zn_1: "Exposició & Flux",
+      zn_2: "Reunions B2B / VIP",
+      zn_3: "Magatzem & Quadre DB",
+      zn_4: "Quadre Elèctric Est.",
+      bs_1_dt: "Aforament operatiu simultani",
+      bs_2_dt: "Alçada normativa & Rigging",
+      bs_3_dt: "Cronograma Taller Barcelona",
+      bp_cta: "Adjuntar aquesta memòria tècnica i plànol a la sol·licitud →",
       proj_h2:
         'Projectes construïts a Fira Barcelona i recintes europeus. <span class="muted">Des de pavellons tecnològics per a HP i NVIDIA fins a escenografia corporativa a edificis històrics de Barcelona.</span>',
       c1_desc:
@@ -165,7 +200,7 @@
     },
     en: {
       skip: "Skip to main content",
-      nav_plan: "Stand Floorplan Builder",
+      nav_plan: "Stand CAD & 3D Planner",
       nav_cases: "Completed Projects",
       nav_workshop: "Workshop & Global Build",
       nav_contact: "Contact",
@@ -177,22 +212,37 @@
       hero_btn_1: "Configure stand floorplan",
       hero_btn_2: "Explore built portfolio",
       plan_h2:
-        'Interactive stand floorplan &amp; engagement planner. <span class="muted">Size your booth footprint, add interactive lead-capture touchscreens or LED rigging, and send the technical brief directly to our Barcelona team.</span>',
+        'Spatial stand &amp; interactive activation planner. <span class="muted">Set exact frontage and depth in meters, toggle between the 1:50 dimensioned CAD blueprint and interactive 360° 3D maquette, and send the technical schedule to our team.</span>',
       pl_lbl_fair: "1. Exhibition venue or congress",
       pl_lbl_type: "2. Hall architectural footprint",
       ly_isla: "Island (4 open sides)",
+      ly_pen: "Peninsula (3 open sides)",
       ly_esq: "Corner (2 open sides)",
-      ly_dob: "Double-Deck VIP",
-      pl_lbl_sqm: "3. Booth floor area",
-      pl_lbl_addons: "4. Architecture & interactive tech modules (multi-select)",
-      ad_carp: "Custom Carpentry (BCN Workshop)",
-      ad_touch: "Interactive Touch Kiosk / Lead Game",
-      ad_led: "LED Video Wall & Suspended Rigging",
-      ad_cat: "VIP Hospitality, Catering & Hostesses",
-      bs_1_dt: "Visitor capacity",
-      bs_2_dt: "Integrated zones",
-      bs_3_dt: "Production route",
-      bp_cta: "Attach this floorplan to proposal request →",
+      ly_dob: "Double-Deck VIP Mezzanine",
+      pl_lbl_sqm: "3. Plot dimensions (Frontage × Depth)",
+      lbl_front: "Aisle frontage",
+      lbl_depth: "Plot depth",
+      pl_lbl_addons: "4. Architecture & interactive tech packages",
+      ad_carp: "Timber Slat & BCN Millwork",
+      ad_touch: '55" Touch Kiosk / Lead Game',
+      ad_led: "LED Video Wall & Aerial Rigging",
+      ad_cat: "VIP Hospitality & Tasting Bar",
+      ad_pod: "Product Display Plinths",
+      vw_cad: "1:50 CAD Blueprint",
+      vw_3d: "3D Architectural Maquette (360°)",
+      btn_dl_svg: "Download .SVG Plan",
+      mq_hint: "Drag to orbit 360° · Scaled architectural maquette",
+      cam_iso: "3/4 Iso",
+      cam_front: "Main Aisle",
+      cam_top: "Top Plan",
+      zn_1: "Exhibition & Flow",
+      zn_2: "B2B Meetings / VIP",
+      zn_3: "Storage & DB Room",
+      zn_4: "Est. Electrical Load",
+      bs_1_dt: "Simultaneous capacity",
+      bs_2_dt: "Max height & Rigging",
+      bs_3_dt: "Barcelona Workshop schedule",
+      bp_cta: "Attach this technical schedule & CAD plan to proposal request →",
       proj_h2:
         'Built projects at Fira Barcelona and European venues. <span class="muted">From high-tech pavilions for HP and NVIDIA to bespoke gala scenography inside Barcelona landmarks.</span>',
       c1_desc:
@@ -237,178 +287,134 @@
     }
   };
 
+  function fmtDec(n, digits) {
+    var s = n.toFixed(digits === undefined ? 1 : digits);
+    return lang === "en" ? s : s.replace(".", ",");
+  }
+
+  function ensure3DInitialized() {
+    if (!maquette3D && window.NexoStandEngine && window.NexoStandEngine.createMaquette3D) {
+      maquette3D = window.NexoStandEngine.createMaquette3D(
+        document.getElementById("maquette-canvas"),
+        document.getElementById("pane-3d")
+      );
+    }
+    return maquette3D;
+  }
+
   /* ------------------------------------------------------------------------
-     1. Live Parametric 2D Architectural SVG Floorplan Renderer
+     1. Update CAD 1:50, 3D Maquette, Zone Breakdown & Electrical Calculations
      ------------------------------------------------------------------------ */
-  function renderBlueprint() {
-    var layer = document.getElementById("bp-dynamic-layer");
-    if (!layer) return;
+  function updatePlanner() {
+    var W = plan.widthM;
+    var D = plan.depthM;
+    var groundSqm = W * D;
+    var upperSqm = plan.layout === "doble" ? Math.round(groundSqm * 0.45) : 0;
+    var totalSqm = groundSqm + upperSqm;
 
-    var sqm = plan.sqm;
-    var ratio = plan.layout === "esquina" ? 1.35 : 1.15;
-    var wMeters = Math.sqrt(sqm * ratio);
-    var dMeters = sqm / wMeters;
+    document.getElementById("w-readout").textContent = fmtDec(W, 1) + " m";
+    document.getElementById("d-readout").textContent = fmtDec(D, 1) + " m";
+    document.getElementById("sqm-readout").textContent = totalSqm + " m²";
 
-    var dimStr =
-      (lang === "en" ? wMeters.toFixed(1) : wMeters.toFixed(1).replace(".", ",")) +
-      " × " +
-      (lang === "en" ? dMeters.toFixed(1) : dMeters.toFixed(1).replace(".", ",")) +
-      " m · " +
-      sqm +
-      " m²";
+    var sqmLbl = document.getElementById("sqm-breakdown-lbl");
+    if (plan.layout === "doble") {
+      sqmLbl.textContent =
+        (lang === "en" ? "Built area (" : "Superficie construida (") +
+        groundSqm +
+        " m² + " +
+        upperSqm +
+        " m² VIP)";
+    } else {
+      sqmLbl.textContent =
+        lang === "en"
+          ? "Plot surface area"
+          : lang === "ca"
+          ? "Superfície de parcel·la"
+          : "Superficie en planta";
+    }
+
+    // Compute exact architectural area breakdown
+    var stW = Math.max(1.5, Math.min(2.6, W * 0.26));
+    var stD = Math.max(1.4, Math.min(2.2, D * 0.32));
+    var storeArea = stW * stD;
+    var meetArea = groundSqm * 0.24 + upperSqm * 0.85;
+    var hospArea = plan.addons.catering ? Math.min(10, groundSqm * 0.14) : 0;
+    var expoArea = Math.max(6, groundSqm - storeArea - groundSqm * 0.24 - hospArea);
+
+    var kw =
+      3.2 +
+      totalSqm * 0.06 +
+      (plan.addons.led ? 3.5 : 0) +
+      (plan.addons.tactil ? 0.8 : 0) +
+      (plan.addons.catering ? 2.2 : 0);
+
+    document.getElementById("zn-expo-val").textContent = fmtDec(expoArea, 1) + " m²";
+    document.getElementById("zn-meet-val").textContent = fmtDec(meetArea + hospArea, 1) + " m²";
+    document.getElementById("zn-store-val").textContent = fmtDec(storeArea, 1) + " m²";
+    document.getElementById("zn-kw-val").textContent = fmtDec(kw, 1) + " kW · 380V";
+
+    // Simultaneous visitor capacity, regulatory height & production timeline
+    var minP = Math.max(5, Math.round(totalSqm / 3.5));
+    var maxP = Math.max(8, Math.round(totalSqm / 2.4));
+    document.getElementById("bs-cap").textContent =
+      minP + " – " + maxP + (lang === "en" ? " people" : lang === "ca" ? " persones" : " personas");
+
+    var maxH =
+      plan.layout === "doble"
+        ? lang === "en"
+          ? "H 5.80 m · Mezzanine Deck"
+          : "H 5,80 m · Doble Nivel"
+        : plan.addons.led
+        ? lang === "en"
+          ? "H 4.50 m · Suspended Rigging"
+          : "H 4,50 m · Pórtico Rigging"
+        : lang === "en"
+        ? "H 3.60 m · Standard Carpentry"
+        : "H 3,60 m · Carpintería Ferial";
+    document.getElementById("bs-zones").textContent = maxH;
+
+    var buildWeeks = totalSqm > 95 || plan.layout === "doble" ? "3–4" : "2–3";
+    var buildDays = totalSqm > 95 || plan.layout === "doble" ? "4–5" : "2–3";
+    document.getElementById("bs-lead").textContent =
+      lang === "en"
+        ? "CAD 5d · BCN Shop " + buildWeeks + "w · On-site " + buildDays + "d"
+        : lang === "ca"
+        ? "Plànols 5d · Taller " + buildWeeks + " set. · Muntatge " + buildDays + "d"
+        : "Planos 5d · Taller " + buildWeeks + " sem. · Montaje " + buildDays + "d";
+
+    // Render 1:50 CAD SVG Blueprint
+    if (window.NexoStandEngine && window.NexoStandEngine.renderCADBlueprint) {
+      window.NexoStandEngine.renderCADBlueprint(
+        document.getElementById("bp-svg"),
+        plan,
+        lang
+      );
+    }
+
+    // Update 3D Maquette if initialized / visible
+    if (viewMode === "3d") {
+      var m3 = ensure3DInitialized();
+      if (m3) m3.update(plan);
+    } else if (maquette3D) {
+      maquette3D.update(plan);
+    }
 
     var layoutLabel = {
-      isla: lang === "ca" ? "Illa 4 cares" : lang === "en" ? "Island 4 open sides" : "Isla 4 caras",
-      esquina: lang === "ca" ? "Cantonada 2 cares" : lang === "en" ? "Corner 2 open sides" : "Esquina 2 caras",
-      doble: lang === "ca" ? "Doble Alçada VIP" : lang === "en" ? "Double-Deck VIP" : "Doble Altura VIP"
+      isla: lang === "ca" ? "Illa 4 cares" : lang === "en" ? "Island (4 open sides)" : "Isla (4 caras)",
+      peninsula: lang === "ca" ? "Península 3 cares" : lang === "en" ? "Peninsula (3 open sides)" : "Península (3 caras)",
+      esquina: lang === "ca" ? "Cantonada 2 cares" : lang === "en" ? "Corner (2 open sides)" : "Esquina (2 caras)",
+      doble: lang === "ca" ? "Doble Alçada Mezzanine VIP" : lang === "en" ? "Double-Deck VIP Mezzanine" : "Doble Altura Mezzanine VIP"
     }[plan.layout];
 
-    document.getElementById("bp-title").textContent =
-      (lang === "ca" ? "Planta tècnica · " : lang === "en" ? "Technical floorplan · " : "Planta técnica · ") +
-      layoutLabel;
-    document.getElementById("bp-dims").textContent = dimStr;
-    document.getElementById("sqm-readout").textContent = sqm + " m²";
-
-    // Scale SVG footprint dynamically inside 480x310 canvas
-    var scale = Math.min(1, 0.56 + (sqm / 180) * 0.44);
-    var bw = Math.round(330 * scale);
-    var bh = Math.round(212 * scale);
-    var bx = Math.round((480 - bw) / 2);
-    var by = Math.round((310 - bh) / 2);
-
-    var lblStore = lang === "en" ? "STORAGE" : lang === "ca" ? "MAGATZEM" : "ALMACÉN";
-    var lblMeet = lang === "en" ? "MEETING / VIP" : lang === "ca" ? "REUNIÓ VIP" : "SALA REUNIÓN";
-    var lblDesk = lang === "en" ? "RECEPTION" : lang === "ca" ? "RECEPCIÓ" : "MOSTRADOR";
-    var lblTouch = lang === "en" ? "TOUCH KIOSK" : "TÓTEM TÁCTIL";
-    var lblDeck = lang === "en" ? "UPPER VIP DECK" : lang === "ca" ? "PLANTA SUPERIOR" : "2ª PLANTA VIP";
-
-    var svgParts = [];
-
-    // Main platform raised deck
-    svgParts.push(
-      '<rect x="' + bx + '" y="' + by + '" width="' + bw + '" height="' + bh + '" fill="#FAF8F4" stroke="#151413" stroke-width="2" />'
-    );
-
-    // Structural perimeter walls depending on Island vs Corner vs Double-Deck
-    if (plan.layout === "esquina") {
-      // Back wall + Left wall thick structural carpentry
-      svgParts.push(
-        '<line x1="' + bx + '" y1="' + by + '" x2="' + (bx + bw) + '" y2="' + by + '" stroke="#151413" stroke-width="7" />'
-      );
-      svgParts.push(
-        '<line x1="' + bx + '" y1="' + by + '" x2="' + bx + '" y2="' + (by + bh) + '" stroke="#151413" stroke-width="7" />'
-      );
-    } else {
-      // Island central core column & architectural corner pylons
-      svgParts.push(
-        '<rect x="' + (bx + 8) + '" y="' + (by + 8) + '" width="14" height="14" fill="#151413" />'
-      );
-      svgParts.push(
-        '<rect x="' + (bx + bw - 22) + '" y="' + (by + 8) + '" width="14" height="14" fill="#151413" />'
-      );
-    }
-
-    // Concealed storage / technical room top-left
-    var sw = Math.max(64, Math.round(bw * 0.25));
-    var sh = Math.max(46, Math.round(bh * 0.32));
-    svgParts.push(
-      '<rect x="' + (bx + 6) + '" y="' + (by + 6) + '" width="' + sw + '" height="' + sh + '" fill="#E4E0D7" stroke="#151413" stroke-width="1.4" />'
-    );
-    svgParts.push(
-      '<text x="' + (bx + 6 + sw / 2) + '" y="' + (by + 10 + sh / 2) + '" text-anchor="middle" font-size="9.5" font-weight="700" fill="#151413">' + lblStore + "</text>"
-    );
-
-    // Meeting / Hospitality zone top-right
-    var mw = Math.max(88, Math.round(bw * 0.38));
-    var mh = Math.max(58, Math.round(bh * 0.42));
-    var mx = bx + bw - mw - 10;
-    var my = by + 10;
-    svgParts.push(
-      '<rect x="' + mx + '" y="' + my + '" width="' + mw + '" height="' + mh + '" rx="4" fill="' +
-        (plan.addons.catering ? "rgba(194,23,53,0.08)" : "#EFECE6") +
-        '" stroke="#8A8377" stroke-dasharray="4 3" stroke-width="1.2" />'
-    );
-    svgParts.push(
-      '<circle cx="' + (mx + mw / 2) + '" cy="' + (my + mh / 2 - 3) + '" r="13" fill="#FFFFFF" stroke="#151413" stroke-width="1.3" />'
-    );
-    svgParts.push(
-      '<text x="' + (mx + mw / 2) + '" y="' + (my + mh - 6) + '" text-anchor="middle" font-size="9" font-weight="600" fill="#4A4640">' + lblMeet + "</text>"
-    );
-
-    // Double-deck mezzanine overlay
-    if (plan.layout === "doble") {
-      svgParts.push(
-        '<rect x="' + (bx + 14) + '" y="' + (by + 14) + '" width="' + Math.round(bw * 0.52) + '" height="' + Math.round(bh * 0.54) + '" fill="rgba(194,23,53,0.10)" stroke="#C21735" stroke-width="1.8" stroke-dasharray="6 3" />'
-      );
-      svgParts.push(
-        '<text x="' + (bx + 24) + '" y="' + (by + Math.round(bh * 0.54) + 6) + '" font-size="9.5" font-weight="700" fill="#C21735">' + lblDeck + "</text>"
-      );
-    }
-
-    // LED Video Wall / Suspended Canopy Rigging bar
-    if (plan.addons.led) {
-      svgParts.push(
-        '<rect x="' + (bx + Math.round(bw * 0.22)) + '" y="' + (by - 7) + '" width="' + Math.round(bw * 0.56) + '" height="7" rx="2" fill="#C21735" />'
-      );
-    }
-
-    // Front Reception Counter
-    var dw = Math.max(72, Math.round(bw * 0.28));
-    var dx = bx + Math.round(bw * 0.14);
-    var dy = by + bh - 34;
-    svgParts.push(
-      '<rect x="' + dx + '" y="' + dy + '" width="' + dw + '" height="20" rx="3" fill="#151413" />'
-    );
-    svgParts.push(
-      '<text x="' + (dx + dw / 2) + '" y="' + (dy + 13) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">' + lblDesk + "</text>"
-    );
-
-    // Interactive Touchscreen Kiosk / Lead-Capture Game Totem!
-    if (plan.addons.tactil) {
-      var tx = bx + bw - 88;
-      var ty = by + bh - 40;
-      svgParts.push(
-        '<rect x="' + tx + '" y="' + ty + '" width="74" height="26" rx="4" fill="#C21735" />'
-      );
-      svgParts.push(
-        '<text x="' + (tx + 37) + '" y="' + (ty + 16) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">' + lblTouch + "</text>"
-      );
-    }
-
-    // Dimension callout line bottom
-    svgParts.push(
-      '<line x1="' + bx + '" y1="' + (by + bh + 16) + '" x2="' + (bx + bw) + '" y2="' + (by + bh + 16) + '" stroke="#66615A" stroke-width="1" />'
-    );
-    svgParts.push(
-      '<text x="240" y="' + (by + bh + 29) + '" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2E2C29">' + dimStr + "</text>"
-    );
-
-    layer.innerHTML = svgParts.join("");
-
-    // Update bottom 3 blueprint metrics
-    var minP = Math.max(4, Math.round(sqm / 3.6));
-    var maxP = Math.max(7, Math.round(sqm / 2.5));
-    document.getElementById("bs-cap").textContent =
-      minP + " – " + maxP + (lang === "en" ? " visitors" : lang === "ca" ? " persones" : " personas");
-
-    var zones = [];
-    zones.push(lang === "en" ? "Storage" : lang === "ca" ? "Magatzem" : "Almacén");
-    zones.push("VIP");
-    if (plan.addons.tactil) zones.push(lang === "en" ? "Touch Kiosk" : "Tótem Táctil");
-    if (plan.addons.led) zones.push("LED");
-    document.getElementById("bs-zones").textContent = zones.join(" + ");
-
-    var prodRoute =
-      plan.fair.indexOf("Europa") !== -1
-        ? lang === "en"
-          ? "BCN Design + EU Partner"
-          : "Diseño BCN + Red Europea"
-        : lang === "en"
-        ? "Barcelona Workshop · Turnkey"
-        : lang === "ca"
-        ? "Taller Barcelona · Clau en mà"
-        : "Taller Barcelona · Llave en mano";
-    document.getElementById("bs-lead").textContent = prodRoute;
+    var dimStr =
+      fmtDec(W, 1) +
+      " × " +
+      fmtDec(D, 1) +
+      " m (" +
+      totalSqm +
+      " m² · " +
+      fmtDec(kw, 1) +
+      " kW)";
 
     updateBriefPreview(dimStr, layoutLabel);
   }
@@ -428,61 +434,64 @@
 
     var activeAddons = [];
     if (plan.addons.carpinteria)
-      activeAddons.push(lang === "en" ? "Custom Carpentry" : lang === "ca" ? "Fusteria a mida" : "Carpintería a medida");
+      activeAddons.push(lang === "en" ? "BCN Custom Millwork" : lang === "ca" ? "Fusteria Taller BCN" : "Carpintería Taller BCN");
     if (plan.addons.tactil)
-      activeAddons.push(lang === "en" ? "Interactive Touch Kiosk" : "Tótem Táctil Interactivo");
-    if (plan.addons.led) activeAddons.push("LED & AV");
-    if (plan.addons.catering) activeAddons.push("Hospitality & Catering");
+      activeAddons.push(lang === "en" ? '55" Interactive Touch Kiosk' : 'Tótem Táctil 55" Captación Leads');
+    if (plan.addons.led)
+      activeAddons.push(lang === "en" ? "LED Wall & Rigging" : "Videowall LED & Pórtico Aéreo");
+    if (plan.addons.catering) activeAddons.push("Barra Hospitality / Cata");
+    if (plan.addons.podios)
+      activeAddons.push(lang === "en" ? "Product Plinths" : "Podios de Producto");
 
     var subject;
     var body;
     if (lang === "es") {
-      subject = "Solicitud de Presupuesto — " + need + (comp ? " (" + comp + ")" : "");
+      subject = "Memoria Técnica & Presupuesto — " + need + (comp ? " (" + comp + ")" : "");
       body =
         "Buenos días, equipo de Nexo Events," +
         (comp ? "\nEmpresa: " + comp : "") +
-        "\n\nNos gustaría solicitar propuesta y presupuesto para nuestro próximo proyecto:\n" +
-        "• Tipo: " +
+        "\n\nSolicitamos valoración técnica y presupuesto para el siguiente proyecto:\n" +
+        "• Alcance: " +
         need +
-        "\n• Feria / Fechas: " +
+        "\n• Recinto / Fechas: " +
         dates +
-        "\n• Planta configurada: " +
+        "\n• Implantación CAD: " +
         (layoutLabel || "Isla") +
         " — " +
-        (dimStr || plan.sqm + " m²") +
-        "\n• Equipamiento: " +
-        (activeAddons.join(", ") || "Llave en mano");
+        dimStr +
+        "\n• Partidas seleccionadas: " +
+        (activeAddons.join(", ") || " Construcción llave en mano");
     } else if (lang === "ca") {
-      subject = "Sol·licitud de Pressupost — " + need + (comp ? " (" + comp + ")" : "");
+      subject = "Memòria Tècnica & Pressupost — " + need + (comp ? " (" + comp + ")" : "");
       body =
         "Bon dia, equip de Nexo Events," +
         (comp ? "\nEmpresa: " + comp : "") +
-        "\n\nEns agradaria sol·licitar proposta i pressupost per al nostre proper projecte:\n" +
-        "• Tipus: " +
+        "\n\nSol·licitem valoració tècnica i pressupost per al següent projecte:\n" +
+        "• Abast: " +
         need +
-        "\n• Fira / Dates: " +
+        "\n• Recinte / Dates: " +
         dates +
-        "\n• Planta configurada: " +
+        "\n• Implantació CAD: " +
         (layoutLabel || "Illa") +
         " — " +
-        (dimStr || plan.sqm + " m²") +
-        "\n• Equipament: " +
+        dimStr +
+        "\n• Partides seleccionades: " +
         (activeAddons.join(", ") || "Clau en mà");
     } else {
-      subject = "Proposal Request — " + need + (comp ? " (" + comp + ")" : "");
+      subject = "Technical Schedule & Proposal — " + need + (comp ? " (" + comp + ")" : "");
       body =
         "Hello Nexo Events Team," +
         (comp ? "\nCompany: " + comp : "") +
-        "\n\nWe would like to request a design and build proposal for our upcoming event:\n" +
+        "\n\nWe would like to request a technical review and turnkey proposal:\n" +
         "• Scope: " +
         need +
         "\n• Venue / Dates: " +
         dates +
-        "\n• Configured footprint: " +
+        "\n• CAD Footprint: " +
         (layoutLabel || "Island") +
         " — " +
-        (dimStr || plan.sqm + " m²") +
-        "\n• Modules: " +
+        dimStr +
+        "\n• Selected packages: " +
         (activeAddons.join(", ") || "Turnkey build");
     }
 
@@ -508,15 +517,80 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Event Listeners
+     3. Event Listeners (View Switcher, Sliders, Download .SVG, Cases, I18N)
      ------------------------------------------------------------------------ */
+  document.querySelectorAll(".view-switch__btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-view") || "cad";
+      viewMode = target;
+      document.querySelectorAll(".view-switch__btn").forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle("is-active", on);
+        b.setAttribute("aria-selected", on ? "true" : "false");
+      });
+
+      var cadPane = document.getElementById("pane-cad");
+      var m3Pane = document.getElementById("pane-3d");
+      if (target === "3d") {
+        if (cadPane) cadPane.hidden = true;
+        if (m3Pane) m3Pane.hidden = false;
+        var m3 = ensure3DInitialized();
+        if (m3) {
+          m3.setActive(true);
+          m3.update(plan);
+        }
+      } else {
+        if (m3Pane) m3Pane.hidden = true;
+        if (cadPane) cadPane.hidden = false;
+        if (maquette3D) maquette3D.setActive(false);
+      }
+    });
+  });
+
+  document.querySelectorAll("[data-cam]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var preset = btn.getAttribute("data-cam");
+      var m3 = ensure3DInitialized();
+      if (m3 && preset) m3.setCameraPreset(preset);
+    });
+  });
+
+  // Download 1:50 Scaled CAD SVG Blueprint!
+  var dlBtn = document.getElementById("download-cad-btn");
+  if (dlBtn) {
+    dlBtn.addEventListener("click", function () {
+      var svgNode = document.getElementById("bp-svg");
+      if (!svgNode) return;
+      var serialized =
+        '<?xml version="1.0" encoding="UTF-8"?>\n' + svgNode.outerHTML;
+      var blob = new Blob([serialized], { type: "image/svg+xml;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download =
+        "plano-cad-nexo-events-" +
+        plan.layout +
+        "-" +
+        plan.widthM +
+        "x" +
+        plan.depthM +
+        "m.svg";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () {
+        URL.revokeObjectURL(url);
+      }, 1000);
+    });
+  }
+
   document.querySelectorAll("#pl-fair .p-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       plan.fair = btn.getAttribute("data-fair") || plan.fair;
       document.querySelectorAll("#pl-fair .p-btn").forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
       });
-      renderBlueprint();
+      updatePlanner();
     });
   });
 
@@ -526,15 +600,22 @@
       document.querySelectorAll("#pl-layout .p-btn").forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
       });
-      renderBlueprint();
+      updatePlanner();
     });
   });
 
-  var sqmRange = document.getElementById("sqm-range");
-  if (sqmRange) {
-    sqmRange.addEventListener("input", function () {
-      plan.sqm = parseInt(sqmRange.value, 10) || 64;
-      renderBlueprint();
+  var wRange = document.getElementById("w-range");
+  var dRange = document.getElementById("d-range");
+  if (wRange) {
+    wRange.addEventListener("input", function () {
+      plan.widthM = parseInt(wRange.value, 10) || 8;
+      updatePlanner();
+    });
+  }
+  if (dRange) {
+    dRange.addEventListener("input", function () {
+      plan.depthM = parseInt(dRange.value, 10) || 8;
+      updatePlanner();
     });
   }
 
@@ -544,7 +625,7 @@
       if (!key) return;
       plan.addons[key] = !plan.addons[key];
       btn.classList.toggle("is-active", plan.addons[key]);
-      renderBlueprint();
+      updatePlanner();
     });
   });
 
@@ -577,12 +658,12 @@
       document.querySelectorAll("#b-need .b-chip").forEach(function (c) {
         c.classList.toggle("is-selected", c === chip);
       });
-      renderBlueprint();
+      updatePlanner();
     });
   });
   ["b-company", "b-date"].forEach(function (id) {
     var el = document.getElementById(id);
-    if (el) el.addEventListener("input", renderBlueprint);
+    if (el) el.addEventListener("input", updatePlanner);
   });
 
   // Trilingual switcher (ES / CA / EN)
@@ -604,7 +685,7 @@
         var k = el.getAttribute("data-i18n-html");
         if (dict[k]) el.innerHTML = dict[k];
       });
-      renderBlueprint();
+      updatePlanner();
     });
   });
 
@@ -632,5 +713,5 @@
     if (cntSec) io.observe(cntSec);
   }
 
-  renderBlueprint();
+  updatePlanner();
 })();

@@ -86,12 +86,12 @@
       </div>
     </section>
 
-    <!-- SCREEN 2: INTERACTIVE ARCHITECTURAL STAND FLOORPLAN & INTERACTIVE TOUCH PLANNER -->
+    <!-- SCREEN 2: COMPLETE DUAL-MODE 1:50 CAD BLUEPRINT & 3D ARCHITECTURAL MAQUETTE PLANNER -->
     <section class="section section--plaster" id="planificador" aria-labelledby="plan-h2">
       <div class="wrap">
         <div class="sec-head">
           <h2 id="plan-h2" data-i18n-html="plan_h2">
-            Planificador espacial de stand y activaciones en feria. <span class="muted">Dimensione la planta arquitectónica, añada pantallas táctiles interactivas o audiovisuales y envíe el briefing directo a nuestro equipo técnico.</span>
+            Planificador espacial de stand y activaciones en feria. <span class="muted">Dimensione frente y fondo al metro, alterne entre el plano técnico CAD acotado 1:50 y la maqueta 3D interactiva, y envíe el desglose completo a nuestro estudio.</span>
           </h2>
         </div>
 
@@ -109,72 +109,123 @@
 
             <div>
               <span class="p-label" data-i18n="pl_lbl_type">2. Implantación arquitectónica en pabellón</span>
-              <div class="p-grid-3" id="pl-layout">
-                <button type="button" class="p-btn is-active" data-layout="isla" data-i18n="ly_isla">Isla (4 caras)</button>
+              <div class="p-grid-2" id="pl-layout">
+                <button type="button" class="p-btn is-active" data-layout="isla" data-i18n="ly_isla">Isla (4 caras abiertas)</button>
+                <button type="button" class="p-btn" data-layout="peninsula" data-i18n="ly_pen">Península (3 caras)</button>
                 <button type="button" class="p-btn" data-layout="esquina" data-i18n="ly_esq">Esquina (2 caras)</button>
-                <button type="button" class="p-btn" data-layout="doble" data-i18n="ly_dob">Doble Altura VIP</button>
+                <button type="button" class="p-btn" data-layout="doble" data-i18n="ly_dob">Doble Altura Mezzanine VIP</button>
               </div>
             </div>
 
             <div>
-              <div class="sqm-head">
-                <label for="sqm-range" class="p-label" style="margin:0;" data-i18n="pl_lbl_sqm">3. Superficie del stand</label>
-                <span class="sqm-val" id="sqm-readout">64 m²</span>
+              <span class="p-label" data-i18n="pl_lbl_sqm">3. Dimensiones reales de parcela (Frente × Fondo)</span>
+              <div class="dims-grid">
+                <div>
+                  <div class="dim-top">
+                    <label for="w-range" data-i18n="lbl_front">Frente pasillo</label>
+                    <strong id="w-readout">8,0 m</strong>
+                  </div>
+                  <input type="range" id="w-range" class="sqm-slider" min="4" max="16" step="1" value="8" />
+                </div>
+                <div>
+                  <div class="dim-top">
+                    <label for="d-range" data-i18n="lbl_depth">Fondo parcela</label>
+                    <strong id="d-readout">8,0 m</strong>
+                  </div>
+                  <input type="range" id="d-range" class="sqm-slider" min="3" max="12" step="1" value="8" />
+                </div>
+                <div class="sqm-summary-row">
+                  <span id="sqm-breakdown-lbl">Superficie construida total</span>
+                  <span class="sqm-val" id="sqm-readout">64 m²</span>
+                </div>
               </div>
-              <input type="range" id="sqm-range" class="sqm-slider" min="18" max="180" step="6" value="64" />
             </div>
 
             <div>
-              <span class="p-label" data-i18n="pl_lbl_addons">4. Equipamiento y captación interactiva (multiselección)</span>
+              <span class="p-label" data-i18n="pl_lbl_addons">4. Partidas de arquitectura y captación interactiva</span>
               <div class="p-grid-2" id="pl-addons">
-                <button type="button" class="p-btn p-btn--addon is-active" data-addon="carpinteria" data-i18n="ad_carp">Carpintería a medida (Taller BCN)</button>
-                <button type="button" class="p-btn p-btn--addon is-active" data-addon="tactil" data-i18n="ad_touch"> Tótem Táctil / Juego Captación Leads</button>
-                <button type="button" class="p-btn p-btn--addon" data-addon="led" data-i18n="ad_led">Pantalla LED &amp; Iluminación Aérea</button>
-                <button type="button" class="p-btn p-btn--addon" data-addon="catering" data-i18n="ad_cat">Zona Hospitality, Catering &amp; Azafatas</button>
+                <button type="button" class="p-btn p-btn--addon is-active" data-addon="carpinteria" data-i18n="ad_carp">Celosía &amp; Carpintería Taller BCN</button>
+                <button type="button" class="p-btn p-btn--addon is-active" data-addon="tactil" data-i18n="ad_touch">Tótem Táctil 55&quot; / Juego Leads</button>
+                <button type="button" class="p-btn p-btn--addon is-active" data-addon="led" data-i18n="ad_led">Videowall LED &amp; Pórtico Rigging</button>
+                <button type="button" class="p-btn p-btn--addon" data-addon="catering" data-i18n="ad_cat">Barra Hospitality / Cata VIP</button>
+                <button type="button" class="p-btn p-btn--addon is-active" data-addon="podios" data-i18n="ad_pod">Podios Expositores Producto</button>
               </div>
             </div>
           </div>
 
-          <!-- Right: Live Parametric SVG Architectural Floorplan -->
+          <!-- Right: Dual-Mode CAD 1:50 & 3D Maquette Architectural Workbench -->
           <div class="blueprint-board">
-            <div class="blueprint-top">
-              <strong id="bp-title">Planta técnica preliminar · Isla 4 caras</strong>
-              <span id="bp-dims">8,0 × 8,0 m · 64 m²</span>
+            <div class="blueprint-toolbar">
+              <div class="view-switch" role="tablist" aria-label="Vista técnica del stand">
+                <button type="button" class="view-switch__btn is-active" data-view="cad" role="tab" aria-selected="true" data-i18n="vw_cad">Plano CAD Acotado 1:50</button>
+                <button type="button" class="view-switch__btn" data-view="3d" role="tab" aria-selected="false" data-i18n="vw_3d">Maqueta 3D Interactiva (360°)</button>
+              </div>
+
+              <div class="toolbar-right">
+                <button type="button" class="cam-btn" id="download-cad-btn" data-i18n="btn_dl_svg">Descargar Plano .SVG</button>
+              </div>
             </div>
 
-            <div class="blueprint-svg-wrap">
-              <svg id="bp-svg" class="blueprint-svg" viewBox="0 0 480 310" role="img" aria-label="Esquema arquitectónico en planta del stand configurado">
-                <!-- Grid lines -->
-                <defs>
-                  <pattern id="bpGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                    <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#DCD6CA" stroke-width="0.8" />
-                  </pattern>
-                </defs>
-                <rect x="0" y="0" width="480" height="310" fill="url(#bpGrid)" />
+            <div class="workbench-stage">
+              <!-- View 1: Complete 1:50 Scaled Architectural CAD Blueprint -->
+              <div class="cad-pane" id="pane-cad">
+                <svg id="bp-svg" class="blueprint-svg" viewBox="0 0 760 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Plano técnico CAD acotado escala 1:50 del stand ferial"></svg>
+              </div>
 
-                <!-- Dynamic Stand Footprint rendered by motion.js -->
-                <g id="bp-dynamic-layer"></g>
-              </svg>
+              <!-- View 2: Live 360° Three.js Architectural Maquette -->
+              <div class="maquette-pane" id="pane-3d" hidden>
+                <canvas id="maquette-canvas" class="maquette-canvas"></canvas>
+                <div class="maquette-overlay">
+                  <span class="maquette-tag" data-i18n="mq_hint">Arrastre para orbitar 360° · Maqueta arquitectónica a escala</span>
+                  <div class="maquette-cam-bar">
+                    <button type="button" class="cam-btn" data-cam="iso" data-i18n="cam_iso">3/4 Iso</button>
+                    <button type="button" class="cam-btn" data-cam="front" data-i18n="cam_front">Acceso Pasillo</button>
+                    <button type="button" class="cam-btn" data-cam="top" data-i18n="cam_top">Cenital</button>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <dl class="blueprint-specs">
-              <div>
-                <dt data-i18n="bs_1_dt">Capacidad simultánea</dt>
-                <dd id="bs-cap">18 – 24 personas</dd>
+            <!-- Complete Zone Schedule, Electrical Load & Production Timeline -->
+            <div class="tech-schedule">
+              <div class="zone-bars">
+                <div class="zone-cell">
+                  <span data-i18n="zn_1">Exposición &amp; Flujo</span>
+                  <strong id="zn-expo-val">36,2 m²</strong>
+                </div>
+                <div class="zone-cell">
+                  <span data-i18n="zn_2">Reuniones B2B / VIP</span>
+                  <strong id="zn-meet-val">16,8 m²</strong>
+                </div>
+                <div class="zone-cell">
+                  <span data-i18n="zn_3">Almacén &amp; Cuadro DB</span>
+                  <strong id="zn-store-val">5,4 m²</strong>
+                </div>
+                <div class="zone-cell">
+                  <span data-i18n="zn_4">Cuadro Eléctrico Est.</span>
+                  <strong id="zn-kw-val">11,3 kW · 380V</strong>
+                </div>
               </div>
-              <div>
-                <dt data-i18n="bs_2_dt">Zonas integradas</dt>
-                <dd id="bs-zones">Almacén + Reunión + Tótem</dd>
-              </div>
-              <div>
-                <dt data-i18n="bs_3_dt">Producción recomendada</dt>
-                <dd id="bs-lead">Taller Barcelona · Llave en mano</dd>
-              </div>
-            </dl>
 
-            <a href="#contacto" class="btn btn--dark" style="width:100%;" id="apply-plan-btn" data-i18n="bp_cta">
-              Cargar esta planta en la solicitud de presupuesto →
-            </a>
+              <dl class="blueprint-specs">
+                <div>
+                  <dt data-i18n="bs_1_dt">Aforo operativo simultáneo</dt>
+                  <dd id="bs-cap">18 – 26 personas</dd>
+                </div>
+                <div>
+                  <dt data-i18n="bs_2_dt">Altura normativa &amp; Rigging</dt>
+                  <dd id="bs-zones">H 4,50 m · Pórtico Aéreo</dd>
+                </div>
+                <div>
+                  <dt data-i18n="bs_3_dt">Cronograma Taller Barcelona</dt>
+                  <dd id="bs-lead">Planos 5d · Taller 3 sem. · Montaje 3d</dd>
+                </div>
+              </dl>
+
+              <a href="#contacto" class="btn btn--dark" style="width:100%;" id="apply-plan-btn" data-i18n="bp_cta">
+                Adjuntar esta memoria técnica y plano a la solicitud de presupuesto →
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -395,6 +446,8 @@
     <a href="#contacto" class="btn btn--crimson btn--sm" data-i18n="mob_cta">Presupuesto</a>
   </nav>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="stand-planner.js" defer></script>
   <script src="motion.js" defer></script>
 </body>
 </html>
