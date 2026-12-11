@@ -1,660 +1,531 @@
 /* ==========================================================================
-   MARA BRASIL — MOTION, BILINGUAL PT/EN ENGINE, USD SIMULATOR & LIVE WHATSAPP
-   Single smooth-scroll engine (Lenis + GSAP ScrollTrigger), word-mask reveal,
-   interactive Central Florida neighborhood & mortgage console, smart mobile bar.
+   MARA BRASIL — ARCHITECTURAL INTERACTIONS, PT/EN SWITCHER & USD WORKSHEET
+   Zero scroll-jacking, CSS interruptible transitions, blur-bridged photo swap,
+   Foreign National Mortgage calculator, direct WhatsApp & Email dispatch.
    ========================================================================== */
 (function () {
   "use strict";
 
-  var currentLang = "pt";
-  var currentThesis = "vacation";
-  var currentRegion = "windermere";
-  var currentPaymode = "financed";
-  var currentComp = "mara";
+  document.body.classList.add("is-ready");
 
-  /* ------------------------------------------------------------------------
-     1. Bilingual Dictionary (PT-BR & Native US Real Estate EN)
-     ------------------------------------------------------------------------ */
-  var I18N = {
-    pt: {
-      ribbon_pill: "Prévia Exclusiva",
-      ribbon_text: "Novo portal bilíngue de alta velocidade (&lt;1s) desenhado sob medida para <strong>Mara Brasil</strong>.",
-      nav_console: "Bairros & Simulador USD",
-      nav_pillars: "Estratégias",
-      nav_comp: "Diferencial",
-      nav_about: "Sobre Mara",
-      nav_reviews: "Avaliações 5.0★",
-      nav_cta: "Agendar Consultoria",
-      hero_badge_broker: "REALIZE INTERNATIONAL REALTY LLC",
-      hero_title: "Seu imóvel e <em>patrimônio em dólar</em> no coração da Flórida.",
-      hero_lead: "Assessoria imobiliária bilíngue (Português & Inglês) de ponta a ponta em Orlando, Windermere, Winter Garden, Kissimmee e Miami — da aprovação do financiamento americano à entrega das chaves.",
-      hero_cta_primary: "Montar Meu Plano em Dólar",
-      hero_cta_secondary: "Simular Entrada & Bairros",
-      metric_1: "Nota máxima unânime em 53 avaliações verificadas no Google",
-      metric_2: "Entrada em financiamento nos EUA para brasileiros (30 anos)",
-      metric_3: "Condução jurídica, contábil, MLS e vistoria sem barreira de idioma",
-      hero_card_status: "● Atendimento Direto em Orlando & Online",
-      console_kicker: "Console Interativo de Patrimônio",
-      console_title: "Explore os bairros nobres de Orlando e <em>simule sua entrada em dólar.</em>",
-      console_desc: "Alterne entre as teses de compra (Vacation Home perto da Disney, Moradia em distritos escolares A+ ou Construir para Vender) e ajuste o valor do imóvel para visualizar o capital inicial estimado.",
-      tab_vacation: "Vacation Home (Renda AirBnB / Disney)",
-      tab_living: "Moradia Familiar & Escolas A+",
-      tab_spec: "Construir para Vender (Spec Home)",
-      console_live: "MLS Central Florida · Parâmetros Reais",
-      sim_price_lbl: "Valor Estimado do Imóvel (USD)",
-      sim_mode_fin: "Financiamento p/ Estrangeiro",
-      sim_mode_fin_sub: "Entrada ~28% · Prazo até 30 anos",
-      sim_mode_cash: "Aquisição à Vista (Cash)",
-      sim_mode_cash_sub: "Fechamento ágil & poder de barganha",
-      sim_closing_lbl: "Custos Médios de Fechamento",
-      sim_disclaimer: "*Simulação educativa de referência para compradores internacionais (Foreign National Loans). Taxas e aprovação dependem da análise individual junto aos mortgage lenders parceiros na Flórida.",
-      sim_cta: "Enviar Esta Simulação para Mara Brasil →",
-      pillars_kicker: "Portfólio de Atuação na Flórida",
-      pillars_title: "Quatro frentes seguras para <em>dolarizar seu patrimônio.</em>",
-      p1_title: "Casas de Temporada & Renda em Dólar",
-      p1_desc: "Imóveis mobiliados em resorts com zoneamento oficial de Short-Term Rental próximos aos parques da Disney em Kissimmee, Davenport e Orlando, unindo lazer da família e receita recorrente em dólar.",
-      p1_meta: "✓ Zoneamento AirBnB / Booking validado",
-      p2_title: "Moradia & Mudança para a Flórida",
-      p2_desc: "Curadoria de Single-Family Homes e Townhomes em Windermere, Winter Garden, Dr. Phillips, Lake Nona e Winter Park, mapeando distritos escolares A+, segurança e qualidade de vida.",
-      p2_meta: "✓ New Construction & Revenda MLS",
-      p3_title: "Construir para Vender nos EUA",
-      p3_desc: "Estruturação completa para investidores que desejam adquirir terrenos selecionados, construir projetos residenciais de alta liquidez na Flórida e capturar margem de desenvolvimento em dólar.",
-      p3_meta: "✓ Análise de lote, custo/sqft e saída",
-      p4_title: "Venda Estratégica do Seu Imóvel",
-      p4_desc: "Avaliação comparativa real (CMA), posicionamento visual no MLS americano, exposição para compradores locais e internacionais e condução segura do closing e FIRPTA para estrangeiros.",
-      p4_meta: "✓ Distribuição oficial MLS & Realize Realty",
-      comp_kicker: "Segurança Cross-Border",
-      comp_title: "Por que investir com <em>assessoria dedicada ao comprador?</em>",
-      comp_btn_mara: "Com Mara Brasil (Realtor®)",
-      comp_btn_alone: "Sem Assessoria Especializada",
-      c1_lbl: "Custo de Representação na Compra",
-      c2_lbl: "Financiamento & Remessa Cambial",
-      c3_lbl: "Acesso a Inventário & Negociação",
-      c4_lbl: "Vistoria & Pós-Chave",
-      about_kicker: "Quem Conduz Sua Jornada",
-      about_title: "Mara Brasil — <em>Atenção pessoal, rigor técnico e transparência.</em>",
-      about_p1: "Corretora de imóveis licenciada no estado da Flórida associada à Realize International Realty LLC, Mara Brasil construiu reputação nota 5.0 máxima no Google atendendo famílias e investidores do Brasil e dos Estados Unidos em Orlando e Miami.",
-      about_p2: "Fluente em Português e Inglês, atua pessoalmente em cada etapa: definição estratégica do bairro, análise de rentabilidade, pré-aprovação de crédito internacional, condução documental junto à Title Company e entrega organizada do imóvel.",
-      reviews_title: "O que dizem os clientes que <em>já compraram com a Mara.</em>",
-      brief_kicker: "Atendimento Direto no WhatsApp Oficial",
-      brief_title: "Monte seu perfil em 15 segundos e <em>fale direto com a Mara.</em>",
-      brief_desc: "Selecione abaixo seu objetivo, faixa de investimento e região de interesse. A mensagem é estruturada ao vivo para agilizar sua curadoria personalizada no MLS.",
-      chip_goal_lbl: "1. Seu Objetivo na Flórida",
-      chip_region_lbl: "2. Regiões de Preferência (Multi-seleção)",
-      chip_budget_lbl: "3. Faixa de Investimento Total",
-      chip_name_lbl: "4. Seu Nome (Opcional)",
-      wa_online: "● WhatsApp Oficial Verificado (+1 321)",
-      wa_send_cta: "Iniciar Conversa no WhatsApp (+1 321‑987‑3085)",
-      footer_bio: "Consultoria imobiliária bilíngue especializada em compra, venda, Vacation Homes e construção patrimonial em Orlando, Windermere, Winter Garden, Kissimmee e Miami, Flórida.",
-      footer_areas: "Regiões Atendidas (FL)",
-      footer_contact: "Contato Direto",
-      footer_compliance: "Todas as informações financeiras são estimativas educativas e não constituem oferta formal de crédito.",
-      mob_cta: "WhatsApp"
-    },
-    en: {
-      ribbon_pill: "Exclusive Preview",
-      ribbon_text: "High-velocity (&lt;1s) bilingual luxury portal custom-engineered for <strong>Mara Brasil</strong>.",
-      nav_console: "Neighborhoods & USD Calculator",
-      nav_pillars: "Advisory",
-      nav_comp: "Why Mara",
-      nav_about: "About Mara",
-      nav_reviews: "5.0★ Reviews",
-      nav_cta: "Book Consultation",
-      hero_badge_broker: "REALIZE INTERNATIONAL REALTY LLC",
-      hero_title: "Luxury homes &amp; <em>dollar wealth</em> in Central Florida.",
-      hero_lead: "End-to-end bilingual real estate advisory (English & Portuguese) across Orlando, Windermere, Winter Garden, Kissimmee, and Miami — from U.S. mortgage pre-approval to closing table.",
-      hero_cta_primary: "Build My Florida Portfolio",
-      hero_cta_secondary: "Explore Areas & Calculator",
-      metric_1: "Unanimous 5.0-star rating across 53 verified Google Reviews",
-      metric_2: "Down payment options on 30-yr U.S. Foreign National mortgages",
-      metric_3: "Seamless MLS, Title Company, legal & CPA coordination in EN/PT",
-      hero_card_status: "● Direct Advisory in Orlando & Virtual Tours",
-      console_kicker: "Interactive Florida Property Console",
-      console_title: "Explore prime Orlando neighborhoods &amp; <em>estimate your capital.</em>",
-      console_desc: "Switch between investment theses (Disney-corridor Vacation Homes, A+ School District Relocation, or Build-to-Sell Spec Homes) and adjust property value in real time.",
-      tab_vacation: "Vacation Home (Short-Term Rental)",
-      tab_living: "Primary Residence & A+ Schools",
-      tab_spec: "Build-to-Sell (Spec Home Equity)",
-      console_live: "MLS Central Florida · Live Benchmarks",
-      sim_price_lbl: "Target Property Value (USD)",
-      sim_mode_fin: "U.S. Mortgage / Foreign National",
-      sim_mode_fin_sub: "~28% Down · Up to 30-Year Term",
-      sim_mode_cash: "All-Cash Acquisition",
-      sim_mode_cash_sub: "Fast closing & stronger negotiation leverage",
-      sim_closing_lbl: "Estimated Closing Costs",
-      sim_disclaimer: "*Educational estimates for domestic and Foreign National financing. Final rates and LTV depend on lender underwriting in Florida.",
-      sim_cta: "Send This Scenario to Mara Brasil →",
-      pillars_kicker: "Florida Real Estate Advisory",
-      pillars_title: "Four proven strategies to <em>acquire &amp; grow in Florida.</em>",
-      p1_title: "Disney-Area Vacation Homes",
-      p1_desc: "Turnkey resort residences zoned for short-term rentals in Kissimmee, Davenport, and Orlando — combining family vacations with year-round USD hospitality income.",
-      p1_meta: "✓ Verified Short-Term Rental Zoning",
-      p2_title: "Relocation & Family Estates",
-      p2_desc: "Curated Single-Family Homes and Townhomes in Windermere, Winter Garden, Dr. Phillips, Lake Nona, and Winter Park near top-rated Orange & Osceola schools.",
-      p2_meta: "✓ New Construction & MLS Resale",
-      p3_title: "Build-to-Sell Spec Homes",
-      p3_desc: "Full-cycle guidance for investors acquiring prime Florida lots, developing high-demand residential builds, and capturing dollar construction equity upon resale.",
-      p3_meta: "✓ Lot sourcing, cost/sqft & exit CMA",
-      p4_title: "Strategic Home Selling",
-      p4_desc: "Data-backed Comparative Market Analysis (CMA), MLS syndication, domestic & international buyer reach, and smooth Title/FIRPTA closing execution.",
-      p4_meta: "✓ Full MLS & Realize Realty Exposure",
-      comp_kicker: "Buyer Representation Advantage",
-      comp_title: "Why work with a <em>dedicated Florida Realtor®?</em>",
-      comp_btn_mara: "With Mara Brasil (Realtor®)",
-      comp_btn_alone: "Going Direct / Unrepresented",
-      c1_lbl: "Buyer Representation Fee",
-      c2_lbl: "Lending, LLC & Tax Network",
-      c3_lbl: "Inventory & Builder Incentives",
-      c4_lbl: "Inspection & Closing Oversight",
-      about_kicker: "Your Licensed Advisor",
-      about_title: "Mara Brasil — <em>Personal dedication, market depth &amp; clarity.</em>",
-      about_p1: "A licensed Florida Real Estate professional with Realize International Realty LLC, Mara Brasil holds a spotless 5.0-star Google rating serving U.S. and Brazilian families and investors across Orlando and Miami.",
-      about_p2: "Fluent in English and Portuguese, Mara personally oversees neighborhood selection, yield analysis, mortgage lender matching, builder walkthroughs, and Title Company closing.",
-      reviews_title: "Verified feedback from <em>families &amp; investors.</em>",
-      brief_kicker: "Direct Verified WhatsApp Concierge",
-      brief_title: "Configure your brief in 15 seconds &amp; <em>chat directly with Mara.</em>",
-      brief_desc: "Pick your objective, preferred neighborhoods, and budget bracket. Your message updates live so Mara can prepare tailored MLS listings.",
-      chip_goal_lbl: "1. Your Florida Goal",
-      chip_region_lbl: "2. Preferred Areas (Multi-select)",
-      chip_budget_lbl: "3. Target Investment Range",
-      chip_name_lbl: "4. Your Name (Optional)",
-      wa_online: "● Official Verified WhatsApp (+1 321)",
-      wa_send_cta: "Start WhatsApp Chat (+1 321‑987‑3085)",
-      footer_bio: "Bilingual real estate advisory specializing in residential purchases, Vacation Homes, Build-to-Sell investments, and home sales across Orlando, Windermere, Winter Garden, Kissimmee, and Miami.",
-      footer_areas: "Service Areas (FL)",
-      footer_contact: "Direct Contact",
-      footer_compliance: "All financial figures are educational estimates and do not constitute a formal lending commitment.",
-      mob_cta: "WhatsApp"
-    }
-  };
+  var lang = "pt";
+  var thesis = "vacation";
+  var payMode = "financed";
 
-  /* ------------------------------------------------------------------------
-     2. Regional Data & Comparator Data
-     ------------------------------------------------------------------------ */
-  var REGIONS = {
+  var REGION_IMAGES = {
     windermere: {
-      img: "assets/region-windermere.jpg",
-      badge: "Butler Chain of Lakes · Luxury Estates",
-      pt: {
-        title: "Windermere — Mansões & Condomínios de Alto Padrão",
-        desc: "Endereço mais prestigiado da Grande Orlando, cercado pela cadeia de lagos Butler Chain of Lakes, campos de golfe, condomínios fechados e escolas nota A+.",
-        tags: ["Single-Family & Lakefront", "Escolas Nota A+", "Alta Valorização Patrimonial"]
-      },
-      en: {
-        title: "Windermere — Lakefront & Gated Luxury Estates",
-        desc: "Greater Orlando's premier luxury enclave surrounded by the Butler Chain of Lakes, championship golf communities, gated privacy, and A-rated schools.",
-        tags: ["Lakefront & Golf Estates", "A+ School District", "Prime Long-Term Equity"]
-      }
+      src: "assets/region-windermere.jpg",
+      alt: "Vista aérea de residências à beira dos lagos em Windermere, Flórida"
     },
     wintergarden: {
-      img: "assets/region-wintergarden.jpg",
-      badge: "Horizon West & Winter Park · Lifestyle",
-      pt: {
-        title: "Winter Garden & Winter Park — Qualidade de Vida Familiar",
-        desc: "O polo que mais cresce entre famílias brasileiras e americanas (Horizon West), combinando lançamentos de grandes construtoras, charme gastronômico e excelente liquidez.",
-        tags: ["New Construction (Horizon West)", " Perfil Familiar & Escolas A+", " Forte Demanda de Revenda"]
-      },
-      en: {
-        title: "Winter Garden & Winter Park — Master-Planned Living",
-        desc: "Fast-growing Horizon West master-planned communities paired with historic Winter Park charm, top schools, walkable dining, and strong resale demand.",
-        tags: ["Horizon West New Builds", "Top Family Communities", "High Resale Liquidity"]
-      }
+      src: "assets/region-wintergarden.jpg",
+      alt: "Parque e espelho d'água ao pôr do sol em Winter Garden e Winter Park"
     },
     orlando: {
-      img: "assets/region-orlando.jpg",
-      badge: "Dr. Phillips, Lake Nona & Orlando",
-      pt: {
-        title: "Dr. Phillips & Lake Nona — Eixo Médico, Tech & Gastronomia",
-        desc: "Localização central estratégica ao lado da famosa Restaurant Row em Dr. Phillips e do polo de inovação e saúde de Lake Nona, a minutos do aeroporto MCO.",
-        tags: ["Restaurant Row & Medical City", "15–20 min do Aeroporto MCO", "Moradia & Locação Anual"]
-      },
-      en: {
-        title: "Dr. Phillips & Lake Nona — Innovation & Dining Hub",
-        desc: "Central convenience near Dr. Phillips' famed Restaurant Row and Lake Nona's Medical City & sports innovation hub, minutes from Orlando International (MCO).",
-        tags: ["Medical City & Tech Hub", "Near MCO Airport", "Long-Term Executive Rentals"]
-      }
+      src: "assets/region-orlando.jpg",
+      alt: "Horizonte central de Orlando e espelho d'água em Dr. Phillips e Lake Eola"
     },
     kissimmee: {
-      img: "assets/region-kissimmee.jpg",
-      badge: "Disney Corridor · Short-Term Rental Resorts",
-      pt: {
-        title: "Kissimmee & Celebration — Capital Mundial das Vacation Homes",
-        desc: "Condomínios-resort completos com parque aquático, clubhouse e zoneamento legal para locação de curta temporada (AirBnB/VRBO) a poucos minutos da Disney.",
-        tags: ["Zoneamento AirBnB Oficial", "Fluxo Turístico o Ano Todo", "Receita Bruta em Dólar"]
-      },
-      en: {
-        title: "Kissimmee & Celebration — Disney Vacation Home Corridor",
-        desc: "Amenity-rich gated resort communities legally zoned for short-term vacation rentals (AirBnB/VRBO) just minutes from Walt Disney World.",
-        tags: ["Short-Term Rental Zoned", "Year-Round Tourism Demand", "Turnkey USD Cashflow"]
-      }
+      src: "assets/region-kissimmee.jpg",
+      alt: "Orla ao entardecer em Kissimmee, corredor de casas de temporada próximo à Disney"
     }
   };
 
-  var COMP_DATA = {
-    mara: {
-      pt: [
-        ["US$ 0 p/ Comprador*", "Nos EUA, a comissão padrão na compra de construtoras e grande parte do MLS é remunerada pelo vendedor/builder, garantindo defesa exclusiva dos seus interesses."],
-        ["Rede Pré-Homologada", "Conexão direta com mortgage brokers que aprovam brasileiros com renda no Brasil, contadores CPA (abertura de LLC/sucessão) e câmbio registrado."],
-        ["100% do MLS + Builders", "Comparação imparcial entre todas as construtoras de Orlando (incentivos de closing costs e upgrades) sem ficar preso ao estoque de um único plantão."],
-        ["Acompanhamento Real", "Inspeção por vídeo ao vivo caso você esteja no Brasil, conferência de Title Company e indicação de administradoras de temporada e property management."]
-      ],
-      en: [
-        ["$0 Buyer Fee*", "In most Florida new-construction and MLS transactions, brokerage compensation is covered by the seller or builder while Mara represents your side."],
-        ["Vetted Lending & CPA", "Direct introductions to Florida Foreign National & domestic mortgage lenders, cross-border CPAs (LLC structuring), and licensed Title Companies."],
-        ["Full MLS + All Builders", "Unbiased side-by-side comparison of closing-cost credits and builder incentives across every community instead of a single sales office."],
-        ["Walkthrough to Post-Close", "Live video inspections for remote buyers, closing statement review, and vetted short-term rental or property management partners."]
-      ]
+  var COPY = {
+    pt: {
+      nav_regions: "Regiões",
+      nav_calc: "Entrada & Financiamento",
+      nav_mara: "Representação",
+      nav_reviews: "Clientes",
+      nav_cta: "Conversar com a Mara",
+      hero_h1: "Casas e patrimônio em dólar na Flórida.",
+      hero_lead:
+        "Assessoria bilíngue de ponta a ponta em Orlando, Windermere, Winter Garden, Kissimmee e Miami — da aprovação do financiamento americano para brasileiros até a entrega das chaves.",
+      hero_btn_1: "Agendar conversa no WhatsApp",
+      hero_btn_2: "Calcular entrada em dólar",
+      hf_1_dt: "Corretora licenciada",
+      hf_2_dt: "Reputação verificada",
+      hf_2_dd: "5,0 no Google (53 avaliações)",
+      hf_3_dt: "Financiamento nos EUA",
+      hf_3_dd: "Entrada de 25% a 30% · até 30 anos",
+      hf_4_dt: "Atendimento direto",
+      reg_h2:
+        'Quatro endereços para comprar bem na Grande Orlando. <span class="muted">Cada bairro atende a uma regra específica de escola, locação de temporada ou valorização.</span>',
+      reg_1_tag: "Lagos & Alto Padrão",
+      reg_1_desc:
+        "Endereço residencial mais tradicional de alto padrão em Orlando, cercado pelos lagos navegáveis da Butler Chain of Lakes, campos de golfe e condomínios fechados com controle rigoroso.",
+      reg_1_s1: "<strong>Perfil:</strong> Moradia familiar e preservação patrimonial",
+      reg_1_s2: "<strong>Escolas:</strong> Distrito Orange County Nota A",
+      reg_2_tag: "Famílias & Lançamentos",
+      reg_2_desc:
+        "Horizon West (Winter Garden) concentra os lançamentos mais procurados por famílias brasileiras e americanas, enquanto Winter Park oferece ruas arborizadas históricas, museus e altíssima liquidez.",
+      reg_2_s1: "<strong>Perfil:</strong> Casas novas de construtora e revenda rápida",
+      reg_2_s2: "<strong>Destaque:</strong> Centro histórico gastronômico e parques",
+      reg_3_tag: "Eixo Médico & Central",
+      reg_3_desc:
+        "Dr. Phillips fica ao lado da famosa Restaurant Row e da Universal; Lake Nona reúne o polo médico e tecnológico (Medical City, USTA) a poucos minutos do Aeroporto Internacional de Orlando (MCO).",
+      reg_3_s1: "<strong>Perfil:</strong> Moradia executiva e aluguel residencial anual",
+      reg_3_s2: "<strong>Acesso:</strong> 15 a 20 minutos do Aeroporto MCO",
+      reg_4_tag: "Temporada Disney (AirBnB)",
+      reg_4_desc:
+        "Condomínios-resort com parque aquático privativo, segurança 24h e zoneamento municipal oficial para aluguel de curta temporada (Short-Term Rental) a minutos dos parques da Disney.",
+      reg_4_s1: "<strong>Perfil:</strong> Vacation Homes com receita recorrente em dólar",
+      reg_4_s2: "<strong>Regra:</strong> Zoneamento legal para AirBnB e Booking",
+      calc_h2:
+        'Folha de planejamento em dólar. <span class="muted">Simule a entrada como comprador estrangeiro (Foreign National Loan) ou aquisição à vista.</span>',
+      calc_lbl_thesis: "Finalidade da compra",
+      th_vac: "Casa de Temporada (Disney)",
+      th_liv: "Moradia Familiar",
+      th_spec: "Construir para Vender",
+      calc_lbl_price: "Valor do imóvel",
+      calc_lbl_mode: "Estrutura de capital",
+      md_fin: "Financiamento EUA (~28% entrada)",
+      md_cash: "Aquisição à Vista (Cash)",
+      sheet_head: "Resumo estimado de aquisição",
+      row_closing_dt: "Reserva média de escritura (Closing Costs)",
+      row_fee_dt: "Honorários da Mara na compra",
+      row_fee_dd: "Pagos pelo vendedor / construtora*",
+      sheet_note:
+        "*Nos Estados Unidos, a remuneração padrão na compra de imóveis de construtoras e na ampla maioria das ofertas do MLS é custeada pelo vendedor. Valores financeiros são referências educativas sujeitas à aprovação de crédito individual.",
+      sheet_btn: "Analisar imóveis nesta faixa com a Mara",
+      mara_h2:
+        'Mara Brasil. <span class="muted">Representação exclusiva dos interesses do comprador na Flórida.</span>',
+      mara_p1:
+        "Corretora licenciada no estado da Flórida pela Realize International Realty LLC, Mara conduz pessoalmente famílias e investidores do Brasil e dos Estados Unidos na compra, construção e venda de imóveis em Orlando e Miami.",
+      mara_p2:
+        "Um ponto que poucos compradores sabem antes de viajar: entrar sozinho no plantão de uma construtora americana não gera desconto no preço da casa — o corretor do plantão representa juridicamente apenas a construtora. Com a Mara ao seu lado, você compara todas as construtoras e o inventário completo do MLS com assessoria em português e inglês.",
+      tb_h1: "Etapa",
+      tb_h2: "Com Mara Brasil (Realtor®)",
+      tb_h3: "Direto no plantão / sozinho",
+      tb_r1_c1: "Inventário",
+      tb_r1_c2: "Acesso imparcial a 100% do MLS e todas as construtoras",
+      tb_r1_c3: "Restrito aos lotes de uma única construtora",
+      tb_r2_c1: "Negociação",
+      tb_r2_c2: "Busca ativa de créditos de escritura (closing costs) e upgrades",
+      tb_r2_c3: "Mesmo preço de tabela, sem defesa do comprador",
+      tb_r3_c1: "Estrutura EUA",
+      tb_r3_c2: "Ponte com bancos Foreign National, contadores (LLC) e Title Company",
+      tb_r3_c3: "Risco tributário (FIRPTA / sucessão) e burocracia solta",
+      tb_r4_c1: "Entrega & Gestão",
+      tb_r4_c2: "Vistoria por vídeo ao vivo e indicação de gestão de temporada",
+      tb_r4_c3: "Recebimento à distância sem conferência independente",
+      rev_h2:
+        'Nota 5,0 unânime em 53 avaliações no Google. <span class="muted">Relatos verificados de clientes atendidos pela Mara em Orlando.</span>',
+      contact_h2:
+        'Inicie sua busca com a Mara. <span class="muted">Marque o perfil desejado para abrir a conversa direta no WhatsApp oficial ou enviar por e-mail.</span>',
+      desk_lbl_goal: "Objetivo principal",
+      desk_lbl_area: "Regiões de interesse (pode marcar mais de uma)",
+      desk_lbl_budget: "Faixa de valor do imóvel",
+      desk_lbl_name: "Seu nome (opcional)",
+      btn_wa: "Conversar no WhatsApp (+1 321‑987‑3085)",
+      btn_mail: "Enviar resumo por e-mail",
+      footer_about:
+        "Assessoria imobiliária licenciada na Flórida para compra, venda, imóveis de temporada e construção residencial na Grande Orlando e em Miami.",
+      footer_col_areas: "Áreas de atuação",
+      footer_col_direct: "Contato direto",
+      footer_disclaimer:
+        "Simulações financeiras têm caráter meramente informativo e não configuram proposta formal de financiamento.",
+      mob_btn: "Conversar"
     },
-    alone: {
-      pt: [
-        ["Mesmo Preço de Tabela", "Ir direto ao plantão da construtora nos EUA NÃO reduz o preço do imóvel — e o vendedor do plantão representa juridicamente apenas a construtora."],
-        ["Burocracia Fragmentada", "Risco de escolher estrutura societária errada (exposição ao imposto sucessório americano FIRPTA/Estate Tax) ou travar na comprovação internacional."],
-        ["Visão Limitada", "Sem acesso aos históricos reais de venda do MLS nem aos incentivos ocultos de fechamento que construtoras concedem na mesa de negociação."],
-        ["Risco Operacional", "Comprar imóvel de temporada em condomínio cujo HOA proíbe AirBnB, ou assumir entrega de obra à distância sem conferência técnica independente."]
-      ],
-      en: [
-        ["Same Builder List Price", "Walking into a builder's sales center unrepresented does not discount the home price — and the on-site rep legally represents the builder alone."],
-        ["Cross-Border Blind Spots", "Higher risk of suboptimal ownership structure (FIRPTA / U.S. estate tax exposure) or delays with international mortgage underwriting."],
-        ["Partial Market View", "No access to private MLS sold comps or off-sheet closing-cost incentives available across competing Orlando communities."],
-        ["Zoning & Remote Risks", "Risk of buying in an HOA that restricts short-term rentals or closing remotely without independent walkthrough oversight."]
-      ]
+    en: {
+      nav_regions: "Neighborhoods",
+      nav_calc: "Capital & Mortgage",
+      nav_mara: "Representation",
+      nav_reviews: "Client Letters",
+      nav_cta: "Speak with Mara",
+      hero_h1: "Homes and dollar real estate across Central Florida.",
+      hero_lead:
+        "Bilingual buyer and seller representation across Orlando, Windermere, Winter Garden, Kissimmee, and Miami — from U.S. mortgage pre-approval to Title Company closing.",
+      hero_btn_1: "Message Mara on WhatsApp",
+      hero_btn_2: "Estimate down payment",
+      hf_1_dt: "Licensed brokerage",
+      hf_2_dt: "Verified track record",
+      hf_2_dd: "5.0 on Google (53 reviews)",
+      hf_3_dt: "U.S. financing",
+      hf_3_dd: "25%–30% down · up to 30-year term",
+      hf_4_dt: "Direct advisory",
+      reg_h2:
+        'Four prime corridors across Greater Orlando. <span class="muted">Each enclave answers a distinct brief for schools, short-term rental zoning, or long-term equity.</span>',
+      reg_1_tag: "Lakefront & Golf Estates",
+      reg_1_desc:
+        "Greater Orlando's premier residential enclave, framed by the navigable Butler Chain of Lakes, championship golf courses, and private gated communities.",
+      reg_1_s1: "<strong>Focus:</strong> Primary residences & long-term wealth preservation",
+      reg_1_s2: "<strong>Schools:</strong> A-rated Orange County public & private schools",
+      reg_2_tag: "Master-Planned & Historic",
+      reg_2_desc:
+        "Horizon West in Winter Garden leads Central Florida in new-construction family communities, while Winter Park offers brick-lined historic avenues and enduring resale demand.",
+      reg_2_s1: "<strong>Focus:</strong> New-build homes & high-liquidity family living",
+      reg_2_s2: "<strong>Lifestyle:</strong> Walkable dining villages, trails & lakes",
+      reg_3_tag: "Medical City & Central",
+      reg_3_desc:
+        "Dr. Phillips borders famed Restaurant Row, while Lake Nona anchors Orlando's Medical City and sports technology hub just 15 minutes from Orlando International Airport (MCO).",
+      reg_3_s1: "<strong>Focus:</strong> Executive relocation & annual residential leases",
+      reg_3_s2: "<strong>Access:</strong> 15–20 minutes from MCO Airport",
+      reg_4_tag: "Disney Short-Term Rentals",
+      reg_4_desc:
+        "Gated resort communities with private waterparks and municipal short-term rental zoning (AirBnB / VRBO) minutes from Walt Disney World.",
+      reg_4_s1: "<strong>Focus:</strong> Turnkey Vacation Homes with USD hospitality revenue",
+      reg_4_s2: "<strong>Zoning:</strong> Approved for nightly vacation rentals",
+      calc_h2:
+        'Acquisition & mortgage worksheet. <span class="muted">Model your required capital using a U.S. Foreign National mortgage or an all-cash closing.</span>',
+      calc_lbl_thesis: "Acquisition purpose",
+      th_vac: "Vacation Home (Disney Area)",
+      th_liv: "Primary / Family Residence",
+      th_spec: "Build-to-Sell (Spec Home)",
+      calc_lbl_price: "Target property price",
+      calc_lbl_mode: "Capital structure",
+      md_fin: "U.S. Mortgage (~28% down)",
+      md_cash: "All-Cash Closing",
+      sheet_head: "Estimated capital summary",
+      row_closing_dt: "Estimated closing costs reserve",
+      row_fee_dt: "Buyer representation fee",
+      row_fee_dd: "Covered by seller / builder*",
+      sheet_note:
+        "*In standard Florida new-construction and most MLS transactions, brokerage compensation is paid by the seller or builder. Figures are educational benchmarks subject to formal lender underwriting.",
+      sheet_btn: "Review listings in this range with Mara",
+      mara_h2:
+        'Mara Brasil. <span class="muted">Dedicated fiduciary representation for the buyer in Florida.</span>',
+      mara_p1:
+        "Licensed in Florida with Realize International Realty LLC, Mara personally advises U.S. and international families acquiring, building, and selling homes across Greater Orlando and Miami.",
+      mara_p2:
+        "An essential rule of Florida real estate: walking into a builder's sales office unrepresented never lowers the purchase price — the on-site agent legally represents the builder alone. Working with Mara gives you side-by-side comparisons across every builder and the entire MLS in English and Portuguese.",
+      tb_h1: "Stage",
+      tb_h2: "With Mara Brasil (Realtor®)",
+      tb_h3: "Unrepresented at sales office",
+      tb_r1_c1: "Inventory",
+      tb_r1_c2: "Unbiased access to 100% of MLS resales and all builders",
+      tb_r1_c3: "Limited to a single builder's remaining lots",
+      tb_r2_c1: "Negotiation",
+      tb_r2_c2: "Active negotiation of closing-cost credits and upgrades",
+      tb_r2_c3: "Same published sheet price without buyer advocacy",
+      tb_r3_c1: "Cross-Border",
+      tb_r3_c2: "Vetted Foreign National & domestic lenders, CPAs (LLC) & Title",
+      tb_r3_c3: "Fragmented tax/FIRPTA planning and underwriting",
+      tb_r4_c1: "Walkthrough",
+      tb_r4_c2: "Live video inspections & vetted property management partners",
+      tb_r4_c3: "Remote closing without independent walkthrough oversight",
+      rev_h2:
+        'A unanimous 5.0 rating across 53 Google reviews. <span class="muted">Verified letters from families and investors Mara has represented in Orlando.</span>',
+      contact_h2:
+        'Begin your search with Mara. <span class="muted">Select your criteria below to open a direct WhatsApp conversation or send an email brief.</span>',
+      desk_lbl_goal: "Primary objective",
+      desk_lbl_area: "Preferred neighborhoods (multi-select)",
+      desk_lbl_budget: "Target price bracket",
+      desk_lbl_name: "Your name (optional)",
+      btn_wa: "Continue on WhatsApp (+1 321‑987‑3085)",
+      btn_mail: "Send brief via email",
+      footer_about:
+        "Licensed Florida real estate representation for residential acquisitions, Vacation Homes, Build-to-Sell projects, and property sales in Orlando and Miami.",
+      footer_col_areas: "Service areas",
+      footer_col_direct: "Direct contact",
+      footer_disclaimer:
+        "Financial illustrations are provided for informational purposes only and do not constitute a formal loan commitment.",
+      mob_btn: "Contact"
     }
   };
 
   /* ------------------------------------------------------------------------
-     3. Word-Mask Split & Smooth Scroll (Lenis + GSAP ScrollTrigger)
+     1. Header Scroll State
      ------------------------------------------------------------------------ */
-  var reducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  function applyWordMasks(el) {
-    if (!el || reducedMotion) return;
-    // Preserve aria-label for screen readers
-    if (!el.getAttribute("aria-label")) {
-      el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
-    }
+  var nav = document.getElementById("site-nav");
+  function syncNav() {
+    if (!nav) return;
+    nav.classList.toggle("is-scrolled", window.scrollY > 56);
   }
-
-  document.querySelectorAll("[data-word-reveal]").forEach(applyWordMasks);
-
-  if (!reducedMotion && typeof window.Lenis !== "undefined") {
-    var lenis = new window.Lenis({
-      duration: 1.08,
-      smoothWheel: true
-    });
-
-    if (typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-      window.gsap.registerPlugin(window.ScrollTrigger);
-      lenis.on("scroll", window.ScrollTrigger.update);
-      window.gsap.ticker.add(function (time) {
-        lenis.raf(time * 1000);
-      });
-      window.gsap.ticker.lagSmoothing(0);
-    } else {
-      var raf = function (t) {
-        lenis.raf(t);
-        requestAnimationFrame(raf);
-      };
-      requestAnimationFrame(raf);
-    }
-  }
-
-  if (!reducedMotion && typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
-    var gsap = window.gsap;
-    gsap.utils.toArray(".pillar-card, .review-card, .metric-card").forEach(function (card, idx) {
-      gsap.from(card, {
-        y: 22,
-        opacity: 0,
-        duration: 0.65,
-        delay: (idx % 4) * 0.06,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: card,
-          start: "top 88%",
-          once: true
-        }
-      });
-    });
-  }
+  window.addEventListener("scroll", syncNav, { passive: true });
+  syncNav();
 
   /* ------------------------------------------------------------------------
-     4. Simulator & Region Explorer Logic
+     2. Interactive Neighborhood Ledger + Blur-Bridged Photo Swap
      ------------------------------------------------------------------------ */
-  function fmtUSD(n) {
-    return "US$ " + Math.round(n).toLocaleString("en-US");
+  var stageImg = document.getElementById("region-stage-img");
+  document.querySelectorAll("#region-ledger .ledger-row").forEach(function (row) {
+    var btn = row.querySelector(".ledger-trigger");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var key = row.getAttribute("data-region");
+      document.querySelectorAll("#region-ledger .ledger-row").forEach(function (r) {
+        var active = r === row;
+        r.classList.toggle("is-active", active);
+        var b = r.querySelector(".ledger-trigger");
+        if (b) b.setAttribute("aria-expanded", active ? "true" : "false");
+      });
+
+      var media = REGION_IMAGES[key];
+      if (stageImg && media && stageImg.getAttribute("src") !== media.src) {
+        stageImg.classList.add("is-swapping");
+        setTimeout(function () {
+          stageImg.setAttribute("src", media.src);
+          stageImg.setAttribute("alt", media.alt);
+          stageImg.classList.remove("is-swapping");
+        }, 140);
+      }
+    });
+  });
+
+  /* ------------------------------------------------------------------------
+     3. USD Acquisition & Foreign National Mortgage Worksheet
+     ------------------------------------------------------------------------ */
+  var slider = document.getElementById("usd-slider");
+
+  function fmtUSD(v) {
+    return "US$ " + Math.round(v).toLocaleString("en-US");
   }
 
-  function renderRegion() {
-    var data = REGIONS[currentRegion];
-    if (!data) return;
-    var loc = data[currentLang];
-    var img = document.getElementById("region-img");
-    var badge = document.getElementById("region-badge");
-    var title = document.getElementById("region-title");
-    var desc = document.getElementById("region-desc");
-    var tagsWrap = document.getElementById("region-tags");
-
-    if (img && img.getAttribute("src") !== data.img) {
-      img.style.opacity = "0.4";
-      setTimeout(function () {
-        img.setAttribute("src", data.img);
-        img.style.opacity = "1";
-      }, 120);
-    }
-    if (badge) badge.textContent = data.badge;
-    if (title) title.textContent = loc.title;
-    if (desc) desc.textContent = loc.desc;
-    if (tagsWrap) {
-      tagsWrap.innerHTML = loc.tags
-        .map(function (t) {
-          return "<span>" + t.trim() + "</span>";
-        })
-        .join("");
-    }
-  }
-
-  function renderSimulator() {
-    var slider = document.getElementById("price-slider");
+  function updateWorksheet() {
     if (!slider) return;
     var price = parseInt(slider.value, 10) || 650000;
-    document.getElementById("sim-price-val").textContent = fmtUSD(price);
+    document.getElementById("usd-display").textContent = fmtUSD(price);
 
-    var isFin = currentPaymode === "financed";
-    var downPct = currentThesis === "spec" ? 0.35 : 0.28;
-    var entry = isFin ? price * downPct : price;
+    var isFin = payMode === "financed";
+    var downRate = thesis === "spec" ? 0.35 : 0.28;
+    var entry = isFin ? price * downRate : price;
     var loan = isFin ? price - entry : 0;
     var closing = price * (isFin ? 0.035 : 0.02);
 
-    var lblEntry = document.getElementById("sim-lbl-entry");
-    var lblLoan = document.getElementById("sim-lbl-loan");
-    var lblUpside = document.getElementById("sim-lbl-upside");
-    var valUpside = document.getElementById("sim-val-upside");
+    var entryDt = document.getElementById("row-entry-dt");
+    var loanDt = document.getElementById("row-loan-dt");
+    var yieldDt = document.getElementById("row-yield-dt");
+    var yieldDd = document.getElementById("row-yield-dd");
 
-    if (currentLang === "pt") {
-      lblEntry.textContent = isFin
-        ? "Entrada Estimada (" + Math.round(downPct * 100) + "%)"
-        : "Capital de Aquisição (100%)";
-      lblLoan.textContent = isFin ? "Saldo Financiado nos EUA" : "Financiamento Bancário";
+    if (lang === "pt") {
+      entryDt.textContent = isFin
+        ? "Entrada estimada (" + Math.round(downRate * 100) + "%)"
+        : "Capital para compra à vista (100%)";
+      loanDt.textContent = isFin
+        ? "Principal financiado (até 30 anos)"
+        : "Dívida hipotecária";
     } else {
-      lblEntry.textContent = isFin
-        ? "Estimated Down Payment (" + Math.round(downPct * 100) + "%)"
-        : "Cash Purchase Capital (100%)";
-      lblLoan.textContent = isFin ? "Financed U.S. Principal" : "Mortgage Debt";
+      entryDt.textContent = isFin
+        ? "Estimated down payment (" + Math.round(downRate * 100) + "%)"
+        : "All-cash purchase capital (100%)";
+      loanDt.textContent = isFin
+        ? "Financed U.S. principal (up to 30 yrs)"
+        : "Mortgage balance";
     }
 
-    document.getElementById("sim-val-entry").textContent = fmtUSD(entry);
-    document.getElementById("sim-val-loan").textContent = isFin
+    document.getElementById("row-entry-dd").textContent = fmtUSD(entry);
+    document.getElementById("row-loan-dd").textContent = isFin
       ? fmtUSD(loan)
-      : currentLang === "pt"
-      ? "US$ 0 (Livre de Juros)"
-      : "US$ 0 (Debt-Free)";
-    document.getElementById("sim-val-closing").textContent = "~" + fmtUSD(closing);
+      : lang === "pt"
+      ? "US$ 0 (sem financiamento)"
+      : "US$ 0 (debt-free)";
+    document.getElementById("row-closing-dd").textContent = "~" + fmtUSD(closing);
 
-    if (currentThesis === "vacation") {
-      lblUpside.textContent =
-        currentLang === "pt" ? "Receita Bruta Estimada (Short-Term)" : "Est. Gross Annual Short-Term Rev.";
-      var lowK = Math.round((price * 0.088) / 1000);
-      var highK = Math.round((price * 0.114) / 1000);
-      valUpside.textContent = "US$ " + lowK + "k – " + highK + "k/" + (currentLang === "pt" ? "ano" : "yr");
-    } else if (currentThesis === "living") {
-      lblUpside.textContent =
-        currentLang === "pt" ? "Perfil de Patrimônio Familiar" : "Family Equity Profile";
-      valUpside.textContent =
-        currentLang === "pt" ? "Escolas A+ & Dólar" : "A+ Schools & USD Equity";
+    if (thesis === "vacation") {
+      yieldDt.textContent =
+        lang === "pt"
+          ? "Receita bruta anual de referência (Short-Term)"
+          : "Benchmark gross annual short-term revenue";
+      var low = Math.round((price * 0.088) / 1000);
+      var high = Math.round((price * 0.114) / 1000);
+      yieldDd.textContent =
+        "US$ " + low + "k – " + high + "k" + (lang === "pt" ? " / ano" : " / yr");
+    } else if (thesis === "living") {
+      yieldDt.textContent =
+        lang === "pt" ? "Foco patrimonial da família" : "Primary residence profile";
+      yieldDd.textContent =
+        lang === "pt" ? "Distritos escolares Nota A · Dólar" : "A-rated School Districts · USD Equity";
     } else {
-      lblUpside.textContent =
-        currentLang === "pt" ? "Ciclo Médio Build-to-Sell" : "Typical Build-to-Sell Cycle";
-      valUpside.textContent =
-        currentLang === "pt" ? "12 a 18 meses (USD)" : "12–18 Months (USD)";
+      yieldDt.textContent =
+        lang === "pt" ? "Ciclo médio de construção e venda" : "Typical build-to-sell cycle";
+      yieldDd.textContent =
+        lang === "pt" ? "12 a 18 meses na Flórida" : "12 to 18 months in Florida";
     }
   }
 
-  function renderComparator() {
-    var box = document.getElementById("comp-box");
-    if (!box) return;
-    box.classList.toggle("is-pain", currentComp === "alone");
-    var rows = COMP_DATA[currentComp][currentLang];
-    for (var i = 0; i < 4; i++) {
-      var vEl = document.getElementById("c" + (i + 1) + "-val");
-      var dEl = document.getElementById("c" + (i + 1) + "-desc");
-      if (vEl) vEl.textContent = rows[i][0];
-      if (dEl) dEl.textContent = rows[i][1];
-    }
+  if (slider) {
+    slider.addEventListener("input", updateWorksheet);
+  }
+
+  document.querySelectorAll("#calc-thesis .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      thesis = btn.getAttribute("data-thesis") || "vacation";
+      document.querySelectorAll("#calc-thesis .seg-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      updateWorksheet();
+    });
+  });
+
+  document.querySelectorAll("#calc-mode .seg-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      payMode = btn.getAttribute("data-mode") || "financed";
+      document.querySelectorAll("#calc-mode .seg-btn").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+      });
+      updateWorksheet();
+    });
+  });
+
+  var applySheetBtn = document.getElementById("apply-sheet-btn");
+  if (applySheetBtn) {
+    applySheetBtn.addEventListener("click", function () {
+      var price = slider ? parseInt(slider.value, 10) : 650000;
+      var idx = price <= 500000 ? 0 : price <= 850000 ? 1 : price <= 1500000 ? 2 : 3;
+      document.querySelectorAll("#desk-budget .desk-opt").forEach(function (b, i) {
+        b.classList.toggle("is-selected", i === idx);
+      });
+      updateConsultationDraft();
+    });
   }
 
   /* ------------------------------------------------------------------------
-     5. Live WhatsApp Briefing Configurator (wa.me/13219873085)
+     4. Closing Consultation Desk -> Direct WhatsApp & Email Dispatch
      ------------------------------------------------------------------------ */
-  function updateWhatsAppBubble() {
-    var goalBtn = document.querySelector("#chips-goal .chip.is-selected");
-    var budgetBtn = document.querySelector("#chips-budget .chip.is-selected");
-    var regionBtns = document.querySelectorAll("#chips-region .chip.is-selected");
-    var nameInput = document.getElementById("client-name");
+  function updateConsultationDraft() {
+    var goalEl = document.querySelector("#desk-goal .desk-opt.is-selected");
+    var budgetEl = document.querySelector("#desk-budget .desk-opt.is-selected");
+    var areaEls = document.querySelectorAll("#desk-areas .desk-opt.is-selected");
+    var nameEl = document.getElementById("visitor-name");
 
-    var goal = goalBtn ? goalBtn.getAttribute("data-val") : "Imóvel na Flórida";
-    var budget = budgetBtn ? budgetBtn.getAttribute("data-val") : "US$ 500k a US$ 850k";
-    var regions = [];
-    regionBtns.forEach(function (b) {
-      regions.push(b.getAttribute("data-val"));
+    var goal = goalEl ? goalEl.getAttribute("data-val") : "Imóvel na Flórida";
+    var budget = budgetEl ? budgetEl.getAttribute("data-val") : "US$ 500k a US$ 850k";
+    var areas = [];
+    areaEls.forEach(function (a) {
+      areas.push(a.getAttribute("data-val"));
     });
-    var regionStr = regions.length ? regions.join(", ") : "Orlando / Flórida";
-    var name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : "";
+    var areaText = areas.length ? areas.join(", ") : "Orlando";
+    var visitor = nameEl && nameEl.value.trim() ? nameEl.value.trim() : "";
 
-    var msg;
-    if (currentLang === "pt") {
-      msg =
+    var draft;
+    var subject;
+    if (lang === "pt") {
+      subject = "Consultoria Imobiliária na Flórida — " + goal;
+      draft =
         "Olá, Mara!" +
-        (name ? " Aqui é " + name + "." : "") +
-        " Vim pelo seu portal e gostaria de conversar sobre imóveis na Flórida:\n\n" +
-        "• Objetivo: " +
+        (visitor ? " Meu nome é " + visitor + "." : "") +
+        " Vi seu site e gostaria de conversar sobre compra de imóvel na Flórida:\n\n" +
+        "Objetivo: " +
         goal +
-        "\n• Regiões: " +
-        regionStr +
-        "\n• Faixa: " +
-        budget +
-        "\n\nPodemos agendar uma conversa rápida?";
+        "\nRegiões: " +
+        areaText +
+        "\nFaixa de valor: " +
+        budget;
     } else {
-      msg =
-        "Hi Mara!" +
-        (name ? " My name is " + name + "." : "") +
-        " I visited your Florida Real Estate portal and would love to connect:\n\n" +
-        "• Goal: " +
+      subject = "Florida Real Estate Inquiry — " + goal;
+      draft =
+        "Hello Mara," +
+        (visitor ? " my name is " + visitor + "." : "") +
+        " I visited your website and would like to schedule a consultation:\n\n" +
+        "Objective: " +
         goal +
-        "\n• Areas: " +
-        regionStr +
-        "\n• Budget: " +
-        budget +
-        "\n\nCould we schedule a brief consultation?";
+        "\nPreferred areas: " +
+        areaText +
+        "\nTarget range: " +
+        budget;
     }
 
-    var liveText = document.getElementById("wa-live-text");
-    var sendBtn = document.getElementById("wa-send-btn");
-    if (liveText) liveText.textContent = msg;
-    if (sendBtn) {
-      sendBtn.setAttribute(
+    var draftNode = document.getElementById("live-draft");
+    var waBtn = document.getElementById("wa-dispatch");
+    var mailBtn = document.getElementById("mail-dispatch");
+
+    if (draftNode) draftNode.textContent = draft;
+    if (waBtn) {
+      waBtn.setAttribute(
         "href",
-        "https://wa.me/13219873085?text=" + encodeURIComponent(msg)
+        "https://wa.me/13219873085?text=" + encodeURIComponent(draft)
+      );
+    }
+    if (mailBtn) {
+      mailBtn.setAttribute(
+        "href",
+        "mailto:mara@marabrasilimoveis.com?subject=" +
+          encodeURIComponent(subject) +
+          "&body=" +
+          encodeURIComponent(draft)
       );
     }
   }
 
-  /* ------------------------------------------------------------------------
-     6. Event Bindings
-     ------------------------------------------------------------------------ */
-  // Dismissible preview ribbon
-  var closeRibbon = document.getElementById("close-ribbon");
-  if (closeRibbon) {
-    closeRibbon.addEventListener("click", function () {
-      var rib = document.getElementById("preview-ribbon");
-      if (rib) rib.style.display = "none";
+  function bindSingleOptions(id) {
+    var box = document.getElementById(id);
+    if (!box) return;
+    box.querySelectorAll(".desk-opt").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        box.querySelectorAll(".desk-opt").forEach(function (o) {
+          o.classList.toggle("is-selected", o === opt);
+        });
+        updateConsultationDraft();
+      });
+    });
+  }
+  bindSingleOptions("desk-goal");
+  bindSingleOptions("desk-budget");
+
+  var areasBox = document.getElementById("desk-areas");
+  if (areasBox) {
+    areasBox.querySelectorAll(".desk-opt").forEach(function (opt) {
+      opt.addEventListener("click", function () {
+        opt.classList.toggle("is-selected");
+        if (!areasBox.querySelector(".desk-opt.is-selected")) {
+          opt.classList.add("is-selected");
+        }
+        updateConsultationDraft();
+      });
     });
   }
 
-  // Language switcher (PT / EN)
-  document.querySelectorAll(".lang-switch__btn").forEach(function (btn) {
+  var visitorInput = document.getElementById("visitor-name");
+  if (visitorInput) {
+    visitorInput.addEventListener("input", updateConsultationDraft);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. PT / EN Language Toggle
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll(".lang-toggle__btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      var lang = btn.getAttribute("data-lang");
-      if (!lang || !I18N[lang]) return;
-      currentLang = lang;
+      var next = btn.getAttribute("data-lang");
+      if (!next || !COPY[next]) return;
+      lang = next;
       document.documentElement.setAttribute("lang", lang === "pt" ? "pt-BR" : "en");
 
-      document.querySelectorAll(".lang-switch__btn").forEach(function (b) {
+      document.querySelectorAll(".lang-toggle__btn").forEach(function (b) {
         b.classList.toggle("is-active", b === btn);
       });
 
-      var dict = I18N[lang];
+      var dict = COPY[lang];
       document.querySelectorAll("[data-i18n]").forEach(function (el) {
-        var key = el.getAttribute("data-i18n");
-        if (dict[key]) el.innerHTML = dict[key];
+        var k = el.getAttribute("data-i18n");
+        if (dict[k]) el.textContent = dict[k];
       });
       document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
-        var key = el.getAttribute("data-i18n-html");
-        if (dict[key]) el.innerHTML = dict[key];
+        var k = el.getAttribute("data-i18n-html");
+        if (dict[k]) el.innerHTML = dict[k];
       });
 
-      renderRegion();
-      renderSimulator();
-      renderComparator();
-      updateWhatsAppBubble();
+      updateWorksheet();
+      updateConsultationDraft();
     });
   });
-
-  // Console thesis tabs
-  document.querySelectorAll(".console-tab").forEach(function (tab) {
-    tab.addEventListener("click", function () {
-      currentThesis = tab.getAttribute("data-thesis") || "vacation";
-      document.querySelectorAll(".console-tab").forEach(function (t) {
-        var active = t === tab;
-        t.classList.toggle("is-active", active);
-        t.setAttribute("aria-selected", active ? "true" : "false");
-      });
-      // Auto-focus typical matching region for better UX
-      if (currentThesis === "vacation") currentRegion = "kissimmee";
-      if (currentThesis === "living") currentRegion = "windermere";
-      if (currentThesis === "spec") currentRegion = "wintergarden";
-      document.querySelectorAll(".region-pill").forEach(function (p) {
-        p.classList.toggle("is-active", p.getAttribute("data-region") === currentRegion);
-      });
-      renderRegion();
-      renderSimulator();
-    });
-  });
-
-  // Region pills
-  document.querySelectorAll(".region-pill").forEach(function (pill) {
-    pill.addEventListener("click", function () {
-      currentRegion = pill.getAttribute("data-region") || "windermere";
-      document.querySelectorAll(".region-pill").forEach(function (p) {
-        p.classList.toggle("is-active", p === pill);
-      });
-      renderRegion();
-    });
-  });
-
-  // Simulator slider & payment mode
-  var priceSlider = document.getElementById("price-slider");
-  if (priceSlider) {
-    priceSlider.addEventListener("input", renderSimulator);
-  }
-  document.querySelectorAll(".sim-mode-btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      currentPaymode = btn.getAttribute("data-paymode") || "financed";
-      document.querySelectorAll(".sim-mode-btn").forEach(function (b) {
-        b.classList.toggle("is-active", b === btn);
-      });
-      renderSimulator();
-    });
-  });
-
-  // Apply simulator state into briefing
-  var simApply = document.getElementById("sim-apply-btn");
-  if (simApply) {
-    simApply.addEventListener("click", function () {
-      var price = priceSlider ? parseInt(priceSlider.value, 10) : 650000;
-      var targetBudgetIdx = price <= 500000 ? 0 : price <= 850000 ? 1 : price <= 1500000 ? 2 : 3;
-      var budgetChips = document.querySelectorAll("#chips-budget .chip");
-      budgetChips.forEach(function (c, i) {
-        c.classList.toggle("is-selected", i === targetBudgetIdx);
-      });
-      updateWhatsAppBubble();
-    });
-  }
-
-  // Comparator toggle
-  document.querySelectorAll(".comp-switch__btn").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      currentComp = btn.getAttribute("data-comp") || "mara";
-      document.querySelectorAll(".comp-switch__btn").forEach(function (b) {
-        b.classList.toggle("is-active", b === btn);
-      });
-      renderComparator();
-    });
-  });
-
-  // Briefing chips (single-select for goal & budget, multi-select for region)
-  function bindSingleChips(containerId) {
-    var wrap = document.getElementById(containerId);
-    if (!wrap) return;
-    wrap.querySelectorAll(".chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        wrap.querySelectorAll(".chip").forEach(function (c) {
-          c.classList.toggle("is-selected", c === chip);
-        });
-        updateWhatsAppBubble();
-      });
-    });
-  }
-  bindSingleChips("chips-goal");
-  bindSingleChips("chips-budget");
-
-  var regionChipsWrap = document.getElementById("chips-region");
-  if (regionChipsWrap) {
-    regionChipsWrap.querySelectorAll(".chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        chip.classList.toggle("is-selected");
-        if (!regionChipsWrap.querySelector(".chip.is-selected")) {
-          chip.classList.add("is-selected");
-        }
-        updateWhatsAppBubble();
-      });
-    });
-  }
-
-  var clientNameInput = document.getElementById("client-name");
-  if (clientNameInput) {
-    clientNameInput.addEventListener("input", updateWhatsAppBubble);
-  }
 
   /* ------------------------------------------------------------------------
-     7. Smart Mobile Sticky Bar (hides when Hero CTA or Briefing is visible)
+     6. Mobile Direct Contact Bar Visibility
      ------------------------------------------------------------------------ */
-  var mobileBar = document.getElementById("mobile-bar");
-  var heroCtaGroup = document.getElementById("hero-cta-group");
-  var briefingSec = document.getElementById("briefing");
-  if (mobileBar && "IntersectionObserver" in window) {
-    var heroVis = true;
-    var briefVis = false;
-    var syncBar = function () {
-      mobileBar.classList.toggle("is-hidden", heroVis || briefVis);
+  var phoneBar = document.getElementById("phone-bar");
+  var heroActions = document.getElementById("hero-actions");
+  var closingSec = document.getElementById("contato");
+  if (phoneBar && "IntersectionObserver" in window) {
+    var heroOn = true;
+    var closingOn = false;
+    var syncPhoneBar = function () {
+      phoneBar.classList.toggle("is-hidden", heroOn || closingOn);
     };
-    var barObserver = new IntersectionObserver(
+    var io = new IntersectionObserver(
       function (entries) {
-        entries.forEach(function (e) {
-          if (e.target === heroCtaGroup) heroVis = e.isIntersecting;
-          if (e.target === briefingSec) briefVis = e.isIntersecting;
+        entries.forEach(function (entry) {
+          if (entry.target === heroActions) heroOn = entry.isIntersecting;
+          if (entry.target === closingSec) closingOn = entry.isIntersecting;
         });
-        syncBar();
+        syncPhoneBar();
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
-    if (heroCtaGroup) barObserver.observe(heroCtaGroup);
-    if (briefingSec) barObserver.observe(briefingSec);
+    if (heroActions) io.observe(heroActions);
+    if (closingSec) io.observe(closingSec);
   }
 
-  // Initial render
-  renderRegion();
-  renderSimulator();
-  renderComparator();
-  updateWhatsAppBubble();
+  updateWorksheet();
+  updateConsultationDraft();
 })();

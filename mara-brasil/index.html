@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow, noarchive" />
-  <title>Mara Brasil — Imóveis &amp; Patrimônio em Dólar em Orlando e Flórida</title>
-  <meta name="description" content="Assessoria imobiliária bilíngue (PT/EN) em Orlando, Windermere, Winter Garden, Kissimmee e Miami. Moradia, Vacation Homes e Investimento em Dólar com Mara Brasil — Licensed Florida Realtor® (Realize International Realty LLC)." />
+  <meta name="theme-color" content="#F4F1EA" />
+  <title>Mara Brasil: imóveis e patrimônio em dólar em Orlando e Miami</title>
+  <meta name="description" content="Assessoria imobiliária bilíngue (Português e Inglês) em Orlando, Windermere, Winter Garden, Kissimmee e Miami. Mara Brasil — Licensed Florida Realtor®, Realize International Realty LLC." />
 
-  <!-- OpenGraph Rich Card 1200x630 -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mara Brasil · Orlando &amp; Florida Real Estate" />
-  <meta property="og:description" content="Imóveis, Vacation Homes e Patrimônio em Dólar na Flórida com assessoria bilíngue completa. ★ 5.0 Google (53 avaliações)." />
+  <meta property="og:title" content="Mara Brasil — Orlando, Windermere &amp; Miami Real Estate" />
+  <meta property="og:description" content="Casas, imóveis de temporada perto da Disney e financiamento em dólar nos EUA com representação dedicada ao comprador. 5,0 no Google (53 avaliações)." />
   <meta property="og:url" content="https://fernandoenq.github.io/client-previews/mara-brasil/" />
   <meta property="og:image" content="https://fernandoenq.github.io/client-previews/mara-brasil/assets/og-preview.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -21,544 +21,501 @@
   <link rel="icon" type="image/png" href="assets/logo-mb.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a href="#main-content" class="skip-link">Pular para o conteúdo principal</a>
+  <a href="#conteudo" class="skip-link">Ir para o conteúdo</a>
 
-  <!-- Dismissible Homologation Preview Strip -->
-  <div class="preview-ribbon" id="preview-ribbon" role="region" aria-label="Aviso de prévia exclusiva">
-    <div class="wrap preview-ribbon__inner">
-      <div class="preview-ribbon__left">
-        <span class="preview-ribbon__pill" data-i18n="ribbon_pill">Prévia Exclusiva</span>
-        <span data-i18n="ribbon_text">Novo portal bilíngue de alta velocidade (&lt;1s) desenhado sob medida para <strong>Mara Brasil</strong>.</span>
-      </div>
-      <div class="preview-ribbon__right">
-        <button type="button" class="preview-ribbon__close" id="close-ribbon" aria-label="Fechar faixa de prévia">✕</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Sticky Single-Line Topbar + PT/EN Switcher -->
-  <header class="topbar">
-    <div class="wrap topbar__inner">
-      <a href="#hero" class="brand" aria-label="Mara Brasil Orlando Real Estate">
-        <img src="assets/logo-mb.png" alt="Monograma MB Mara Brasil" class="brand__logo" width="42" height="42" />
-        <span class="brand__text">
-          <span class="brand__name">Mara Brasil</span>
-          <span class="brand__meta">Florida Realtor® · Orlando &amp; Miami</span>
-        </span>
+  <!-- Architectural Single-Line Header -->
+  <header class="site-nav" id="site-nav">
+    <div class="wrap site-nav__bar">
+      <a href="#topo" class="wordmark">
+        <span class="wordmark__name">Mara Brasil</span>
+        <span class="wordmark__sub">Realize International Realty · Flórida</span>
       </a>
 
-      <nav class="nav" aria-label="Navegação principal">
-        <a href="#simulador" class="nav__link" data-i18n="nav_console">Bairros &amp; Simulador USD</a>
-        <a href="#estrategias" class="nav__link" data-i18n="nav_pillars">Estratégias</a>
-        <a href="#comparador" class="nav__link" data-i18n="nav_comp">Diferencial</a>
-        <a href="#sobre" class="nav__link" data-i18n="nav_about">Sobre Mara</a>
-        <a href="#avaliacoes" class="nav__link" data-i18n="nav_reviews">Avaliações 5.0★</a>
+      <nav class="site-nav__links" aria-label="Principal">
+        <a href="#regioes" class="site-nav__link" data-i18n="nav_regions">Regiões</a>
+        <a href="#planejamento" class="site-nav__link" data-i18n="nav_calc">Entrada &amp; Financiamento</a>
+        <a href="#mara" class="site-nav__link" data-i18n="nav_mara">Representação</a>
+        <a href="#avaliacoes" class="site-nav__link" data-i18n="nav_reviews">Clientes</a>
       </nav>
 
-      <div class="topbar__actions">
-        <div class="lang-switch" role="group" aria-label="Selecionar idioma">
-          <button type="button" class="lang-switch__btn is-active" data-lang="pt">PT</button>
-          <button type="button" class="lang-switch__btn" data-lang="en">EN</button>
+      <div class="site-nav__actions">
+        <div class="lang-toggle" role="group" aria-label="Idioma">
+          <button type="button" class="lang-toggle__btn is-active" data-lang="pt">PT</button>
+          <span class="lang-toggle__sep" aria-hidden="true">/</span>
+          <button type="button" class="lang-toggle__btn" data-lang="en">EN</button>
         </div>
-        <a href="#briefing" class="btn btn--gold btn--sm topbar__cta-desktop" data-i18n="nav_cta">Agendar Consultoria</a>
+        <a href="#contato" class="btn btn--sm nav-cta nav-cta-desktop" data-i18n="nav_cta">Conversar com a Mara</a>
       </div>
     </div>
   </header>
 
-  <main id="main-content">
-    <!-- HERO SECTION -->
-    <section class="hero" id="hero">
-      <canvas id="hero-webgl" class="hero__webgl" aria-hidden="true"></canvas>
-      <div class="wrap hero__grid">
-        <div class="hero__content">
-          <div class="eyebrow-row">
-            <span class="badge">★ 5.0 GOOGLE · 53 REVIEWS</span>
-            <span class="badge badge--emerald" data-i18n="hero_badge_broker">REALIZE INTERNATIONAL REALTY LLC</span>
-          </div>
+  <main id="conteudo">
+    <!-- SCREEN 1: FULL-BLEED WINDERMERE PHOTOGRAPH HERO + ARCHITECTURAL FACT LEDGER -->
+    <section class="hero" id="topo" aria-labelledby="hero-h1">
+      <img
+        src="assets/region-windermere.jpg"
+        alt="Mansões à beira da cadeia de lagos Butler Chain of Lakes em Windermere, Grande Orlando"
+        class="hero__bg"
+        width="1280"
+        height="800"
+        fetchpriority="high"
+      />
+      <div class="hero__scrim" aria-hidden="true"></div>
 
-          <h1 class="hero__title" data-word-reveal data-i18n-html="hero_title" aria-label="Seu imóvel e patrimônio em dólar no coração da Flórida.">
-            Seu imóvel e <em>patrimônio em dólar</em> no coração da Flórida.
-          </h1>
-
+      <div class="wrap hero__inner">
+        <div class="hero__copy">
+          <h1 class="hero__h1" id="hero-h1" data-i18n="hero_h1">Casas e patrimônio em dólar na Flórida.</h1>
           <p class="hero__lead" data-i18n="hero_lead">
-            Assessoria imobiliária bilíngue (Português &amp; Inglês) de ponta a ponta em Orlando, Windermere, Winter Garden, Kissimmee e Miami — da aprovação do financiamento americano à entrega das chaves.
+            Assessoria bilíngue de ponta a ponta em Orlando, Windermere, Winter Garden, Kissimmee e Miami — da aprovação do financiamento americano para brasileiros até a entrega das chaves.
           </p>
-
-          <div class="hero__ctas" id="hero-cta-group">
-            <a href="#briefing" class="btn btn--gold" data-i18n="hero_cta_primary">Montar Meu Plano em Dólar</a>
-            <a href="#simulador" class="btn btn--ghost" data-i18n="hero_cta_secondary">Simular Entrada &amp; Bairros</a>
-          </div>
-
-          <div class="hero__metrics">
-            <div class="metric-card">
-              <div class="metric-card__val">★ 5.0</div>
-              <div class="metric-card__lbl" data-i18n="metric_1">Nota máxima unânime em 53 avaliações verificadas no Google</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-card__val">25%–30%</div>
-              <div class="metric-card__lbl" data-i18n="metric_2">Entrada em financiamento nos EUA para brasileiros (30 anos)</div>
-            </div>
-            <div class="metric-card">
-              <div class="metric-card__val">PT · EN</div>
-              <div class="metric-card__lbl" data-i18n="metric_3">Condução jurídica, contábil, MLS e vistoria sem barreira de idioma</div>
-            </div>
+          <div class="btn-row" id="hero-actions">
+            <a href="#contato" class="btn btn--light" data-i18n="hero_btn_1">Agendar conversa no WhatsApp</a>
+            <a href="#planejamento" class="btn btn--outline-light" data-i18n="hero_btn_2">Calcular entrada em dólar</a>
           </div>
         </div>
 
-        <aside class="hero-card" aria-label="Perfil profissional Mara Brasil">
-          <div class="hero-card__media">
-            <img src="assets/mara-portrait.jpg" alt="Mara Brasil — Corretora de Imóveis Licenciada em Orlando, Flórida" class="hero-card__img" width="900" height="1200" fetchpriority="high" />
-            <div class="hero-card__overlay">
-              <div class="hero-card__person">
-                <div class="hero-card__name">Mara Brasil</div>
-                <div class="hero-card__role">Licensed Florida Realtor® · MLS</div>
-              </div>
-              <img src="assets/logo-realize.png" alt="Realize International Realty" class="hero-card__broker" width="640" height="113" />
-            </div>
+        <dl class="hero-facts">
+          <div>
+            <dt data-i18n="hf_1_dt">Corretora licenciada</dt>
+            <dd>Realize International Realty LLC</dd>
           </div>
-          <div class="hero-card__footer">
-            <span class="hero-card__pill" data-i18n="hero_card_status">● Atendimento Direto em Orlando &amp; Online</span>
-            <span>+1 (321) 987&#8209;3085</span>
+          <div>
+            <dt data-i18n="hf_2_dt">Reputação verificada</dt>
+            <dd data-i18n="hf_2_dd">5,0 no Google (53 avaliações)</dd>
           </div>
-        </aside>
+          <div>
+            <dt data-i18n="hf_3_dt">Financiamento nos EUA</dt>
+            <dd data-i18n="hf_3_dd">Entrada de 25% a 30% · até 30 anos</dd>
+          </div>
+          <div>
+            <dt data-i18n="hf_4_dt">Atendimento direto</dt>
+            <dd>Português &amp; English · +1 (321) 987&#8209;3085</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
-    <!-- MANDAMENTO #6: INTERACTIVE FLORIDA NEIGHBORHOOD & USD MORTGAGE CONSOLE -->
-    <section class="section section--stage" id="simulador">
+    <!-- SCREEN 2: INTERACTIVE CENTRAL FLORIDA NEIGHBORHOOD LEDGER (ZERO CARDS) -->
+    <section class="section" id="regioes" aria-labelledby="regioes-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="console_kicker">Console Interativo de Patrimônio</span>
-          <h2 class="sec-title" data-word-reveal data-i18n-html="console_title" aria-label="Explore os bairros nobres de Orlando e simule sua entrada em dólar.">
-            Explore os bairros nobres de Orlando e <em>simule sua entrada em dólar.</em>
+        <div class="section-head">
+          <h2 id="regioes-h2" data-i18n-html="reg_h2">
+            Quatro endereços para comprar bem na Grande Orlando. <span class="muted">Cada bairro atende a uma regra específica de escola, locação de temporada ou valorização.</span>
           </h2>
-          <p class="sec-desc" data-i18n="console_desc">
-            Alterne entre as teses de compra (Vacation Home perto da Disney, Moradia em distritos escolares A+ ou Construir para Vender) e ajuste o valor do imóvel para visualizar o capital inicial estimado.
-          </p>
         </div>
 
-        <div class="console-shell">
-          <div class="console-topbar">
-            <div class="console-tabs" role="tablist" aria-label="Objetivo imobiliário na Flórida">
-              <button type="button" class="console-tab is-active" data-thesis="vacation" role="tab" aria-selected="true" data-i18n="tab_vacation">Vacation Home (Renda AirBnB / Disney)</button>
-              <button type="button" class="console-tab" data-thesis="living" role="tab" aria-selected="false" data-i18n="tab_living">Moradia Familiar &amp; Escolas A+</button>
-              <button type="button" class="console-tab" data-thesis="spec" role="tab" aria-selected="false" data-i18n="tab_spec">Construir para Vender (Spec Home)</button>
-            </div>
-            <span class="console-status" data-i18n="console_live">MLS Central Florida · Parâmetros Reais</span>
-          </div>
-
-          <div class="console-body">
-            <!-- Left: Interactive Region Explorer -->
-            <div class="console-stage">
-              <div class="region-pills" role="group" aria-label="Regiões de Orlando">
-                <button type="button" class="region-pill is-active" data-region="windermere">Windermere</button>
-                <button type="button" class="region-pill" data-region="wintergarden">Winter Garden &amp; Winter Park</button>
-                <button type="button" class="region-pill" data-region="orlando">Dr. Phillips &amp; Orlando</button>
-                <button type="button" class="region-pill" data-region="kissimmee">Kissimmee &amp; Celebration</button>
-              </div>
-
-              <div class="region-frame">
-                <img src="assets/region-windermere.jpg" alt="Vista aérea de mansões à beira do lago em Windermere, Flórida" class="region-frame__img" id="region-img" width="1280" height="800" />
-                <span class="region-frame__tag" id="region-badge">Butler Chain of Lakes · Luxury Estates</span>
-              </div>
-
-              <h3 class="region-info__title" id="region-title">Windermere — Mansões &amp; Condomínios de Alto Padrão</h3>
-              <p class="region-info__desc" id="region-desc">
-                Endereço mais prestigiado da Grande Orlando, cercado pela cadeia de lagos Butler Chain of Lakes, campos de golfe de campeonato, condomínios fechados e escolas nota A.
-              </p>
-              <div class="region-tags" id="region-tags">
-                <span>Single-Family &amp; Lakefront</span>
-                <span>Escolas Nota A+</span>
-                <span>Alta Valorização Patrimonial</span>
-              </div>
-            </div>
-
-            <!-- Right: Foreign National Mortgage & Capital Simulator -->
-            <div class="console-sim">
-              <div>
-                <div class="sim-control">
-                  <div class="sim-control__top">
-                    <label for="price-slider" class="sim-control__label" data-i18n="sim_price_lbl">Valor Estimado do Imóvel (USD)</label>
-                    <span class="sim-control__value" id="sim-price-val">US$ 650,000</span>
-                  </div>
-                  <input type="range" id="price-slider" class="sim-range" min="350000" max="1800000" step="25000" value="650000" />
-                  <div class="sim-range-marks">
-                    <span>US$ 350k</span>
-                    <span>US$ 850k</span>
-                    <span>US$ 1.3M</span>
-                    <span>US$ 1.8M</span>
+        <div class="split-12">
+          <div class="regions-list-col">
+            <ul class="ledger-list" id="region-ledger">
+              <li class="ledger-row is-active" data-region="windermere">
+                <button type="button" class="ledger-trigger" aria-expanded="true">
+                  <span class="ledger-trigger__name">Windermere</span>
+                  <span class="ledger-trigger__tag" data-i18n="reg_1_tag">Lagos &amp; Alto Padrão</span>
+                </button>
+                <div class="ledger-panel">
+                  <p data-i18n="reg_1_desc">
+                    Endereço residencial mais tradicional de alto padrão em Orlando, cercado pelos lagos navegáveis da Butler Chain of Lakes, campos de golfe e condomínios fechados com controle rigoroso.
+                  </p>
+                  <div class="ledger-specs">
+                    <span data-i18n-html="reg_1_s1"><strong>Perfil:</strong> Moradia familiar e preservação patrimonial</span>
+                    <span data-i18n-html="reg_1_s2"><strong>Escolas:</strong> Distrito Orange County Nota A</span>
                   </div>
                 </div>
-              </div>
+              </li>
 
-              <div class="sim-modes" role="group" aria-label="Modalidade de pagamento">
-                <button type="button" class="sim-mode-btn is-active" data-paymode="financed">
-                  <span data-i18n="sim_mode_fin">Financiamento p/ Estrangeiro</span>
-                  <small data-i18n="sim_mode_fin_sub">Entrada ~28% · Prazo até 30 anos</small>
+              <li class="ledger-row" data-region="wintergarden">
+                <button type="button" class="ledger-trigger" aria-expanded="false">
+                  <span class="ledger-trigger__name">Winter Garden &amp; Winter Park</span>
+                  <span class="ledger-trigger__tag" data-i18n="reg_2_tag">Famílias &amp; Lançamentos</span>
                 </button>
-                <button type="button" class="sim-mode-btn" data-paymode="cash">
-                  <span data-i18n="sim_mode_cash">Aquisição à Vista (Cash)</span>
-                  <small data-i18n="sim_mode_cash_sub">Fechamento ágil &amp; poder de barganha</small>
+                <div class="ledger-panel">
+                  <p data-i18n="reg_2_desc">
+                    Horizon West (Winter Garden) concentra os lançamentos mais procurados por famílias brasileiras e americanas, enquanto Winter Park oferece ruas arborizadas históricas, museus e altíssima liquidez.
+                  </p>
+                  <div class="ledger-specs">
+                    <span data-i18n-html="reg_2_s1"><strong>Perfil:</strong> Casas novas de construtora e revenda rápida</span>
+                    <span data-i18n-html="reg_2_s2"><strong>Destaque:</strong> Centro histórico gastronômico e parques</span>
+                  </div>
+                </div>
+              </li>
+
+              <li class="ledger-row" data-region="orlando">
+                <button type="button" class="ledger-trigger" aria-expanded="false">
+                  <span class="ledger-trigger__name">Dr. Phillips &amp; Lake Nona</span>
+                  <span class="ledger-trigger__tag" data-i18n="reg_3_tag">Eixo Médico &amp; Central</span>
                 </button>
-              </div>
+                <div class="ledger-panel">
+                  <p data-i18n="reg_3_desc">
+                    Dr. Phillips fica ao lado da famosa Restaurant Row e da Universal; Lake Nona reúne o polo médico e tecnológico (Medical City, USTA) a poucos minutos do Aeroporto Internacional de Orlando (MCO).
+                  </p>
+                  <div class="ledger-specs">
+                    <span data-i18n-html="reg_3_s1"><strong>Perfil:</strong> Moradia executiva e aluguel residencial anual</span>
+                    <span data-i18n-html="reg_3_s2"><strong>Acesso:</strong> 15 a 20 minutos do Aeroporto MCO</span>
+                  </div>
+                </div>
+              </li>
 
-              <div class="sim-results">
-                <div class="sim-box sim-box--highlight">
-                  <div class="sim-box__lbl" id="sim-lbl-entry" data-i18n="sim_entry_lbl">Entrada Estimada (28%)</div>
-                  <div class="sim-box__val" id="sim-val-entry">US$ 182,000</div>
+              <li class="ledger-row" data-region="kissimmee">
+                <button type="button" class="ledger-trigger" aria-expanded="false">
+                  <span class="ledger-trigger__name">Kissimmee &amp; Celebration</span>
+                  <span class="ledger-trigger__tag" data-i18n="reg_4_tag">Temporada Disney (AirBnB)</span>
+                </button>
+                <div class="ledger-panel">
+                  <p data-i18n="reg_4_desc">
+                    Condomínios-resort com parque aquático privativo, segurança 24h e zoneamento municipal oficial para aluguel de curta temporada (Short-Term Rental) a minutos dos parques da Disney.
+                  </p>
+                  <div class="ledger-specs">
+                    <span data-i18n-html="reg_4_s1"><strong>Perfil:</strong> Vacation Homes com receita recorrente em dólar</span>
+                    <span data-i18n-html="reg_4_s2"><strong>Regra:</strong> Zoneamento legal para AirBnB e Booking</span>
+                  </div>
                 </div>
-                <div class="sim-box">
-                  <div class="sim-box__lbl" id="sim-lbl-loan" data-i18n="sim_loan_lbl">Saldo Financiado nos EUA</div>
-                  <div class="sim-box__val" id="sim-val-loan">US$ 468,000</div>
-                </div>
-                <div class="sim-box">
-                  <div class="sim-box__lbl" id="sim-lbl-closing" data-i18n="sim_closing_lbl">Custos Médios de Fechamento</div>
-                  <div class="sim-box__val" id="sim-val-closing">~US$ 22,750</div>
-                </div>
-                <div class="sim-box sim-box--highlight">
-                  <div class="sim-box__lbl" id="sim-lbl-upside">Potencial Bruto Anual (Short-Term)</div>
-                  <div class="sim-box__val" id="sim-val-upside">US$ 58k – 74k/ano</div>
-                </div>
-              </div>
+              </li>
+            </ul>
+          </div>
 
-              <div>
-                <p class="sim-note" data-i18n="sim_disclaimer">
-                  *Simulação educativa de referência para compradores internacionais (Foreign National Loans). Taxas e aprovação dependem da análise individual junto aos mortgage lenders parceiros na Flórida.
-                </p>
-                <a href="#briefing" class="btn btn--gold" style="width:100%; margin-top:12px;" id="sim-apply-btn" data-i18n="sim_cta">Enviar Esta Simulação para Mara Brasil →</a>
-              </div>
+          <div class="regions-photo-col">
+            <div class="arch-frame">
+              <img
+                src="assets/region-windermere.jpg"
+                alt="Região selecionada na Grande Orlando"
+                id="region-stage-img"
+                width="1280"
+                height="800"
+                loading="lazy"
+              />
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4 REAL SERVICE PILLARS -->
-    <section class="section" id="estrategias">
+    <!-- SCREEN 3: PRIVATE-CLIENT DOLLAR & FOREIGN NATIONAL MORTGAGE WORKSHEET -->
+    <section class="section section--stone" id="planejamento" aria-labelledby="calc-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="pillars_kicker">Portfólio de Atuação na Flórida</span>
-          <h2 class="sec-title" data-word-reveal data-i18n-html="pillars_title" aria-label="Quatro frentes seguras para dolarizar seu patrimônio.">
-            Quatro frentes seguras para <em>dolarizar seu patrimônio.</em>
+        <div class="section-head">
+          <h2 id="calc-h2" data-i18n-html="calc_h2">
+            Folha de planejamento em dólar. <span class="muted">Simule a entrada como comprador estrangeiro (Foreign National Loan) ou aquisição à vista.</span>
           </h2>
         </div>
 
-        <div class="pillars-grid">
-          <article class="pillar-card">
+        <div class="split-12">
+          <div class="calc-controls-col">
             <div>
-              <div class="pillar-card__num">01 / VACATION HOMES</div>
-              <h3 class="pillar-card__title" data-i18n="p1_title">Casas de Temporada &amp; Renda em Dólar</h3>
-              <p class="pillar-card__desc" data-i18n="p1_desc">
-                Imóveis mobiliados em resorts com zoneamento oficial de Short-Term Rental próximos aos parques da Disney em Kissimmee, Davenport e Orlando, unindo lazer da família e receita recorrente em dólar.
-              </p>
+              <span class="control-block__label" data-i18n="calc_lbl_thesis">Finalidade da compra</span>
+              <div class="seg-group" id="calc-thesis">
+                <button type="button" class="seg-btn is-active" data-thesis="vacation" data-i18n="th_vac">Casa de Temporada (Disney)</button>
+                <button type="button" class="seg-btn" data-thesis="living" data-i18n="th_liv">Moradia Familiar</button>
+                <button type="button" class="seg-btn" data-thesis="spec" data-i18n="th_spec">Construir para Vender</button>
+              </div>
             </div>
-            <div class="pillar-card__meta" data-i18n="p1_meta">✓ Zoneamento AirBnB / Booking validado</div>
-          </article>
 
-          <article class="pillar-card">
             <div>
-              <div class="pillar-card__num">02 / RESIDENTIAL &amp; RELOCATION</div>
-              <h3 class="pillar-card__title" data-i18n="p2_title">Moradia &amp; Mudança para a Flórida</h3>
-              <p class="pillar-card__desc" data-i18n="p2_desc">
-                Curadoria de Single-Family Homes e Townhomes em Windermere, Winter Garden, Dr. Phillips, Lake Nona e Winter Park, mapeando distritos escolares A+, segurança e qualidade de vida.
-              </p>
+              <div class="slider-head">
+                <label for="usd-slider" class="control-block__label" style="margin:0;" data-i18n="calc_lbl_price">Valor do imóvel</label>
+                <span class="slider-price t-num" id="usd-display">US$ 650,000</span>
+              </div>
+              <input type="range" id="usd-slider" class="clean-range" min="350000" max="1800000" step="25000" value="650000" />
+              <div class="slider-scale">
+                <span>US$ 350k</span>
+                <span>US$ 850k</span>
+                <span>US$ 1.3M</span>
+                <span>US$ 1.8M</span>
+              </div>
             </div>
-            <div class="pillar-card__meta" data-i18n="p2_meta">✓ New Construction &amp; Revenda MLS</div>
-          </article>
 
-          <article class="pillar-card">
             <div>
-              <div class="pillar-card__num">03 / BUILD TO SELL</div>
-              <h3 class="pillar-card__title" data-i18n="p3_title">Construir para Vender nos EUA</h3>
-              <p class="pillar-card__desc" data-i18n="p3_desc">
-                Estruturação completa para investidores que desejam adquirir terrenos selecionados, construir projetos residenciais de alta liquidez na Flórida e capturar margem de desenvolvimento em dólar.
-              </p>
-            </div>
-            <div class="pillar-card__meta" data-i18n="p3_meta">✓ Análise de lote, custo/sqft e saída</div>
-          </article>
-
-          <article class="pillar-card">
-            <div>
-              <div class="pillar-card__num">04 / SELLING &amp; EQUITY</div>
-              <h3 class="pillar-card__title" data-i18n="p4_title">Venda Estratégica do Seu Imóvel</h3>
-              <p class="pillar-card__desc" data-i18n="p4_desc">
-                Avaliação comparativa real (CMA), posicionamento visual no MLS americano, exposição para compradores locais e internacionais e condução segura do closing e FIRPTA para estrangeiros.
-              </p>
-            </div>
-            <div class="pillar-card__meta" data-i18n="p4_meta">✓ Distribuição oficial MLS &amp; Realize Realty</div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- MANDAMENTO #7: INTERACTIVE EFFICIENCY COMPARATOR -->
-    <section class="section section--stage" id="comparador">
-      <div class="wrap">
-        <div class="comp-wrap" id="comp-box">
-          <div class="comp-header">
-            <div>
-              <span class="sec-kicker" data-i18n="comp_kicker">Segurança Cross-Border</span>
-              <h2 class="sec-title" style="margin-bottom:0;" data-i18n-html="comp_title">Por que investir com <em>assessoria dedicada ao comprador?</em></h2>
-            </div>
-            <div class="comp-switch" role="group" aria-label="Comparar experiência">
-              <button type="button" class="comp-switch__btn is-active" data-comp="mara" data-i18n="comp_btn_mara">Com Mara Brasil (Realtor®)</button>
-              <button type="button" class="comp-switch__btn" data-comp="alone" data-i18n="comp_btn_alone">Sem Assessoria Especializada</button>
+              <span class="control-block__label" data-i18n="calc_lbl_mode">Estrutura de capital</span>
+              <div class="seg-group" id="calc-mode">
+                <button type="button" class="seg-btn is-active" data-mode="financed" data-i18n="md_fin">Financiamento EUA (~28% entrada)</button>
+                <button type="button" class="seg-btn" data-mode="cash" data-i18n="md_cash">Aquisição à Vista (Cash)</button>
+              </div>
             </div>
           </div>
 
-          <div class="comp-grid">
-            <div class="comp-item">
-              <div class="comp-item__metric" data-i18n="c1_lbl">Custo de Representação na Compra</div>
-              <div class="comp-item__val" id="c1-val">US$ 0 p/ Comprador*</div>
-              <p class="comp-item__desc" id="c1-desc">Nos EUA, a comissão padrão na compra de construtoras e grande parte do MLS é remunerada pelo vendedor/builder, garantindo defesa exclusiva dos seus interesses.</p>
-            </div>
-            <div class="comp-item">
-              <div class="comp-item__metric" data-i18n="c2_lbl">Financiamento &amp; Remessa Cambial</div>
-              <div class="comp-item__val" id="c2-val">Rede Pré-Homologada</div>
-              <p class="comp-item__desc" id="c2-desc">Conexão direta com mortgage brokers que aprovam brasileiros com renda no Brasil, contadores CPA (abertura de LLC/sucessão) e câmbio registrado.</p>
-            </div>
-            <div class="comp-item">
-              <div class="comp-item__metric" data-i18n="c3_lbl">Acesso a Inventário &amp; Negociação</div>
-              <div class="comp-item__val" id="c3-val">100% do MLS + Builders</div>
-              <p class="comp-item__desc" id="c3-desc">Comparação imparcial entre todas as construtoras de Orlando (incentivos de closing costs e upgrades) sem ficar preso ao estoque de um único plantão.</p>
-            </div>
-            <div class="comp-item">
-              <div class="comp-item__metric" data-i18n="c4_lbl">Vistoria &amp; Pós-Chave</div>
-              <div class="comp-item__val" id="c4-val">Acompanhamento Real</div>
-              <p class="comp-item__desc" id="c4-desc">Inspeção por vídeo ao vivo caso você esteja no Brasil, conferência de Title Company e indicação de administradoras de temporada e property management.</p>
+          <div class="calc-sheet-col">
+            <div class="term-sheet">
+              <div class="term-sheet__title">
+                <span data-i18n="sheet_head" style="font-family:var(--font-display); font-size:25px; color:var(--ink);">Resumo estimado de aquisição</span>
+                <span class="t-num">USD · Flórida</span>
+              </div>
+
+              <dl class="term-rows">
+                <div class="is-primary">
+                  <dt id="row-entry-dt">Entrada estimada (28%)</dt>
+                  <dd id="row-entry-dd">US$ 182,000</dd>
+                </div>
+                <div>
+                  <dt id="row-loan-dt">Principal financiado (até 30 anos)</dt>
+                  <dd id="row-loan-dd">US$ 468,000</dd>
+                </div>
+                <div>
+                  <dt data-i18n="row_closing_dt">Reserva média de escritura (Closing Costs)</dt>
+                  <dd id="row-closing-dd">~US$ 22,750</dd>
+                </div>
+                <div>
+                  <dt id="row-yield-dt">Receita bruta anual de referência (Short-Term)</dt>
+                  <dd id="row-yield-dd">US$ 57k – 74k / ano</dd>
+                </div>
+                <div>
+                  <dt data-i18n="row_fee_dt">Honorários da Mara na compra</dt>
+                  <dd data-i18n="row_fee_dd">Pagos pelo vendedor / construtora*</dd>
+                </div>
+              </dl>
+
+              <div class="term-sheet__foot">
+                <p class="term-sheet__note" data-i18n="sheet_note">
+                  *Nos Estados Unidos, a remuneração padrão na compra de imóveis de construtoras e na ampla maioria das ofertas do MLS é custeada pelo vendedor. Valores financeiros são referências educativas sujeitas à aprovação de crédito individual.
+                </p>
+                <a href="#contato" class="btn btn--primary" id="apply-sheet-btn" data-i18n="sheet_btn">Analisar imóveis nesta faixa com a Mara</a>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT MARA BRASIL & VERIFIED 5.0 GOOGLE REVIEWS -->
-    <section class="section" id="sobre">
-      <div class="wrap">
-        <div class="about-grid">
-          <div class="about-photo">
-            <img src="assets/mara-portrait.jpg" alt="Mara Brasil — Licensed Florida Real Estate Agent em Orlando" width="900" height="1200" loading="lazy" />
+    <!-- SCREEN 4: EDITORIAL PORTRAIT & BUYER REPRESENTATION TABLE -->
+    <section class="section section--paper" id="mara" aria-labelledby="mara-h2">
+      <div class="wrap split-12">
+        <div class="portrait-col">
+          <div class="portrait-frame">
+            <img
+              src="assets/mara-portrait.jpg"
+              alt="Mara Brasil — Corretora de Imóveis Licenciada na Flórida"
+              width="900"
+              height="1200"
+              loading="lazy"
+            />
           </div>
-          <div class="about-copy">
-            <span class="sec-kicker" data-i18n="about_kicker">Quem Conduz Sua Jornada</span>
-            <h2 class="sec-title" data-i18n-html="about_title">Mara Brasil — <em>Atenção pessoal, rigor técnico e transparência.</em></h2>
-            <p data-i18n="about_p1">
-              Corretora de imóveis licenciada no estado da Flórida associada à <strong>Realize International Realty LLC</strong>, Mara Brasil construiu reputação nota 5.0 máxima no Google atendendo famílias e investidores do Brasil e dos Estados Unidos em Orlando e Miami.
+        </div>
+
+        <div class="bio-col">
+          <div class="section-head" style="margin-bottom: 24px;">
+            <h2 id="mara-h2" data-i18n-html="mara_h2">
+              Mara Brasil. <span class="muted">Representação exclusiva dos interesses do comprador na Flórida.</span>
+            </h2>
+          </div>
+
+          <div class="bio-copy">
+            <p data-i18n="mara_p1">
+              Corretora licenciada no estado da Flórida pela Realize International Realty LLC, Mara conduz pessoalmente famílias e investidores do Brasil e dos Estados Unidos na compra, construção e venda de imóveis em Orlando e Miami.
             </p>
-            <p data-i18n="about_p2">
-              Fluente em Português e Inglês, atua pessoalmente em cada etapa: definição estratégica do bairro, análise de rentabilidade, pré-aprovação de crédito internacional, condução documental junto à Title Company e entrega organizada do imóvel.
+            <p data-i18n="mara_p2">
+              Um ponto que poucos compradores sabem antes de viajar: entrar sozinho no plantão de uma construtora americana não gera desconto no preço da casa — o corretor do plantão representa juridicamente apenas a construtora. Com a Mara ao seu lado, você compara todas as construtoras e o inventário completo do MLS com assessoria em português e inglês.
             </p>
+          </div>
 
-            <div class="social-links" aria-label="Canais oficiais Mara Brasil">
-              <a href="https://www.instagram.com/marabrasilorlando/" target="_blank" rel="noopener noreferrer" class="social-chip">Instagram @marabrasilorlando</a>
-              <a href="https://www.youtube.com/@marabrasilorlando" target="_blank" rel="noopener noreferrer" class="social-chip">YouTube</a>
-              <a href="https://www.linkedin.com/in/marabrasilorlando/" target="_blank" rel="noopener noreferrer" class="social-chip">LinkedIn</a>
-              <a href="https://www.tiktok.com/@marabrasilrealtor" target="_blank" rel="noopener noreferrer" class="social-chip">TikTok</a>
+          <div class="broker-bar">
+            <img src="assets/logo-realize-dark.png" alt="Realize International Realty LLC" class="broker-bar__logo" width="640" height="113" loading="lazy" />
+            <div class="broker-bar__channels">
+              <a href="https://www.instagram.com/marabrasilorlando/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="https://www.youtube.com/@marabrasilorlando" target="_blank" rel="noopener noreferrer">YouTube</a>
+              <a href="https://www.linkedin.com/in/marabrasilorlando/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://www.tiktok.com/@marabrasilrealtor" target="_blank" rel="noopener noreferrer">TikTok</a>
             </div>
           </div>
-        </div>
 
-        <div id="avaliacoes">
-          <div class="sec-head" style="margin-bottom: 28px;">
-            <span class="sec-kicker">★ 5.0 / 5.0 · 53 Google Reviews</span>
-            <h3 class="sec-title" style="font-size: clamp(28px, 3.2vw, 42px);" data-i18n-html="reviews_title">O que dizem os clientes que <em>já compraram com a Mara.</em></h3>
-          </div>
-
-          <div class="reviews-grid">
-            <article class="review-card">
-              <div>
-                <div class="review-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
-                <p class="review-card__quote">
-                  “Excelente experiência com a Mara Brasil! Uma corretora extremamente profissional, competente e atenciosa, com grande conhecimento do mercado imobiliário de Orlando. Sempre disponível, ágil e comprometida em encontrar as melhores soluções. Recomendo com toda confiança!”
-                </p>
-              </div>
-              <div class="review-card__author">
-                <span>André Medeiros</span>
-                <span class="review-card__src">Google Review ✓</span>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div>
-                <div class="review-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
-                <p class="review-card__quote">
-                  “A Mara foi essencial em toda a nossa jornada para encontrar o imóvel ideal. Além de nos ajudar a encontrar a casa certa, nos deu todo o suporte necessário durante cada etapa, esclarecendo dúvidas, orientando sobre a documentação e conduzindo toda a burocracia com organização e transparência.”
-                </p>
-              </div>
-              <div class="review-card__author">
-                <span>Talita Cristina Baird Bassani</span>
-                <span class="review-card__src">Google Review ✓</span>
-              </div>
-            </article>
-
-            <article class="review-card">
-              <div>
-                <div class="review-card__stars" aria-label="5 de 5 estrelas">★★★★★</div>
-                <p class="review-card__quote">
-                  “Foi excelente. Nos ajudou em todas as papeladas burocráticas. Responde todas as mensagens. São eficientes, rápidas, ajudam em tudo o que você precisa.”
-                </p>
-              </div>
-              <div class="review-card__author">
-                <span>Vinnicius Ramos</span>
-                <span class="review-card__src">Google Review ✓</span>
-              </div>
-            </article>
-          </div>
+          <table class="rep-table" aria-label="Comparativo de representação do comprador">
+            <thead>
+              <tr>
+                <th data-i18n="tb_h1">Etapa</th>
+                <th data-i18n="tb_h2">Com Mara Brasil (Realtor®)</th>
+                <th data-i18n="tb_h3">Direto no plantão / sozinho</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-i18n="tb_r1_c1">Inventário</td>
+                <td data-i18n="tb_r1_c2">Acesso imparcial a 100% do MLS e todas as construtoras</td>
+                <td data-i18n="tb_r1_c3">Restrito aos lotes de uma única construtora</td>
+              </tr>
+              <tr>
+                <td data-i18n="tb_r2_c1">Negociação</td>
+                <td data-i18n="tb_r2_c2">Busca ativa de créditos de escritura (closing costs) e upgrades</td>
+                <td data-i18n="tb_r2_c3">Mesmo preço de tabela, sem defesa do comprador</td>
+              </tr>
+              <tr>
+                <td data-i18n="tb_r3_c1">Estrutura EUA</td>
+                <td data-i18n="tb_r3_c2">Ponte com bancos Foreign National, contadores (LLC) e Title Company</td>
+                <td data-i18n="tb_r3_c3">Risco tributário (FIRPTA / sucessão) e burocracia solta</td>
+              </tr>
+              <tr>
+                <td data-i18n="tb_r4_c1">Entrega &amp; Gestão</td>
+                <td data-i18n="tb_r4_c2">Vistoria por vídeo ao vivo e indicação de gestão de temporada</td>
+                <td data-i18n="tb_r4_c3">Recebimento à distância sem conferência independente</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- MANDAMENTO #8: CHIP BRIEFING CONFIGURATOR + LIVE WHATSAPP BUBBLE -->
-    <section class="section section--stage" id="briefing">
+    <!-- SCREEN 5: UNCUT VERIFIED GOOGLE CLIENT LETTERS -->
+    <section class="section" id="avaliacoes" aria-labelledby="rev-h2">
       <div class="wrap">
-        <div class="sec-head">
-          <span class="sec-kicker" data-i18n="brief_kicker">Atendimento Direto no WhatsApp Oficial</span>
-          <h2 class="sec-title" data-word-reveal data-i18n-html="brief_title" aria-label="Monte seu perfil em 15 segundos e fale direto com a Mara.">
-            Monte seu perfil em 15 segundos e <em>fale direto com a Mara.</em>
+        <div class="section-head">
+          <h2 id="rev-h2" data-i18n-html="rev_h2">
+            Nota 5,0 unânime em 53 avaliações no Google. <span class="muted">Relatos verificados de clientes atendidos pela Mara em Orlando.</span>
           </h2>
-          <p class="sec-desc" data-i18n="brief_desc">
-            Selecione abaixo seu objetivo, faixa de investimento e região de interesse. A mensagem é estruturada ao vivo para agilizar sua curadoria personalizada no MLS.
-          </p>
         </div>
 
-        <div class="briefing-grid">
-          <div class="briefing-panel">
-            <div class="chip-group">
-              <span class="chip-group__label" data-i18n="chip_goal_lbl">1. Seu Objetivo na Flórida</span>
-              <div class="chips" id="chips-goal">
-                <button type="button" class="chip is-selected" data-val="Vacation Home (Renda em Dólar)">Vacation Home (Renda USD)</button>
-                <button type="button" class="chip" data-val="Moradia / Mudança para Orlando">Moradia em Orlando</button>
-                <button type="button" class="chip" data-val="Construir para Vender (Spec Home)">Construir para Vender</button>
-                <button type="button" class="chip" data-val="Vender Meu Imóvel na Flórida">Vender Imóvel na Flórida</button>
-              </div>
-            </div>
+        <div class="letters-grid">
+          <figure class="letter">
+            <blockquote>
+              “Excelente experiência com a Mara Brasil! Uma corretora extremamente profissional, competente e atenciosa, com grande conhecimento do mercado imobiliário de Orlando. Sempre disponível, ágil e comprometida em encontrar as melhores soluções para seus clientes.”
+            </blockquote>
+            <figcaption>
+              <strong>André Medeiros</strong>
+              <span>Google · 5,0 ★</span>
+            </figcaption>
+          </figure>
 
-            <div class="chip-group">
-              <span class="chip-group__label" data-i18n="chip_region_lbl">2. Regiões de Preferência (Multi-seleção)</span>
-              <div class="chips" id="chips-region">
-                <button type="button" class="chip is-selected" data-val="Windermere">Windermere</button>
-                <button type="button" class="chip is-selected" data-val="Winter Garden">Winter Garden</button>
-                <button type="button" class="chip" data-val="Dr. Phillips / Lake Nona">Dr. Phillips / Lake Nona</button>
-                <button type="button" class="chip" data-val="Kissimmee / Disney Area">Kissimmee (Disney)</button>
-                <button type="button" class="chip" data-val="Miami">Miami</button>
-              </div>
-            </div>
+          <figure class="letter">
+            <blockquote>
+              “A Mara foi essencial em toda a nossa jornada para encontrar o imóvel ideal. Além de nos ajudar a encontrar a casa certa, nos deu todo o suporte necessário durante cada etapa, esclarecendo dúvidas, orientando sobre a documentação e conduzindo toda a burocracia com organização e transparência.”
+            </blockquote>
+            <figcaption>
+              <strong>Talita Cristina Baird Bassani</strong>
+              <span>Google · 5,0 ★</span>
+            </figcaption>
+          </figure>
 
-            <div class="chip-group">
-              <span class="chip-group__label" data-i18n="chip_budget_lbl">3. Faixa de Investimento Total</span>
-              <div class="chips" id="chips-budget">
-                <button type="button" class="chip" data-val="US$ 350k a US$ 500k">US$ 350k – 500k</button>
-                <button type="button" class="chip is-selected" data-val="US$ 500k a US$ 850k">US$ 500k – 850k</button>
-                <button type="button" class="chip" data-val="US$ 850k a US$ 1.5M">US$ 850k – 1.5M</button>
-                <button type="button" class="chip" data-val="Acima de US$ 1.5M">US$ 1.5M+</button>
-              </div>
-            </div>
-
-            <div class="chip-group" style="margin-bottom:0;">
-              <label for="client-name" class="chip-group__label" data-i18n="chip_name_lbl">4. Seu Nome (Opcional)</label>
-              <input type="text" id="client-name" class="field-input" placeholder="Ex.: Ricardo Almeida" autocomplete="name" />
-            </div>
-          </div>
-
-          <aside class="wa-preview" aria-label="Pré-visualização ao vivo da mensagem de WhatsApp">
-            <div class="wa-preview__head">
-              <img src="assets/mara-portrait.jpg" alt="Mara Brasil" class="wa-preview__avatar" width="42" height="42" />
-              <div>
-                <div class="wa-preview__name">Mara Brasil · Realtor®</div>
-                <div class="wa-preview__status" data-i18n="wa_online">● WhatsApp Oficial Verificado (+1 321)</div>
-              </div>
-            </div>
-
-            <div class="wa-preview__chat">
-              <div class="wa-bubble">
-                <span id="wa-live-text">Olá, Mara! Vim pelo seu portal e gostaria de agendar uma conversa sobre imóveis na Flórida.</span>
-                <span class="wa-bubble__time">Agora · ✓✓</span>
-              </div>
-            </div>
-
-            <div class="wa-preview__foot">
-              <a href="https://wa.me/13219873085" target="_blank" rel="noopener noreferrer" class="btn btn--wa" id="wa-send-btn">
-                <span data-i18n="wa_send_cta">Iniciar Conversa no WhatsApp (+1 321&#8209;987&#8209;3085)</span>
-              </a>
-              <div class="wa-preview__direct">
-                E-mail corporativo: <a href="mailto:mara@marabrasilimoveis.com">mara@marabrasilimoveis.com</a>
-              </div>
-            </div>
-          </aside>
+          <figure class="letter">
+            <blockquote>
+              “Foi excelente. Nos ajudou em todas as papeladas burocráticas. Responde todas as mensagens. São eficientes, rápidas, ajudam em tudo o que você precisa.”
+            </blockquote>
+            <figcaption>
+              <strong>Vinnicius Ramos</strong>
+              <span>Google · 5,0 ★</span>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- COMPLIANT US REAL ESTATE FOOTER -->
-  <footer class="footer">
+  <!-- CLOSING CONSULTATION DESK + US REAL ESTATE COMPLIANCE FOOTER -->
+  <footer class="closing" id="contato" aria-labelledby="contato-h2">
     <div class="wrap">
-      <div class="footer__top">
-        <div class="footer__col">
-          <div class="brand">
-            <img src="assets/logo-mb.png" alt="Logo MB Mara Brasil" class="brand__logo" width="42" height="42" />
-            <span class="brand__text">
-              <span class="brand__name">Mara Brasil</span>
-              <span class="brand__meta">Licensed Florida Real Estate Professional</span>
-            </span>
+      <div class="section-head">
+        <h2 id="contato-h2" data-i18n-html="contact_h2">
+          Inicie sua busca com a Mara. <span class="muted">Marque o perfil desejado para abrir a conversa direta no WhatsApp oficial ou enviar por e-mail.</span>
+        </h2>
+      </div>
+
+      <div class="desk-grid">
+        <div class="desk-form">
+          <div>
+            <span class="desk-label" data-i18n="desk_lbl_goal">Objetivo principal</span>
+            <div class="desk-options" id="desk-goal">
+              <button type="button" class="desk-opt is-selected" data-val="Casa de Temporada / Renda em Dólar">Casa de Temporada (Disney)</button>
+              <button type="button" class="desk-opt" data-val="Moradia em Orlando">Moradia em Orlando</button>
+              <button type="button" class="desk-opt" data-val="Construir para Vender nos EUA">Construir para Vender</button>
+              <button type="button" class="desk-opt" data-val="Vender Imóvel na Flórida">Vender Meu Imóvel</button>
+            </div>
           </div>
-          <p style="font-size:14px; color:var(--ink-secondary); margin-top:14px; max-width:460px;" data-i18n="footer_bio">
-            Consultoria imobiliária bilíngue especializada em compra, venda, Vacation Homes e construção patrimonial em Orlando, Windermere, Winter Garden, Kissimmee e Miami, Flórida.
-          </p>
-          <div class="footer__broker-logos">
-            <img src="assets/logo-realize.png" alt="Realize International Realty LLC" class="footer__realize" width="640" height="113" loading="lazy" />
-            <img src="assets/mls-eho-light.png" alt="REALTOR MLS Equal Housing Opportunity" class="footer__mls" width="496" height="171" loading="lazy" />
+
+          <div>
+            <span class="desk-label" data-i18n="desk_lbl_area">Regiões de interesse (pode marcar mais de uma)</span>
+            <div class="desk-options" id="desk-areas">
+              <button type="button" class="desk-opt is-selected" data-val="Windermere">Windermere</button>
+              <button type="button" class="desk-opt is-selected" data-val="Winter Garden">Winter Garden</button>
+              <button type="button" class="desk-opt" data-val="Dr. Phillips / Lake Nona">Dr. Phillips / Lake Nona</button>
+              <button type="button" class="desk-opt" data-val="Kissimmee">Kissimmee</button>
+              <button type="button" class="desk-opt" data-val="Miami">Miami</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="desk-label" data-i18n="desk_lbl_budget">Faixa de valor do imóvel</span>
+            <div class="desk-options" id="desk-budget">
+              <button type="button" class="desk-opt" data-val="US$ 350k a US$ 500k">US$ 350k – 500k</button>
+              <button type="button" class="desk-opt is-selected" data-val="US$ 500k a US$ 850k">US$ 500k – 850k</button>
+              <button type="button" class="desk-opt" data-val="US$ 850k a US$ 1.5M">US$ 850k – 1.5M</button>
+              <button type="button" class="desk-opt" data-val="Acima de US$ 1.5M">US$ 1.5M+</button>
+            </div>
+          </div>
+
+          <div>
+            <label for="visitor-name" class="desk-label" data-i18n="desk_lbl_name">Seu nome (opcional)</label>
+            <input type="text" id="visitor-name" class="desk-input" placeholder="Ex.: André Medeiros" autocomplete="name" />
           </div>
         </div>
 
-        <div class="footer__col">
-          <div class="footer__heading" data-i18n="footer_areas">Regiões Atendidas (FL)</div>
-          <ul class="footer__list">
+        <aside class="desk-summary" aria-label="Resumo para envio">
+          <div class="desk-summary__head">
+            <img src="assets/mara-portrait.jpg" alt="Mara Brasil" class="desk-summary__avatar" width="52" height="52" loading="lazy" />
+            <div class="desk-summary__who">
+              <strong>Mara Brasil</strong>
+              <span>Licensed Florida Realtor® · +1 (321) 987&#8209;3085</span>
+            </div>
+          </div>
+
+          <p class="desk-summary__draft" id="live-draft"></p>
+
+          <div class="desk-summary__actions">
+            <a href="https://wa.me/13219873085" target="_blank" rel="noopener noreferrer" class="btn btn--light" id="wa-dispatch">
+              <span data-i18n="btn_wa">Conversar no WhatsApp (+1 321&#8209;987&#8209;3085)</span>
+            </a>
+            <a href="mailto:mara@marabrasilimoveis.com" class="btn btn--outline-light" id="mail-dispatch">
+              <span data-i18n="btn_mail">Enviar resumo por e-mail</span>
+            </a>
+          </div>
+        </aside>
+      </div>
+
+      <div class="footer-bottom">
+        <div>
+          <div class="footer-logos">
+            <img src="assets/logo-realize.png" alt="Realize International Realty LLC" class="footer-logos__realize" width="640" height="113" loading="lazy" />
+            <img src="assets/mls-eho-light.png" alt="REALTOR MLS Equal Housing Opportunity" class="footer-logos__mls" width="496" height="171" loading="lazy" />
+          </div>
+          <p style="font-size:14px; color:var(--inv-muted); max-width:46ch;" data-i18n="footer_about">
+            Assessoria imobiliária licenciada na Flórida para compra, venda, imóveis de temporada e construção residencial na Grande Orlando e em Miami.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h3 data-i18n="footer_col_areas">Áreas de atuação</h3>
+          <ul>
             <li>Windermere &amp; Winter Garden</li>
             <li>Dr. Phillips &amp; Lake Nona</li>
-            <li>Winter Park &amp; Downtown Orlando</li>
+            <li>Winter Park &amp; Orlando</li>
             <li>Kissimmee, Celebration &amp; Clermont</li>
             <li>Miami &amp; South Florida</li>
           </ul>
         </div>
 
-        <div class="footer__col">
-          <div class="footer__heading" data-i18n="footer_contact">Contato Direto</div>
-          <ul class="footer__list">
-            <li><a href="https://wa.me/13219873085" target="_blank" rel="noopener noreferrer">WhatsApp: +1 (321) 987&#8209;3085</a></li>
+        <div class="footer-col">
+          <h3 data-i18n="footer_col_direct">Contato direto</h3>
+          <ul>
+            <li><a href="https://wa.me/13219873085" target="_blank" rel="noopener noreferrer" class="t-num">WhatsApp: +1 (321) 987&#8209;3085</a></li>
             <li><a href="mailto:mara@marabrasilimoveis.com">mara@marabrasilimoveis.com</a></li>
             <li><a href="https://www.instagram.com/marabrasilorlando/" target="_blank" rel="noopener noreferrer">@marabrasilorlando</a></li>
-            <li>Brokerage: Realize International Realty LLC</li>
           </ul>
         </div>
       </div>
 
-      <div class="footer__bottom">
-        <span>© 2026 Mara Brasil · Realize International Realty LLC. Equal Housing Opportunity.</span>
-        <span data-i18n="footer_compliance">Todas as informações financeiras são estimativas educativas e não constituem oferta formal de crédito.</span>
+      <div class="footer-legal">
+        <span>© 2026 Mara Brasil · Realize International Realty LLC · Equal Housing Opportunity</span>
+        <span data-i18n="footer_disclaimer">Simulações financeiras têm caráter meramente informativo e não configuram proposta formal de financiamento.</span>
       </div>
     </div>
   </footer>
 
-  <!-- SMART MOBILE BOTTOM STICKY BAR -->
-  <div class="mobile-bar is-hidden" id="mobile-bar" role="region" aria-label="Acesso rápido WhatsApp Mara Brasil">
-    <div class="mobile-bar__info">
-      <div class="mobile-bar__title">Mara Brasil · Orlando FL</div>
-      <div class="mobile-bar__sub">★ 5.0 Google · +1 (321) 987&#8209;3085</div>
+  <!-- Mobile Direct Contact Bar -->
+  <nav class="phone-bar is-hidden" id="phone-bar" aria-label="Contato rápido">
+    <div class="phone-bar__meta">
+      <strong>Mara Brasil</strong>
+      <span>Orlando &amp; Miami · +1 (321) 987&#8209;3085</span>
     </div>
-    <a href="#briefing" class="btn btn--wa btn--sm" data-i18n="mob_cta">WhatsApp</a>
-  </div>
+    <a href="#contato" class="btn btn--primary btn--sm" data-i18n="mob_btn">Conversar</a>
+  </nav>
 
-  <!-- Vendor Scripts (Three.js + Lenis + GSAP + ScrollTrigger) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-  <script src="studio-shader.js" defer></script>
   <script src="motion.js" defer></script>
 </body>
 </html>
