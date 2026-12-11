@@ -1164,13 +1164,19 @@ body.is-ready .hero__bg {
     width: 100% !important;
   }
   .rep-table td:nth-child(2)::before {
-    content: "Com Mara Brasil: ";
+    content: "With Mara: ";
     font-weight: 600;
     color: var(--cypress);
   }
+  html[lang="pt-BR"] .rep-table td:nth-child(2)::before {
+    content: "Com Mara: ";
+  }
   .rep-table td:nth-child(3)::before {
-    content: "Sem representação: ";
+    content: "Unrepresented: ";
     font-weight: 600;
+  }
+  html[lang="pt-BR"] .rep-table td:nth-child(3)::before {
+    content: "Sem representação: ";
   }
   .phone-bar {
     display: flex;
