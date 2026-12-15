@@ -1,0 +1,796 @@
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap');
+
+:root {
+  --bg: #F7F8F5;
+  --surface: #FFFFFF;
+  --mist: #ECF0ED;
+  --deep: #132F33;
+  --deep-card: #1A3C41;
+  --deep-line: #295258;
+  --ink: #111F22;
+  --ink-2: #415458;
+  --ink-3: #63777B;
+  --line: #D6E0DD;
+  --teal: #175A62;
+  --teal-hover: #10454B;
+  --teal-soft: #E3EFEF;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --wrap: 1180px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #BAC8C4;
+  border-radius: 5px;
+  border: 2px solid var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 14px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--ink);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 600;
+  transform: translateY(-220%);
+  transition: transform 180ms var(--ease-out);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+
+.t-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Private Preview Notice Ribbon (Required by Outbound Compliance) */
+.preview-ribbon {
+  background: var(--deep);
+  color: #E5F0EE;
+  font-size: 13px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--deep-line);
+}
+.preview-ribbon__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+.preview-ribbon a {
+  color: #A7DBD8;
+  font-weight: 600;
+}
+
+/* Header */
+.clinic-header {
+  position: sticky;
+  top: 0;
+  z-index: 80;
+  background: rgba(247, 248, 245, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-row {
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  min-width: 0;
+}
+
+.brand-monogram {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--teal);
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.brand-text strong {
+  display: block;
+  font-size: 16.5px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.brand-text span {
+  display: block;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+.nav-links a:hover {
+  color: var(--teal);
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 22px;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 160ms var(--ease-out), background 160ms ease, border-color 160ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1.5px);
+  }
+}
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-teal {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+.btn-teal:hover {
+  background: var(--teal-hover);
+}
+
+.btn-outline {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+}
+.btn-outline:hover {
+  border-color: var(--teal);
+}
+
+.btn-sm {
+  padding: 10px 16px;
+  font-size: 13.5px;
+}
+
+/* HERO SPLIT (design-taste-frontend hero-split topology) */
+.hero-split {
+  padding: 54px 0 72px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-split__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+  gap: 52px;
+  align-items: center;
+}
+
+.hero-split h1 {
+  margin: 0 0 22px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(2.25rem, 3.8vw, 3.45rem);
+  font-weight: 400;
+  line-height: 1.09;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.hero-split h1 em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.hero-lead {
+  margin: 0 0 28px;
+  font-size: 17.5px;
+  color: var(--ink-2);
+  max-width: 56ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+/* Architectural Tabular Fact List (<dl>, zero metric-card boxes) */
+.fact-dl {
+  margin: 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.fact-dl dt {
+  font-size: 12.5px;
+  color: var(--ink-3);
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.fact-dl dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+
+.hero-visual {
+  position: relative;
+}
+
+.hero-frame {
+  aspect-ratio: 4 / 4.7;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--mist);
+}
+.hero-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 420ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .hero-frame:hover img {
+    transform: scale(1.025);
+  }
+}
+
+.hero-float-note {
+  margin-top: 14px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  font-size: 14px;
+}
+.hero-float-note strong {
+  display: block;
+  font-size: 15px;
+  color: var(--ink);
+}
+.hero-float-note span {
+  color: var(--ink-2);
+  font-size: 13.5px;
+}
+
+.rating-pill {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--teal-soft);
+  color: var(--teal);
+  font-weight: 700;
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+/* Section Layout (Zero kickers/eyebrows above h2 per craft-floor.md!) */
+.section {
+  padding: 86px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-intro {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 46px;
+}
+
+.section-intro h2 {
+  margin: 0;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(1.85rem, 2.8vw, 2.55rem);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.02em;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+
+.section-intro p {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--ink-2);
+  font-size: 16px;
+}
+
+/* Section 2: Specialties Editorial Split (Asymmetric Layout, NOT 3 identical icon cards!) */
+.treatments-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.treatment-photo-col {
+  position: sticky;
+  top: 96px;
+}
+
+.treatment-photo {
+  aspect-ratio: 16 / 10.5;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--mist);
+  margin-bottom: 18px;
+}
+.treatment-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.doctor-card {
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.doctor-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+}
+.doctor-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+.treatment-rows {
+  border-top: 1px solid var(--line);
+}
+
+.tr-row {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.tr-row h3 {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.tr-row h3 span {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--teal);
+}
+.tr-row p {
+  margin: 0;
+  font-size: 15.5px;
+  color: var(--ink-2);
+  max-width: 60ch;
+}
+
+/* Section 3: Interactive Pre-Evaluation & Triage Desk (Contrasting Deep Surgical Teal Band) */
+.section-deep {
+  background: var(--deep);
+  color: #F3F7F6;
+  padding: 88px 0;
+  border-bottom: 1px solid var(--deep-line);
+}
+.section-deep .section-intro p {
+  color: #C2D5D3;
+}
+
+.triage-desk {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 32px;
+  align-items: stretch;
+}
+
+.triage-form-box {
+  background: var(--deep-card);
+  border: 1px solid var(--deep-line);
+  border-radius: 16px;
+  padding: 30px;
+}
+
+.triage-step {
+  margin-bottom: 24px;
+}
+.triage-step:last-child {
+  margin-bottom: 0;
+}
+
+.triage-step label.step-q {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 11px;
+}
+
+.choice-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.choice-btn {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--deep-line);
+  background: rgba(15, 36, 39, 0.65);
+  color: #D7E6E4;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+.choice-btn.active {
+  background: #F7F8F5;
+  color: var(--ink);
+  border-color: #F7F8F5;
+}
+
+.choice-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.patient-name-input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--deep-line);
+  background: rgba(15, 36, 39, 0.75);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 15px;
+}
+.patient-name-input::placeholder {
+  color: #8CAAB0;
+}
+.patient-name-input:focus {
+  outline: none;
+  border-color: #9BD4CF;
+}
+
+/* Right Side of Triage Desk: Clinical Guidance Sheet */
+.guidance-sheet {
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.gs-title {
+  margin: 0 0 10px;
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.2;
+}
+
+.gs-explain {
+  margin: 0 0 20px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.gs-stages {
+  list-style: none;
+  padding: 18px 0;
+  margin: 0 0 22px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  gap: 12px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+.gs-stages li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.gs-stages svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+  color: var(--teal);
+}
+
+.cfo-note {
+  margin-top: 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+  line-height: 1.45;
+}
+
+/* Section 4: Clinic Location, Care Environment & FAQ */
+.clinic-visit-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 44px;
+  align-items: start;
+}
+
+.visit-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.visit-photo {
+  aspect-ratio: 16 / 10;
+  background: var(--mist);
+  border-bottom: 1px solid var(--line);
+}
+.visit-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.visit-details {
+  padding: 26px 28px;
+}
+.visit-details h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  font-weight: 700;
+}
+.visit-details p {
+  margin: 0 0 18px;
+  font-size: 15px;
+  color: var(--ink-2);
+}
+
+.address-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 22px;
+  font-size: 14.5px;
+}
+.address-list div strong {
+  color: var(--ink);
+}
+
+.faq-col {
+  display: grid;
+  gap: 12px;
+}
+
+.faq-entry {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 20px;
+}
+.faq-entry summary {
+  padding: 17px 0;
+  font-size: 15.5px;
+  font-weight: 700;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.faq-entry summary::-webkit-details-marker {
+  display: none;
+}
+.faq-entry summary::after {
+  content: "+";
+  font-size: 18px;
+  color: var(--teal);
+}
+.faq-entry[open] summary::after {
+  content: "−";
+}
+.faq-entry p {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  color: var(--ink-2);
+}
+
+/* Footer */
+.clinic-footer {
+  background: var(--mist);
+  padding: 42px 0 52px;
+}
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.footer-bottom {
+  padding-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-3);
+}
+
+/* Responsive (Strict Safari iOS Zero Horizontal Overflow) */
+@media (max-width: 980px) {
+  .nav-links {
+    display: none;
+  }
+  .hero-split__grid,
+  .treatments-layout,
+  .triage-desk,
+  .clinic-visit-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .treatment-photo-col {
+    position: static;
+  }
+  .section-intro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .hide-xs {
+    display: none;
+  }
+  .wrap {
+    padding: 0 18px;
+  }
+  .header-row {
+    min-height: 62px;
+    padding: 8px 0;
+    gap: 10px;
+  }
+  .brand-monogram {
+    width: 36px;
+    height: 36px;
+    font-size: 15.5px;
+  }
+  .brand-text strong {
+    font-size: 15px;
+  }
+  .brand-text span {
+    font-size: 11.5px;
+  }
+  .header-cta {
+    padding: 9px 14px;
+    font-size: 13px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .hero-split {
+    padding: 34px 0 50px;
+  }
+  .section,
+  .section-deep {
+    padding: 58px 0;
+  }
+  .fact-dl,
+  .choice-grid,
+  .choice-grid-3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hero-float-note {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
