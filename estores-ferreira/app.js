@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  var EMAIL_TO = 'geral@estoresferreira.com';
+  var EMAIL_TO = 'comercial@estoresferreira.com';
 
   var I18N = {
     pt: {
@@ -47,7 +47,7 @@
       tkArea: 'Área Total do Vão',
       tkSolar: 'Proteção Solar Ativa',
       tkDb: 'Conforto Acústico Est.',
-      btnMail: 'Enviar Medidas para Orçamento (geral@estoresferreira.com)',
+      btnMail: 'Enviar Medidas para Orçamento (comercial@estoresferreira.com)',
       btnCall: 'Ligar para a Loja no Porto · 22 616 49 07',
       linesH2: 'Quatro frentes próprias para obras novas, renovações e reparações.',
       linesSub: 'Acompanhamento familiar e especializado desde o levantamento de medidas no local até à afinação final.',
@@ -70,7 +70,7 @@
       stAddr: '<strong>Morada:</strong> Rua de Martim Moniz, 502 · 4100-329 Porto, Portugal',
       stFix: '<strong>Telefone Fixo:</strong> <a href="tel:+351226164907">22 616 49 07</a> <span class="anacom-note">(chamada para a rede fixa nacional)</span>',
       stMob: '<strong>Telemóvel Técnico:</strong> <a href="tel:+351915243045">91 524 30 45</a> <span class="anacom-note">(chamada para a rede móvel nacional)</span>',
-      stMail: '<strong>E-mail:</strong> <a href="mailto:geral@estoresferreira.com">geral@estoresferreira.com</a>',
+      stMail: '<strong>E-mail:</strong> <a href="mailto:comercial@estoresferreira.com">comercial@estoresferreira.com</a>',
       mapsCta: 'Ver Direções no Google Maps',
       f1Q: 'É possível motorizar os meus estores atuais sem trocar toda a janela?',
       f1A: 'Sim. Na maioria das caixas de estore existentes instalamos um motor tubular silencioso no eixo atual, eliminando a fita antiga e permitindo controlo por interruptor de parede ou comando à distância.',
@@ -129,7 +129,7 @@
       tkArea: 'Total Opening Area',
       tkSolar: 'Active Solar Block',
       tkDb: 'Est. Acoustic Gain',
-      btnMail: 'Send Dimensions for Quote (geral@estoresferreira.com)',
+      btnMail: 'Send Dimensions for Quote (comercial@estoresferreira.com)',
       btnCall: 'Call Porto Showroom · +351 22 616 49 07',
       linesH2: 'Four in-house specialties for renovations, new builds, and repairs.',
       linesSub: 'Experienced family team serving homeowners, architects, and businesses across Porto and Portugal.',
@@ -152,7 +152,7 @@
       stAddr: '<strong>Address:</strong> Rua de Martim Moniz, 502 · 4100-329 Porto, Portugal',
       stFix: '<strong>Landline:</strong> <a href="tel:+351226164907">+351 22 616 49 07</a> <span class="anacom-note">(Portuguese national landline rate)</span>',
       stMob: '<strong>Mobile:</strong> <a href="tel:+351915243045">+351 91 524 30 45</a> <span class="anacom-note">(Portuguese national mobile rate)</span>',
-      stMail: '<strong>Email:</strong> <a href="mailto:geral@estoresferreira.com">geral@estoresferreira.com</a>',
+      stMail: '<strong>Email:</strong> <a href="mailto:comercial@estoresferreira.com">comercial@estoresferreira.com</a>',
       mapsCta: 'Open Directions in Google Maps',
       f1Q: 'Can you motorize existing manual shutters without replacing the window?',
       f1A: 'Yes. In most existing Porto shutter boxes we retrofit a quiet tubular electric motor directly inside the roller shaft, controlled via wall switch or wireless remote.',
@@ -211,7 +211,7 @@
       tkArea: 'Surface du Vitrage',
       tkSolar: 'Bouclier Solaire Actif',
       tkDb: 'Gain Acoustique Est.',
-      btnMail: 'Envoyer les Cotes par E-mail (geral@estoresferreira.com)',
+      btnMail: 'Envoyer les Cotes par E-mail (comercial@estoresferreira.com)',
       btnCall: 'Appeler le Magasin · +351 22 616 49 07',
       linesH2: 'Quatre spécialités internes pour rénovation, neuf et réparation.',
       linesSub: 'Entreprise familiale expérimentée accompagnant propriétaires et architectes à Porto.',
@@ -234,7 +234,7 @@
       stAddr: '<strong>Adresse :</strong> Rua de Martim Moniz, 502 · 4100-329 Porto, Portugal',
       stFix: '<strong>Fixe :</strong> <a href="tel:+351226164907">+351 22 616 49 07</a> <span class="anacom-note">(tarif fixe national PT)</span>',
       stMob: '<strong>Mobile :</strong> <a href="tel:+351915243045">+351 91 524 30 45</a> <span class="anacom-note">(tarif mobile national PT)</span>',
-      stMail: '<strong>E-mail :</strong> <a href="mailto:geral@estoresferreira.com">geral@estoresferreira.com</a>',
+      stMail: '<strong>E-mail :</strong> <a href="mailto:comercial@estoresferreira.com">comercial@estoresferreira.com</a>',
       mapsCta: 'Itinéraire Google Maps',
       f1Q: 'Peut-on motoriser des volets manuels existants sans changer la fenêtre ?',
       f1A: 'Oui. Nous intégrons un moteur tubulaire silencieux directement dans le coffre existant avec commande murale ou télécommande.',
@@ -381,7 +381,7 @@
 
     renderBlindSvg();
 
-    // Build localized mailto link to geral@estoresferreira.com
+    // Build localized mailto link to comercial@estoresferreira.com
     var sysLabels = I18N[state.lang];
     var chosenSys = sysLabels['sys_' + state.system] || '';
     var chosenDrv = sysLabels['drv_' + state.drive] || '';
