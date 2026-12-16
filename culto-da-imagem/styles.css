@@ -1,0 +1,940 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root {
+  --paper: #F8F8F6;
+  --zinc: #EFEFEA;
+  --white: #FFFFFF;
+  --graphite: #141518;
+  --graphite-panel: #1D1F24;
+  --graphite-line: rgba(255, 255, 255, 0.14);
+  --ink: #111214;
+  --muted: #52555C;
+  --line: #DCDCD4;
+  --line-strong: #BDBDB2;
+  --red: #D1151C;
+  --red-hover: #AF1016;
+  --red-soft: rgba(209, 21, 28, 0.08);
+  --wrap: 1240px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: #BEBEB4;
+  border-radius: 5px;
+  border: 2px solid var(--paper);
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 14px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--red);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 170ms var(--ease);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Header: Industrial Atelier Grid Bar */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: rgba(248, 248, 246, 0.93);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-logo {
+  height: 38px;
+  width: auto;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.brand-meta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-sub {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  padding: 4px 0;
+  transition: color 160ms var(--ease);
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease);
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 6px;
+  background: var(--zinc);
+  border: 1px solid var(--line);
+}
+
+.lang-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease);
+}
+
+.lang-btn.active {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-red {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-sm {
+  padding: 9px 14px;
+  font-size: 0.83rem;
+}
+
+/* Hero: Industrial Split Workshop Diptych */
+.hero {
+  padding: 46px 0 58px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+  gap: 38px;
+  align-items: stretch;
+}
+
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
+}
+
+.hero h1 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.05rem, 3.55vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  margin: 0 0 16px;
+}
+
+.hero-lead {
+  margin: 0 0 22px;
+  font-size: 1.03rem;
+  color: var(--muted);
+  max-width: 58ch;
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.tariff-note {
+  margin: 8px 0 0;
+  font-size: 0.74rem;
+  color: var(--muted);
+}
+
+.workshop-ledger {
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--white);
+  overflow: hidden;
+}
+
+.workshop-ledger div {
+  padding: 14px 16px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  min-width: 0;
+}
+
+.workshop-ledger div:nth-child(2n) {
+  border-right: 0;
+}
+.workshop-ledger div:nth-last-child(-n+2) {
+  border-bottom: 0;
+}
+
+.workshop-ledger dt {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.workshop-ledger dd {
+  margin: 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+
+/* Right Hero Diptych Showcase */
+.hero-diptych {
+  display: grid;
+  grid-template-rows: 1.15fr 0.85fr;
+  gap: 14px;
+  min-width: 0;
+}
+
+.diptych-main {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #E4E4DC;
+  min-height: 270px;
+}
+
+.diptych-bottom {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 14px;
+  min-width: 0;
+}
+
+.diptych-sub {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #1A1B1E;
+  min-height: 195px;
+}
+
+.diptych-main img,
+.diptych-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms var(--ease);
+}
+
+.shot-badge {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  background: rgba(17, 18, 20, 0.86);
+  color: #FFFFFF;
+  font-size: 0.78rem;
+  font-weight: 600;
+  max-width: calc(100% - 24px);
+}
+
+@keyframes enteratelier {
+  from {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-1 {
+  animation: enteratelier 450ms var(--ease) both;
+}
+.enter-2 {
+  animation: enteratelier 520ms 80ms var(--ease) both;
+}
+
+/* Sections */
+.section {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-zinc {
+  background: var(--zinc);
+}
+
+.section-dark {
+  background: var(--graphite);
+  color: #F4F4F0;
+  border-bottom-color: var(--graphite-line);
+}
+
+.sec-head {
+  max-width: 850px;
+  margin-bottom: 36px;
+}
+
+.sec-head h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 2.65vw, 2.38rem);
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.sec-head h2 .muted {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.section-dark .sec-head h2 .muted {
+  color: #A4A8B3;
+}
+
+/* Real Brand Productions Grid (Varilux, Delta Q, Guerbet, Music 3D, CNC, Montra) */
+.portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.pf-item {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #E2E2DA;
+  min-width: 0;
+}
+
+.pf-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 260ms var(--ease);
+}
+
+.pf-span-4-tall {
+  grid-column: span 4;
+  height: 390px;
+}
+
+.pf-span-4 {
+  grid-column: span 4;
+  height: 250px;
+}
+
+/* 6 In-House Workshop Units (Linhó, Sintra) */
+.units-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.unit-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--red);
+  border-radius: 8px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+}
+
+.unit-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.14rem;
+  margin: 0 0 6px;
+}
+
+.unit-card p {
+  margin: 0;
+  font-size: 0.91rem;
+  color: var(--muted);
+}
+
+.unit-materials {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Interactive Day/Night Luminoso & Stand Fabrication Simulator (Dark Lab Chapter) */
+.sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.sim-controls {
+  background: var(--graphite-panel);
+  border: 1px solid var(--graphite-line);
+  border-radius: 10px;
+  padding: 26px;
+  min-width: 0;
+}
+
+.sim-group {
+  margin-bottom: 22px;
+}
+.sim-group:last-child {
+  margin-bottom: 0;
+}
+
+.sim-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #F4F4F0;
+  margin-bottom: 10px;
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.type-btn {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--graphite-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: #E5E7EB;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.type-btn strong {
+  display: block;
+  font-size: 0.89rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.type-btn span {
+  display: block;
+  font-size: 0.76rem;
+  color: #A4A8B3;
+}
+
+.type-btn.active {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+.type-btn.active span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.led-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.led-btn {
+  padding: 9px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--graphite-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: #E5E7EB;
+  font-family: inherit;
+  font-size: 0.81rem;
+  font-weight: 600;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.led-btn.active {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--ink);
+}
+
+.dim-sliders {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.sim-range {
+  width: 100%;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+
+/* Live Day / Night Architectural Facade & Stand Canvas */
+.sim-stage-card {
+  background: var(--graphite-panel);
+  border: 1px solid var(--graphite-line);
+  border-radius: 10px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stage-toolbar h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.daynight-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 6px;
+  background: #101114;
+  border: 1px solid var(--graphite-line);
+}
+
+.dn-btn {
+  border: 0;
+  background: transparent;
+  color: #A4A8B3;
+  font-family: inherit;
+  font-size: 0.77rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dn-btn.active {
+  background: var(--red);
+  color: #FFFFFF;
+}
+
+.svg-viewport {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--graphite-line);
+  margin-bottom: 16px;
+}
+
+.tech-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.tm-box {
+  padding: 11px 13px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--graphite-line);
+  min-width: 0;
+}
+
+.tm-box span {
+  display: block;
+  font-size: 0.75rem;
+  color: #A4A8B3;
+  margin-bottom: 2px;
+}
+
+.tm-box strong {
+  display: block;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.06rem;
+  color: #FFFFFF;
+}
+
+.sim-actions {
+  display: grid;
+  gap: 9px;
+}
+
+/* Contact & Sintra Factory Section */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 26px;
+}
+
+.contact-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 28px;
+  min-width: 0;
+}
+
+.contact-panel h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-weight: 600;
+  font-size: 1.24rem;
+  margin: 0 0 16px;
+}
+
+.info-dl {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.info-dl dt {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.info-dl dd {
+  margin: 2px 0 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.info-dl a {
+  color: var(--red);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Footer with Full Portuguese ASAE / RAL / ANACOM / RGPD Compliance */
+.site-footer {
+  padding: 34px 0 44px;
+  background: var(--zinc);
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.footer-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.legal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.legal-links a {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ral-notice {
+  margin: 0;
+  line-height: 1.55;
+  max-width: 980px;
+}
+
+/* Hover protections */
+@media (hover: hover) and (pointer: fine) {
+  .main-nav a:hover {
+    color: var(--red);
+  }
+  .main-nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .btn-red:hover {
+    background: var(--red-hover);
+    transform: translateY(-1.5px);
+  }
+  .btn-dark:hover {
+    background: #27292F;
+    transform: translateY(-1.5px);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+    transform: translateY(-1.5px);
+  }
+  .diptych-main:hover img,
+  .diptych-sub:hover img,
+  .pf-item:hover img {
+    transform: scale(1.025);
+  }
+  .unit-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--line-strong);
+  }
+  .type-btn:not(.active):hover,
+  .led-btn:not(.active):hover {
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1060px) {
+  .main-nav {
+    display: none;
+  }
+  .hero-grid,
+  .sim-layout,
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .units-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-span-4-tall,
+  .pf-span-4 {
+    grid-column: span 6;
+    height: 290px;
+  }
+}
+
+@media (max-width: 680px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  .header-inner {
+    min-height: 62px;
+    gap: 8px;
+  }
+  .brand-logo {
+    height: 31px;
+  }
+  .brand-meta,
+  .hide-xs {
+    display: none;
+  }
+  .lang-btn {
+    padding: 4px 6px;
+    font-size: 0.7rem;
+  }
+  .btn-sm {
+    padding: 8px 11px;
+    font-size: 0.77rem;
+  }
+  .hero {
+    padding: 28px 0 40px;
+  }
+  .workshop-ledger,
+  .diptych-bottom,
+  .units-grid,
+  .type-grid,
+  .led-row,
+  .dim-sliders,
+  .tech-metrics {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .workshop-ledger div {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .workshop-ledger div:last-child {
+    border-bottom: 0;
+  }
+  .portfolio-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-span-4-tall,
+  .pf-span-4 {
+    grid-column: span 1;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .section {
+    padding: 54px 0;
+  }
+  .sim-controls,
+  .sim-stage-card,
+  .contact-panel {
+    padding: 20px;
+  }
+}
