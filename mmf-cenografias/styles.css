@@ -1,0 +1,888 @@
+@import url('https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Urbanist:wght@600;700&display=swap');
+
+:root {
+  --vellum: #F3F1EC;
+  --concrete: #E6E2D8;
+  --white: #FFFFFF;
+  --steel: #17191C;
+  --steel-panel: #202328;
+  --steel-line: rgba(255, 255, 255, 0.14);
+  --ink: #151719;
+  --muted: #50555B;
+  --line: #D5CFC2;
+  --line-strong: #B7AFA0;
+  --tangelo: #C84300;
+  --tangelo-hover: #A33600;
+  --tangelo-bright: #FF5D12;
+  --wrap: 1240px;
+  --ease: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: clip;
+  background: var(--vellum);
+  color: var(--ink);
+  font-family: 'Public Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 16px;
+  line-height: 1.56;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--tangelo);
+  color: #FFFFFF;
+}
+
+:focus-visible {
+  outline: 2px solid var(--tangelo);
+  outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--vellum);
+}
+::-webkit-scrollbar-thumb {
+  background: #BDB6A7;
+  border-radius: 5px;
+  border: 2px solid var(--vellum);
+}
+
+.skip-link {
+  position: fixed;
+  left: 16px;
+  top: 14px;
+  z-index: 9999;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background: var(--tangelo);
+  color: #FFFFFF;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-220%);
+  transition: transform 170ms var(--ease);
+}
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+img, svg {
+  max-width: 100%;
+  display: block;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--wrap);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 95;
+  background: rgba(243, 241, 236, 0.93);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.header-inner {
+  min-height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.brand-logo {
+  height: 42px;
+  width: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.06rem;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.brand-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.25;
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.main-nav a {
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 0.91rem;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  padding: 4px 0;
+  transition: color 160ms var(--ease);
+}
+
+.main-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--tangelo);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 180ms var(--ease);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 160ms var(--ease), background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--tangelo);
+  color: #FFFFFF;
+}
+
+.btn-dark {
+  background: var(--ink);
+  color: #FFFFFF;
+}
+
+.btn-outline {
+  background: var(--white);
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-sm {
+  padding: 9px 15px;
+  font-size: 0.84rem;
+}
+
+/* Hero: Architectural Pavilion Stage (hero-photo dual panoramic frame + pavilion spec bar) */
+.hero {
+  padding: 42px 0 56px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.95fr);
+  gap: 38px;
+  align-items: end;
+  margin-bottom: 26px;
+}
+
+.hero h1 {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: clamp(2.1rem, 3.7vw, 3.35rem);
+  line-height: 1.07;
+  letter-spacing: -0.028em;
+  margin: 0;
+}
+
+.hero-side {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--muted);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pavilion-stage {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.stage-photos {
+  display: grid;
+  grid-template-columns: 1.38fr 0.62fr;
+  gap: 2px;
+  background: var(--steel);
+}
+
+.stage-shot {
+  position: relative;
+  height: 410px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.stage-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms var(--ease);
+}
+
+.shot-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 5px;
+  background: rgba(21, 23, 25, 0.86);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 600;
+  max-width: calc(100% - 28px);
+}
+
+.pavilion-dl {
+  margin: 0;
+  padding: 16px 22px;
+  background: var(--white);
+  border-top: 3px solid var(--tangelo);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.pavilion-dl div {
+  min-width: 0;
+}
+
+.pavilion-dl dt {
+  font-size: 0.76rem;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.pavilion-dl dd {
+  margin: 0;
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+@keyframes enterStage {
+  from {
+    opacity: 0;
+    transform: translateY(11px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.enter-1 {
+  animation: enterStage 460ms var(--ease) both;
+}
+.enter-2 {
+  animation: enterStage 520ms 80ms var(--ease) both;
+}
+
+/* Sections */
+.section {
+  padding: 76px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-concrete {
+  background: var(--concrete);
+}
+
+.section-steel {
+  background: var(--steel);
+  color: #F3F4F6;
+  border-bottom-color: var(--steel-line);
+}
+
+.sec-head {
+  max-width: 850px;
+  margin-bottom: 36px;
+}
+
+.sec-head h2 {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: clamp(1.75rem, 2.75vw, 2.42rem);
+  line-height: 1.13;
+  letter-spacing: -0.024em;
+  margin: 0;
+}
+
+.sec-head h2 .muted {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.section-steel .sec-head h2 .muted {
+  color: #A0A6B1;
+}
+
+/* Interactive 1:50 CAD Stand Planner (Dark Steel Blueprint Chapter) */
+.cad-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.cad-controls {
+  background: var(--steel-panel);
+  border: 1px solid var(--steel-line);
+  border-radius: 10px;
+  padding: 26px;
+  min-width: 0;
+}
+
+.cad-group {
+  margin-bottom: 22px;
+}
+.cad-group:last-child {
+  margin-bottom: 0;
+}
+
+.cad-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #F3F4F6;
+  margin-bottom: 10px;
+}
+
+.island-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.isl-btn {
+  text-align: left;
+  padding: 11px 13px;
+  border-radius: 6px;
+  border: 1px solid var(--steel-line);
+  background: rgba(255, 255, 255, 0.03);
+  color: #E5E7EB;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 0;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+
+.isl-btn strong {
+  display: block;
+  font-size: 0.89rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.isl-btn span {
+  display: block;
+  font-size: 0.75rem;
+  color: #9FA6B2;
+}
+
+.isl-btn.active {
+  background: var(--tangelo);
+  border-color: var(--tangelo-bright);
+  color: #FFFFFF;
+}
+.isl-btn.active span {
+  color: rgba(255, 255, 255, 0.86);
+}
+
+.dim-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cad-range {
+  width: 100%;
+  accent-color: var(--tangelo-bright);
+  cursor: pointer;
+}
+
+.mod-checks {
+  display: grid;
+  gap: 8px;
+}
+
+.mod-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--steel-line);
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 0.87rem;
+  font-weight: 500;
+  color: #E5E7EB;
+  cursor: pointer;
+}
+
+.mod-item input {
+  width: 17px;
+  height: 17px;
+  accent-color: var(--tangelo-bright);
+  flex-shrink: 0;
+}
+
+/* CAD 1:50 SVG Sheet */
+.cad-sheet {
+  background: var(--steel-panel);
+  border: 1px solid var(--steel-line);
+  border-radius: 10px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.cad-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.cad-sheet-head h3 {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.scale-tag {
+  padding: 4px 10px;
+  border-radius: 4px;
+  background: rgba(255, 93, 18, 0.16);
+  color: #FF874D;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.cad-canvas-wrap {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--steel-line);
+  background: #111316;
+  margin-bottom: 16px;
+}
+
+.cad-readout {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 9px;
+  margin-bottom: 16px;
+}
+
+.cr-cell {
+  padding: 10px 11px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.28);
+  border: 1px solid var(--steel-line);
+  min-width: 0;
+}
+
+.cr-cell span {
+  display: block;
+  font-size: 0.72rem;
+  color: #9FA6B2;
+  margin-bottom: 2px;
+}
+
+.cr-cell strong {
+  display: block;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1.02rem;
+  color: #FFFFFF;
+}
+
+/* Real Delivered Stands Gallery + Verified Cases */
+.stands-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.stand-card {
+  position: relative;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #DFDBD0;
+  height: 300px;
+  min-width: 0;
+}
+
+.stand-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 280ms var(--ease);
+}
+
+.cases-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 18px;
+}
+
+.case-panel {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--tangelo);
+  border-radius: 8px;
+  padding: 24px;
+  min-width: 0;
+}
+
+.case-panel h3 {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.18rem;
+  margin: 0 0 8px;
+}
+
+.case-panel p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--muted);
+}
+
+.case-cite {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Engineering Capabilities 4-Col */
+.caps-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.cap-box {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--ink);
+  border-radius: 8px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  min-width: 0;
+  transition: transform 180ms var(--ease);
+}
+
+.cap-box h3 {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.13rem;
+  margin: 0 0 6px;
+}
+
+.cap-box p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.cap-meta {
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--tangelo);
+}
+
+/* Contact & National Footprint */
+.contact-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.contact-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 28px;
+  min-width: 0;
+}
+
+.contact-card h3 {
+  font-family: 'Urbanist', sans-serif;
+  font-weight: 700;
+  font-size: 1.24rem;
+  margin: 0 0 16px;
+}
+
+.c-list {
+  margin: 0;
+  display: grid;
+  gap: 14px;
+}
+
+.c-list dt {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.c-list dd {
+  margin: 2px 0 0;
+  font-size: 0.97rem;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.c-list a {
+  color: var(--tangelo);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.states-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.states-pills span {
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: var(--concrete);
+  border: 1px solid var(--line);
+  font-size: 0.81rem;
+  font-weight: 700;
+}
+
+/* Footer */
+.site-footer {
+  padding: 30px 0 40px;
+  background: var(--concrete);
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.footer-links a {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .main-nav a:hover {
+    color: var(--tangelo);
+  }
+  .main-nav a:hover::after {
+    transform: scaleX(1);
+  }
+  .btn-primary:hover {
+    background: var(--tangelo-hover);
+    transform: translateY(-1.5px);
+  }
+  .btn-dark:hover {
+    background: #2C3036;
+    transform: translateY(-1.5px);
+  }
+  .btn-outline:hover {
+    border-color: var(--ink);
+    transform: translateY(-1.5px);
+  }
+  .stage-shot:hover img,
+  .stand-card:hover img {
+    transform: scale(1.025);
+  }
+  .cap-box:hover {
+    transform: translateY(-2px);
+  }
+  .isl-btn:not(.active):hover {
+    border-color: rgba(255, 255, 255, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (max-width: 1060px) {
+  .main-nav {
+    display: none;
+  }
+  .hero-mast,
+  .cad-layout,
+  .cases-bar,
+  .contact-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pavilion-dl,
+  .caps-4,
+  .cad-readout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .wrap {
+    padding: 0 18px;
+  }
+  .header-inner {
+    min-height: 62px;
+    gap: 8px;
+  }
+  .brand-logo {
+    height: 35px;
+  }
+  .brand-name {
+    font-size: 0.96rem;
+  }
+  .brand-sub,
+  .hide-xs {
+    display: none;
+  }
+  .btn-sm {
+    padding: 8px 12px;
+    font-size: 0.79rem;
+  }
+  .hero {
+    padding: 28px 0 40px;
+  }
+  .stage-photos,
+  .pavilion-dl,
+  .island-grid,
+  .dim-pair,
+  .cad-readout,
+  .stands-grid,
+  .caps-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .stage-shot,
+  .stand-card {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+  .section {
+    padding: 54px 0;
+  }
+  .cad-controls,
+  .cad-sheet,
+  .contact-card,
+  .case-panel {
+    padding: 20px;
+  }
+}
