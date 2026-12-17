@@ -7,7 +7,7 @@
     en: {
       htmlLang: 'en',
       ribbonLeft: 'Private Technical Concept — Prepared exclusively for <strong>Cornerstone Flooring LLC</strong> (not indexed on search engines).',
-      ribbonRight: 'Engineered by <a href="https://fernandoenq.github.io/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonRight: 'Engineered by <a href="https://fernandofilho.com/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navWork: 'Completed Work',
       navCalc: 'Sq.Ft Material Planner',
       navArea: 'Orlando & Winter Park',
@@ -85,12 +85,12 @@
       faq4A: 'We mask adjacent rooms, protect cabinetry and countertops, haul away demolition debris, and grind high spots on the concrete slab before laying a single new tile.',
       ftDesc: 'Family-owned custom tile, large-format porcelain, travertine, fireplace, and LVP specialists serving Central Florida.',
       ftCopy: '© Cornerstone Flooring LLC · Winter Park & Orlando, FL.',
-      ftStudio: 'Private concept engineered by <a href="https://fernandoenq.github.io/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>.'
+      ftStudio: 'Private concept engineered by <a href="https://fernandofilho.com/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>.'
     },
     pt: {
       htmlLang: 'pt-BR',
       ribbonLeft: 'Protótipo Técnico Privado — Demonstração exclusiva para <strong>Cornerstone Flooring LLC</strong> (não indexada no Google).',
-      ribbonRight: 'Engenharia &amp; Design por <a href="https://fernandoenq.github.io/" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonRight: 'Engenharia &amp; Design por <a href="https://fernandofilho.com/" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navWork: 'Obras Realizadas',
       navCalc: 'Calculadora Sq.Ft',
       navArea: 'Orlando & Winter Park',
@@ -168,7 +168,7 @@
       faq4A: 'Isolamos os ambientes vizinhos e armários contra poeira, removemos o entulho e nivelamos a laje de concreto antes de iniciar a paginação nova.',
       ftDesc: 'Empresa familiar especializada em porcelanatos de grande formato, banheiros, travertino, lareiras e pisos LVP em Central Florida.',
       ftCopy: '© Cornerstone Flooring LLC · Winter Park & Orlando, FL.',
-      ftStudio: 'Protótipo desenvolvido por <a href="https://fernandoenq.github.io/" target="_blank" rel="noopener">Fernando Filho Studio</a>.'
+      ftStudio: 'Protótipo desenvolvido por <a href="https://fernandofilho.com/" target="_blank" rel="noopener">Fernando Filho Studio</a>.'
     }
   };
 

@@ -7,7 +7,7 @@
     pt: {
       htmlLang: 'pt-PT',
       ribbonL: 'Protótipo Técnico Privado — Demonstração exclusiva elaborada para <strong>Estores Ferreira (Porto)</strong> · Não indexado em motores de pesquisa.',
-      ribbonR: 'Engenharia &amp; Design por <a href="https://fernandoenq.github.io/?lang=pt-pt" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Engenharia &amp; Design por <a href="https://fernandofilho.com/?lang=pt-pt" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navSim: 'Simulador Solar & Térmico',
       navLines: 'Fabrico & Soluções',
       navAssist: 'Assistência ao Domicílio',
@@ -89,7 +89,7 @@
     en: {
       htmlLang: 'en',
       ribbonL: 'Private Technical Concept — Prepared exclusively for <strong>Estores Ferreira (Porto)</strong> · Not indexed on search engines.',
-      ribbonR: 'Engineered by <a href="https://fernandoenq.github.io/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Engineered by <a href="https://fernandofilho.com/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navSim: 'Solar & Thermal Simulator',
       navLines: 'Products & Glazing',
       navAssist: 'Home Repair Service',
@@ -171,7 +171,7 @@
     fr: {
       htmlLang: 'fr',
       ribbonL: 'Prototype Technique Privé — Démonstration exclusive pour <strong>Estores Ferreira (Porto)</strong> · Non indexé.',
-      ribbonR: 'Ingénierie &amp; Design par <a href="https://fernandoenq.github.io/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Ingénierie &amp; Design par <a href="https://fernandofilho.com/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navSim: 'Simulateur Solaire',
       navLines: 'Fabrication & Menuiserie',
       navAssist: 'Dépannage à Domicile',

@@ -7,7 +7,7 @@
     es: {
       htmlLang: 'es-ES',
       ribbonL: 'Prototipo Técnico Privado — Demostración exclusiva elaborada para <strong>M&amp;P Stands (M&amp;P NIN PUNTONET, S.L.)</strong> · No indexado.',
-      ribbonR: 'Ingeniería Web &amp; 3D por <a href="https://fernandoenq.github.io/?lang=es" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Ingeniería Web &amp; 3D por <a href="https://fernandofilho.com/?lang=es" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navPortfolio: 'Proyectos Reales',
       navDivisions: '5 Divisiones Llave en Mano',
       navSedes: 'Barcelona & Madrid',
@@ -90,7 +90,7 @@
     ca: {
       htmlLang: 'ca',
       ribbonL: 'Prototip Tècnic Privat — Demostració exclusiva elaborada per a <strong>M&amp;P Stands (Barcelona)</strong> · No indexat.',
-      ribbonR: 'Enginyeria Web &amp; 3D per <a href="https://fernandoenq.github.io/?lang=es" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Enginyeria Web &amp; 3D per <a href="https://fernandofilho.com/?lang=es" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navPortfolio: 'Projectes Reals',
       navDivisions: '5 Divisions Clau en Mà',
       navSedes: 'Barcelona & Madrid',
@@ -173,7 +173,7 @@
     en: {
       htmlLang: 'en',
       ribbonL: 'Private Technical Concept — Prepared exclusively for <strong>M&amp;P Stands (Barcelona &amp; Madrid)</strong> · Not indexed.',
-      ribbonR: 'Web &amp; 3D Engineering by <a href="https://fernandoenq.github.io/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Web &amp; 3D Engineering by <a href="https://fernandofilho.com/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navPortfolio: 'Global Portfolio',
       navDivisions: '5 Turnkey Divisions',
       navSedes: 'Barcelona & Madrid',
@@ -256,7 +256,7 @@
     fr: {
       htmlLang: 'fr',
       ribbonL: 'Prototype Technique Privé — Démonstration exclusive pour <strong>M&amp;P Stands (Barcelone &amp; Madrid)</strong> · Non indexé.',
-      ribbonR: 'Ingénierie Web &amp; 3D par <a href="https://fernandoenq.github.io/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
+      ribbonR: 'Ingénierie Web &amp; 3D par <a href="https://fernandofilho.com/?lang=en" target="_blank" rel="noopener">Fernando Filho Studio</a>',
       navPortfolio: 'Réalisations',
       navDivisions: '5 Pôles Clé en Main',
       navSedes: 'Barcelone & Madrid',
