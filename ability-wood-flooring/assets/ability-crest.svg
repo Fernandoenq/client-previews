@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 112" width="320" height="112">
+  <g fill="#0A3B4A">
+    <polygon points="160,4 162.4,9.2 168,9.8 163.8,13.6 165,19.2 160,16.3 155,19.2 156.2,13.6 152,9.8 157.6,9.2"/>
+    <polygon points="134,9 136,13.4 140.8,14 137.2,17.2 138.2,22 134,19.5 129.8,22 130.8,17.2 127.2,14 132,13.4"/>
+    <polygon points="186,9 188,13.4 192.8,14 189.2,17.2 190.2,22 186,19.5 181.8,22 182.8,17.2 179.2,14 184,13.4"/>
+  </g>
+  <text x="160" y="36" text-anchor="middle" fill="#46606D" font-family="Georgia, serif" font-size="12" font-weight="700" letter-spacing="2.8">ESTD 1950</text>
+  <text x="160" y="76" text-anchor="middle" fill="#0A3B4A" font-family="Georgia, 'Times New Roman', serif" font-size="44" font-weight="700" letter-spacing="3.5">ABILITY</text>
+  <text x="160" y="96" text-anchor="middle" fill="#46606D" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.6">WOOD FLOORING</text>
+  <line x1="126" y1="105" x2="149" y2="105" stroke="#0A3B4A" stroke-width="1.6"/>
+  <circle cx="160" cy="105" r="4.2" fill="none" stroke="#0A3B4A" stroke-width="1.6"/>
+  <line x1="171" y1="105" x2="194" y2="105" stroke="#0A3B4A" stroke-width="1.6"/>
+</svg>
