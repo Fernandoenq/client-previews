@@ -407,8 +407,8 @@
           <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />
           <line x1="${x1 - tick}" y1="${y1 + tick}" x2="${x1 + tick}" y2="${y1 - tick}" stroke-width="1.3"/>
           <line x1="${x2 - tick}" y1="${y2 + tick}" x2="${x2 + tick}" y2="${y2 - tick}" stroke-width="1.3"/>
-          <rect x="${mx - pillW / 2}" y="${my - 8}" width="${pillW}" height="16" rx="3" fill="#0F172A" stroke="${color}" stroke-width="0.7"/>
-          <text x="${mx}" y="${my + 3.5}" text-anchor="middle" fill="#F8FAFC" stroke="none" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">${escXml(
+          <rect x="${mx - pillW / 2}" y="${my - 8}" width="${pillW}" height="16" rx="0" fill="#111111" stroke="${color}" stroke-width="0.9"/>
+          <text x="${mx}" y="${my + 3.5}" text-anchor="middle" fill="#FFFFFF" stroke="none" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">${escXml(
             label
           )}</text>
         </g>`;
@@ -420,8 +420,8 @@
         <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />
         <line x1="${x1 - tick}" y1="${y1 + tick}" x2="${x1 + tick}" y2="${y1 - tick}" stroke-width="1.3"/>
         <line x1="${x2 - tick}" y1="${y2 + tick}" x2="${x2 + tick}" y2="${y2 - tick}" stroke-width="1.3"/>
-        <rect x="${mx - pillW / 2}" y="${ly - 8}" width="${pillW}" height="16" rx="3" fill="#0F172A" stroke="${color}" stroke-width="0.7"/>
-        <text x="${mx}" y="${ly + 3.5}" text-anchor="middle" fill="#F8FAFC" stroke="none" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">${escXml(
+        <rect x="${mx - pillW / 2}" y="${ly - 8}" width="${pillW}" height="16" rx="0" fill="#111111" stroke="${color}" stroke-width="0.9"/>
+        <text x="${mx}" y="${ly + 3.5}" text-anchor="middle" fill="#FFFFFF" stroke="none" font-family="'JetBrains Mono', ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">${escXml(
           label
         )}</text>
       </g>`;
@@ -465,19 +465,21 @@
     const h = options.height || 440;
     const pfx = options.idPrefix || 'cad';
     const isNight = cfg.lightingView === 'night' && eng.isIlluminated;
+    const showGrid = options.showGrid !== false;
+    const isSubmittal = pfx === 'sub';
 
-    const canvasBg = isNight ? '#0B0F17' : '#F8FAFC';
-    const gridCol = isNight ? '#161E2E' : '#E2E8F0';
-    const dimCol = isNight ? '#93C5FD' : '#1E3A8A';
-    const clearCol = isNight ? '#6EE7B7' : '#047857';
+    const canvasBg = isNight ? '#0B0F17' : isSubmittal ? '#FFFFFF' : 'transparent';
+    const gridCol = isNight ? '#161E2E' : '#E6EBF2';
+    const dimCol = isNight ? '#93C5FD' : '#0057FF';
+    const clearCol = isNight ? '#6EE7B7' : '#111111';
     const glowHex = eng.kelvinSpec.glowHex;
     const letterSpacingEm =
       cfg.tracking === 'tight' ? '-0.02em' : cfg.tracking === 'wide' ? '0.12em' : '0.04em';
 
     const defs = `
       <defs>
-        <pattern id="${pfx}-grid" width="20" height="20" patternUnits="userSpaceOnUse">
-          <path d="M 20 0 L 0 0 0 20" fill="none" stroke="${gridCol}" stroke-width="0.75"/>
+        <pattern id="${pfx}-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <path d="M 24 0 L 0 0 0 24" fill="none" stroke="${gridCol}" stroke-width="0.8"/>
         </pattern>
         <filter id="${pfx}-halo-glow" x="-35%" y="-35%" width="170%" height="170%">
           <feDropShadow dx="0" dy="0" stdDeviation="7" flood-color="${glowHex}" flood-opacity="0.95"/>
@@ -627,7 +629,7 @@
             )}" rx="2"/>
           </clipPath>
           <rect width="${w}" height="${h}" fill="${canvasBg}"/>
-          <rect width="${w}" height="${h}" fill="url(#${pfx}-grid)"/>
+          ${isNight || (isSubmittal && showGrid) ? `<rect width="${w}" height="${h}" fill="url(#${pfx}-grid)"/>` : ''}
 
           <!-- Concrete Footing Below Grade -->
           <rect x="${mx0 - 16}" y="${gradeY}" width="${monW + 32}" height="24" fill="${
@@ -822,7 +824,7 @@
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%">
         ${defs}
         <rect width="${w}" height="${h}" fill="${canvasBg}"/>
-        <rect width="${w}" height="${h}" fill="url(#${pfx}-grid)"/>
+        ${isNight || (isSubmittal && showGrid) ? `<rect width="${w}" height="${h}" fill="url(#${pfx}-grid)"/>` : ''}
 
         <!-- Parapet / Coping Cap -->
         <rect x="${fx0 - 8}" y="${fy0 - 10}" width="${fasciaPxW + 16}" height="10" fill="${
@@ -938,6 +940,7 @@
     const w = options.width || 430;
     const h = options.height || 440;
     const sub = eng.substrateSpec;
+    const sideBg = options.forceWhiteBg ? '#FFFFFF' : 'rgba(255,255,255,0.72)';
 
     // 1. Dedicated Ground Monument & Concrete Pier Footing Section (1:5)
     if (eng.isMonument) {
@@ -955,7 +958,7 @@
 
       return `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%">
-          <rect width="${w}" height="${h}" fill="#F8FAFC"/>
+          <rect width="${w}" height="${h}" fill="${sideBg}"/>
           <text x="16" y="24" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">
             SECTION DETAIL B-B (1:5) — MONUMENT &amp; PIER FOOTING
           </text>
@@ -1264,7 +1267,7 @@
 
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%">
-        <rect width="${w}" height="${h}" fill="#F8FAFC"/>
+        <rect width="${w}" height="${h}" fill="${sideBg}"/>
 
         <text x="16" y="24" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">
           SECTION DETAIL B-B (1:5) — ${
@@ -1291,7 +1294,7 @@
           mountFaceX,
           letterTopY - 22,
           topDimLabel,
-          '#1E3A8A'
+          '#0057FF'
         )}
 
         <!-- Bottom Raceway or Halo Standoff Dimension (Zero Collision) -->
@@ -1336,11 +1339,20 @@
    * ready to open directly in Adobe Illustrator, CorelDRAW, FlexiSIGN, or AutoCAD!
    */
   function buildCompleteSubmittalSvg(cfg, eng, tenant) {
-    const frontInner = renderFrontElevationSvg(cfg, eng, { width: 760, height: 440, idPrefix: 'sub' })
+    const frontInner = renderFrontElevationSvg(cfg, eng, {
+      width: 760,
+      height: 440,
+      idPrefix: 'sub',
+      showGrid: cfg.showGrid
+    })
       .replace(/^[\s\S]*?<svg[^>]*>/i, '')
       .replace(/<\/svg>\s*$/i, '');
 
-    const sideInner = renderSideSectionSvg(cfg, eng, { width: 430, height: 440 })
+    const sideInner = renderSideSectionSvg(cfg, eng, {
+      width: 430,
+      height: 440,
+      forceWhiteBg: true
+    })
       .replace(/^[\s\S]*?<svg[^>]*>/i, '')
       .replace(/<\/svg>\s*$/i, '');
 

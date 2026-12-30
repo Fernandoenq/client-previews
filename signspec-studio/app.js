@@ -1,15 +1,9 @@
-/* ==========================================================================
-   SignSpec Studio — Main Application Controller
-   ========================================================================== */
-
 (function () {
   'use strict';
 
   const tenant = window.getActiveSignTenant();
   const Cad = window.SignSpecCad;
 
-  // Apply White-Label Tenant Branding
-  document.documentElement.style.setProperty('--brand', tenant.brandAccent);
   document.title = `${tenant.shopName} — SignSpec™ UL 48 CAD Elevation, Photo Scale & Quote Module`;
 
   const elLogoSlot = document.getElementById('tenant-logo-slot');
@@ -21,19 +15,21 @@
 
   if (elLogoSlot) elLogoSlot.innerHTML = tenant.logoSvg;
   if (elShopName) elShopName.textContent = tenant.shopName;
-  if (elLicensePill) elLicensePill.textContent = tenant.licenseBadge;
+  if (elLicensePill) {
+    elLicensePill.textContent = tenant.licenseBadge.replace('License ', '').replace(' Listed', '');
+  }
   if (elSubMeta) {
-    elSubMeta.textContent = `${tenant.cityState} · Standalone Sign CAD & Estimator Module (${tenant.subdomainPreview})`;
+    elSubMeta.textContent = `${tenant.cityState} · ${tenant.subdomainPreview}`;
   }
   if (elSnipSub) elSnipSub.textContent = `https://${tenant.subdomainPreview}`;
   if (elSnipIframe) {
-    elSnipIframe.textContent = `<iframe src="https://${tenant.subdomainPreview}" style="width:100%;min-height:860px;border:0;border-radius:10px;" loading="lazy"></iframe>`;
+    elSnipIframe.textContent = `<iframe src="https://${tenant.subdomainPreview}" style="width:100%;min-height:860px;border:0;" loading="lazy"></iframe>`;
   }
 
-  // Application State
   const cfg = {
-    viewMode: 'dual', // dual | front | photo | submittal
-    inspectorTab: 'type', // type | dims | wall | elec | quote
+    viewMode: 'dual',
+    inspectorTab: 'type',
+    showGrid: true,
     system: 'frontlit',
     line1: 'APEX MEDICAL',
     line2Enabled: true,
@@ -41,7 +37,7 @@
     uppercaseOnly: true,
     fontId: 'sans_bold',
     tracking: 'normal',
-    logoMode: 'left', // none | left | above
+    logoMode: 'left',
     logoWidthIn: 28,
     logoHeightIn: 28,
     logoGapIn: 8,
@@ -54,7 +50,7 @@
     line1HeightIn: 22,
     line2HeightIn: 9.5,
     lineGapIn: 4.5,
-    widthMode: 'auto', // auto | locked
+    widthMode: 'auto',
     lockedWidthIn: 18 * 12,
     offsetXIn: 0,
     offsetYIn: 0,
@@ -87,7 +83,7 @@
     racewayColor: '#1E293B',
     racewayMatchWall: true,
 
-    lightingView: 'day', // day | night
+    lightingView: 'day',
     ledKelvin: '6500K',
     primaryVoltage: 120,
     powerStatus: 'Existing J-Box & dedicated circuit ready at sign wall',
@@ -103,11 +99,9 @@
 
   let latestEng = Cad.solveSignEngineering(cfg);
 
-  // Initialize Photo Calibrator
   const photoCanvas = document.getElementById('photo-calibrator-canvas');
   const photoCalibrator = window.createSignPhotoCalibrator(photoCanvas);
 
-  // Build Acrylic Pigment Swatch Buttons
   const swatchContainer = document.getElementById('face-swatches');
   function renderSwatches() {
     if (!swatchContainer) return;
@@ -117,7 +111,7 @@
         active ? 'is-active' : ''
       }" data-swatch-hex="${sw.hex}" data-swatch-name="${sw.name}" title="${
         sw.name
-      }" style="background:${sw.hex};"></button>`;
+      }" aria-label="${sw.name}" style="background:${sw.hex};"></button>`;
     }).join('');
   }
 
@@ -125,7 +119,10 @@
     const isMon = cfg.system === 'monument';
     const isNonLit = cfg.system === 'dimensional';
     const hasLogo = cfg.logoMode !== 'none';
-    const usesRw = !isMon && cfg.system !== 'pushthru' && (cfg.mounting === 'raceway' || cfg.mounting === 'raceway_backer');
+    const usesRw =
+      !isMon &&
+      cfg.system !== 'pushthru' &&
+      (cfg.mounting === 'raceway' || cfg.mounting === 'raceway_backer');
 
     document.getElementById('storefront-dims-block').hidden = isMon;
     document.getElementById('monument-dims-block').hidden = !isMon;
@@ -136,7 +133,7 @@
     document.getElementById('inp-line2').disabled = !cfg.line2Enabled;
     document.getElementById('inp-l2-h').disabled = !cfg.line2Enabled;
     document.getElementById('ul-electrical-block').hidden = isNonLit;
-    document.getElementById('raceway-dims-row').style.display = usesRw ? 'grid' : 'none';
+    document.getElementById('raceway-dims-row').hidden = !usesRw;
 
     const frontTitle = document.getElementById('front-card-title');
     const sideTitle = document.getElementById('side-card-title');
@@ -154,65 +151,103 @@
     }
   }
 
+  function shortRiggingLabel(spec) {
+    if (spec.indexOf('Monument') !== -1 || spec.indexOf('Pier') !== -1) return 'Crane + Pier';
+    if (spec.indexOf('85ft') !== -1) return '85ft+ Sign Crane';
+    if (spec.indexOf('65ft') !== -1) return '65ft Sign Crane';
+    if (spec.indexOf('42ft') !== -1) return '42ft Bucket';
+    return 'Step Ladders';
+  }
+
   function updateAllViews() {
     updateConditionalVisibility();
     renderSwatches();
     latestEng = Cad.solveSignEngineering(cfg);
     const e = latestEng;
 
-    // Top Telemetry Chips
-    document.getElementById('chip-overall-dim').textContent = `SIGN: ${Cad.formatFtIn(
+    const stageRoot = document.getElementById('cad-stage-root');
+    if (stageRoot) {
+      stageRoot.setAttribute('data-grid', cfg.showGrid ? 'on' : 'off');
+    }
+    const gridBtn = document.getElementById('btn-toggle-grid');
+    if (gridBtn) {
+      gridBtn.textContent = cfg.showGrid ? 'Grid: On' : 'Grid: Off';
+      gridBtn.setAttribute('aria-pressed', cfg.showGrid ? 'true' : 'false');
+    }
+
+    // Bottom 5-Cell Swiss Telemetry Strip
+    document.getElementById('t-area').textContent = `${Cad.formatFtIn(
       e.overallWidthIn,
       true
-    )} × ${Cad.formatFtIn(e.overallHeightIn, true)}`;
-    document.getElementById('chip-sq-ft').textContent = `${e.signAreaSqFt.toFixed(1)} sq. ft.`;
-    document.getElementById('chip-rigging').textContent = e.equipmentSpec.split('(')[0].trim();
+    )} × ${Cad.formatFtIn(e.overallHeightIn, true)} · ${e.signAreaSqFt.toFixed(1)} SF`;
 
-    // Bottom 4 Cards
-    document.getElementById('t-area').textContent = `${e.signAreaSqFt.toFixed(1)} sq. ft.`;
     document.getElementById('t-ratio').textContent = e.isMonument
-      ? `${cfg.monFaces === 'double' ? 'Double-Sided' : 'Single-Sided'} Ground Monument`
-      : `${e.widthRatioPct.toFixed(1)}% width · ${e.areaRatioPct.toFixed(1)}% fascia area`;
+      ? `${cfg.monFaces === 'double' ? 'Double' : 'Single'}-Sided Monument`
+      : `${e.widthRatioPct.toFixed(1)}% span · ${e.areaRatioPct.toFixed(1)}% area`;
 
     document.getElementById('t-clearances').textContent = e.isMonument
       ? `Base ${Cad.formatFtIn(cfg.monBaseHeightIn)}`
-      : `T ${Cad.formatInchesOnly(e.topClearanceIn)} · B ${Cad.formatInchesOnly(e.bottomClearanceIn)}`;
+      : `T ${Cad.formatInchesOnly(e.topClearanceIn)} · B ${Cad.formatInchesOnly(
+          e.bottomClearanceIn
+        )}`;
     document.getElementById('t-side-clear').textContent = e.isMonument
-      ? 'Concrete Pier Footing Required'
+      ? '36"-42" Concrete Pier'
       : `L ${Cad.formatFtIn(e.leftClearanceIn)} · R ${Cad.formatFtIn(e.rightClearanceIn)}`;
 
     document.getElementById('t-elec').textContent = e.isIlluminated
       ? `${e.estWatts}W · ${e.class2Drivers60W}× 60W Class 2`
       : 'Non-Illuminated';
     document.getElementById('t-amps').textContent = e.isIlluminated
-      ? `${e.primaryAmps}A @ ${e.voltage}V · NEC 600.6 Disc.`
-      : 'No electrical circuit required';
+      ? `${e.primaryAmps}A @ ${e.voltage}V · 600.6 Disc.`
+      : 'No circuit required';
 
-    document.getElementById('t-legibility').textContent = `${e.optReadFt} ft (${e.readSeconds.toFixed(
-      1
-    )}s @ ${cfg.speedMph} mph)`;
-    document.getElementById('t-stroke').textContent = `Est. stroke: ${e.effectiveStrokeIn.toFixed(
-      2
-    )}" (${e.effectiveStrokeIn >= 1.25 || !e.isIlluminated ? 'UL LED OK' : 'Narrow'})`;
+    document.getElementById('t-legibility').textContent = `${shortRiggingLabel(
+      e.equipmentSpec
+    )} · ${e.optReadFt} ft`;
+    document.getElementById('t-stroke').textContent = `${e.effectiveStrokeIn.toFixed(2)}" stroke (${
+      e.effectiveStrokeIn >= 1.25 || !e.isIlluminated ? 'UL OK' : 'Narrow'
+    })`;
 
-    // Warnings Stack
+    // Inline Stage Compliance Bar & Bottom Gate Cell (Zero Layout Shift!)
     const warnBox = document.getElementById('warnings-container');
+    const gateCell = document.getElementById('tele-gate-cell');
+    const gateVal = document.getElementById('t-gate-val');
+    gateCell.classList.remove('is-warn', 'is-danger');
+
     if (e.warnings.length === 0) {
-      warnBox.innerHTML = `<div class="eng-alert ok"><strong>PASS · Pre-Permit Engineering Check:</strong> Clearances, LED stroke width, UL Class 2 loading, and mounting access are all compliant.</div>`;
+      warnBox.innerHTML =
+        '<span class="gate-indicator ok">UL / LEASE PASS</span>' +
+        '<span class="gate-detail-text">Clearances, LED stroke width, UL Class 2 loading, and wall access compliant.</span>';
+      gateVal.textContent = 'PASS · COMPLIANT';
     } else {
-      warnBox.innerHTML = e.warnings
+      const hasDanger = e.warnings.some(function (w) {
+        return w.level === 'danger';
+      });
+      const badgeCls = hasDanger ? 'danger' : 'warn';
+      const badgeTxt = hasDanger ? 'ACTION REQUIRED' : 'REVIEW NOTE';
+      const joined = e.warnings
         .map(function (w) {
-          return `<div class="eng-alert ${w.level}">${w.text}</div>`;
+          return w.text;
         })
-        .join('');
+        .join(' · ');
+      warnBox.innerHTML = `<span class="gate-indicator ${badgeCls}">${badgeTxt}</span><span class="gate-detail-text" title="${joined.replace(
+        /"/g,
+        '&quot;'
+      )}">${joined}</span>`;
+      gateCell.classList.add(hasDanger ? 'is-danger' : 'is-warn');
+      gateVal.textContent = hasDanger
+        ? `CHECK (${e.warnings.length}) · FIX SPEC`
+        : `REVIEW (${e.warnings.length}) · ADVISORY`;
     }
 
-    // Lighting buttons state
+    // Lighting Mode Buttons
     const isNight = cfg.lightingView === 'night';
-    document.getElementById('btn-day-mode').classList.toggle('btn-brand', !isNight);
-    document.getElementById('btn-night-mode').classList.toggle('btn-brand', isNight);
+    document.getElementById('btn-day-mode').classList.toggle('btn-ink-active', !isNight);
+    document.getElementById('btn-day-mode').setAttribute('aria-pressed', !isNight ? 'true' : 'false');
+    document.getElementById('btn-night-mode').classList.toggle('btn-ink-active', isNight);
+    document.getElementById('btn-night-mode').setAttribute('aria-pressed', isNight ? 'true' : 'false');
 
-    // View Routing
+    // Active View Routing
     const stageCad = document.getElementById('stage-cad-views');
     const sideCard = document.getElementById('side-drawing-card');
     const stagePhoto = document.getElementById('stage-photo-view');
@@ -225,20 +260,26 @@
     if (cfg.viewMode === 'dual' || cfg.viewMode === 'front') {
       sideCard.hidden = cfg.viewMode === 'front';
       stageCad.classList.toggle('single-front', cfg.viewMode === 'front');
-      document.getElementById('front-svg-holder').innerHTML = Cad.renderFrontElevationSvg(cfg, e);
+      document.getElementById('front-svg-holder').innerHTML = Cad.renderFrontElevationSvg(cfg, e, {
+        showGrid: cfg.showGrid
+      });
       if (cfg.viewMode === 'dual') {
-        document.getElementById('side-svg-holder').innerHTML = Cad.renderSideSectionSvg(cfg, e);
+        document.getElementById('side-svg-holder').innerHTML = Cad.renderSideSectionSvg(cfg, e, {
+          showGrid: cfg.showGrid
+        });
       }
       bindDirectSvgDrag();
     } else if (cfg.viewMode === 'photo') {
       photoCalibrator.setNightSimulation(isNight);
       photoCalibrator.render(cfg, e);
     } else if (cfg.viewMode === 'submittal') {
-      const sheetSvg = Cad.buildCompleteSubmittalSvg(cfg, e, tenant);
-      document.getElementById('submittal-sheet-holder').innerHTML = sheetSvg;
+      document.getElementById('submittal-sheet-holder').innerHTML = Cad.buildCompleteSubmittalSvg(
+        cfg,
+        e,
+        tenant
+      );
     }
 
-    // Keep print-only ANSI B sheet synchronized at all times
     document.getElementById('print-only-submittal').innerHTML = Cad.buildCompleteSubmittalSvg(
       cfg,
       e,
@@ -246,7 +287,6 @@
     );
   }
 
-  // Direct Drag-to-Position Sign on 2D Front Elevation SVG
   function bindDirectSvgDrag() {
     const holder = document.getElementById('front-svg-holder');
     const dragGroup = holder.querySelector('#cad-draggable-sign');
@@ -260,6 +300,7 @@
     let startOffY = 0;
 
     dragGroup.addEventListener('pointerdown', function (ev) {
+      if (dragging) return;
       dragging = true;
       startClientX = ev.clientX;
       startClientY = ev.clientY;
@@ -290,14 +331,12 @@
     });
   }
 
-  // Helper to read Ft + In inputs
   function readFtInPair(ftId, inId) {
     const ft = parseFloat(document.getElementById(ftId).value || '0') || 0;
     const inch = parseFloat(document.getElementById(inId).value || '0') || 0;
     return Math.max(0, ft * 12 + inch);
   }
 
-  // Wire Top View Switcher
   document.querySelectorAll('.view-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       cfg.viewMode = btn.getAttribute('data-view');
@@ -310,7 +349,6 @@
     });
   });
 
-  // Wire Inspector Category Tabs
   function activateInspectorTab(tabId) {
     cfg.inspectorTab = tabId;
     document.querySelectorAll('.insp-tab').forEach(function (b) {
@@ -329,7 +367,6 @@
     });
   });
 
-  // Wire Sign System Choices
   document.querySelectorAll('#system-choices .choice-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
       const prevSys = cfg.system;
@@ -392,7 +429,6 @@
     });
   });
 
-  // Wire Swatch Clicks
   if (swatchContainer) {
     swatchContainer.addEventListener('click', function (ev) {
       const btn = ev.target.closest('[data-swatch-hex]');
@@ -403,7 +439,6 @@
     });
   }
 
-  // Bind All Form Inputs
   function bindInputs() {
     const syncAll = function () {
       cfg.line1 = document.getElementById('inp-line1').value;
@@ -489,7 +524,11 @@
     });
   }
 
-  // Logo Upload
+  document.getElementById('btn-toggle-grid').addEventListener('click', function () {
+    cfg.showGrid = !cfg.showGrid;
+    updateAllViews();
+  });
+
   document.getElementById('inp-logo-file').addEventListener('change', function (ev) {
     const file = ev.target.files && ev.target.files[0];
     if (!file) return;
@@ -516,7 +555,6 @@
     updateAllViews();
   });
 
-  // Day / Night Toggle
   document.getElementById('btn-day-mode').addEventListener('click', function () {
     cfg.lightingView = 'day';
     updateAllViews();
@@ -526,7 +564,6 @@
     updateAllViews();
   });
 
-  // Photo Calibrator Controls
   document.getElementById('inp-building-photo').addEventListener('change', function (ev) {
     const file = ev.target.files && ev.target.files[0];
     if (file) photoCalibrator.loadUserPhotoFile(file);
@@ -552,7 +589,6 @@
     a.click();
   });
 
-  // Vector CAD .SVG Download & 11x17 PDF Print
   function downloadSubmittalSvg() {
     const svgContent = Cad.buildCompleteSubmittalSvg(cfg, latestEng, tenant);
     const blob = new Blob([svgContent], { type: 'image/svg+xml;charset=utf-8' });
@@ -585,7 +621,6 @@
     document.getElementById('q-name').focus();
   });
 
-  // Integration Modal
   const intModal = document.getElementById('integration-modal');
   document.getElementById('btn-open-integration').addEventListener('click', function () {
     intModal.hidden = false;
@@ -597,7 +632,6 @@
     if (ev.target === intModal) intModal.hidden = true;
   });
 
-  // Build Complete Estimator Intake Summary Text
   function buildEstimatorPacketText() {
     const e = latestEng;
     const lines = [
@@ -657,8 +691,8 @@
     navigator.clipboard.writeText(txt).then(function () {
       const msg = document.getElementById('quote-form-msg');
       msg.hidden = false;
-      msg.style.color = 'var(--ok-text)';
-      msg.textContent = 'Specification summary copied to clipboard!';
+      msg.style.color = 'var(--ok-ink)';
+      msg.textContent = 'Specification summary copied to clipboard.';
     });
   });
 
@@ -667,8 +701,8 @@
     const msg = document.getElementById('quote-form-msg');
     if (!cfg.clientName || !cfg.clientEmail || !cfg.installAddress) {
       msg.hidden = false;
-      msg.style.color = 'var(--err-text)';
-      msg.textContent = 'Please enter contact name, work email, and installation street address.';
+      msg.style.color = 'var(--err-ink)';
+      msg.textContent = 'Enter contact name, work email, and installation street address.';
       return;
     }
 
@@ -681,8 +715,8 @@
     )}&body=${encodeURIComponent(body)}`;
 
     msg.hidden = false;
-    msg.style.color = 'var(--ok-text)';
-    msg.textContent = `Opening email to ${tenant.estimatorEmail} with full specification packet... (Tip: attach your downloaded .SVG or PDF Submittal Sheet!)`;
+    msg.style.color = 'var(--ok-ink)';
+    msg.textContent = `Opening email to ${tenant.estimatorEmail}... (Attach your downloaded .SVG or PDF Submittal Sheet!)`;
     window.location.href = mailto;
   });
 

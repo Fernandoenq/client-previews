@@ -1,48 +1,39 @@
-/* ==========================================================================
-   SignSpec Studio — Operate-Mode Commercial Sign CAD & Estimator Design System
-   iOS Safari Viewport Locked + ANSI B Landscape Print Sheet
-   ========================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap');
 
 :root {
-  --bg-app: #F1F5F9;
-  --bg-panel: #FFFFFF;
-  --bg-subtle: #F8FAFC;
-  --bg-stage: #E2E8F0;
-  --ink: #0F172A;
-  --ink-2: #334155;
-  --ink-muted: #475569;
-  --border: #CBD5E1;
-  --border-soft: #E2E8F0;
+  --sheet: #FFFFFF;
+  --surface: #F5F7FA;
+  --surface-2: #EDF1F7;
+  --grid-line: #E6EBF2;
+  --rule-soft: #C6D3E3;
+  --rule-ink: #111111;
 
-  --brand: #C41E2A;
-  --brand-hover: #9F1721;
-  --brand-fg: #FFFFFF;
+  --ink: #111111;
+  --ink-2: #242B35;
+  --ink-muted: #4E5B6B;
 
-  --cad-blue: #1D4ED8;
-  --cad-blue-bg: #EFF6FF;
-  --cad-blue-border: #BFDBFE;
+  --crouwel: #0057FF;
+  --crouwel-hover: #0044CC;
+  --crouwel-soft: #EBF2FF;
 
-  --ok-text: #065F46;
-  --ok-bg: #ECFDF5;
-  --ok-border: #A7F3D0;
-
-  --warn-text: #92400E;
-  --warn-bg: #FFFBEB;
-  --warn-border: #FDE68A;
-
-  --err-text: #991B1B;
+  --ok-ink: #046C4E;
+  --ok-bg: #EBFBF5;
+  --warn-ink: #9A4D00;
+  --warn-bg: #FFF6E5;
+  --err-ink: #B91C1C;
   --err-bg: #FEF2F2;
-  --err-border: #FECACA;
 
+  --rail-w: 364px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
-  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", "JetBrains Mono", SFMono-Regular, Consolas, monospace;
+  --font-ui: 'Archivo', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  border-radius: 0;
 }
 
 [hidden] {
@@ -56,34 +47,50 @@ body {
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
-  background: var(--bg-app);
+  background: var(--sheet);
   color: var(--ink);
   font-family: var(--font-ui);
   font-size: 14px;
-  line-height: 1.42;
+  line-height: 1.4;
+  caret-color: var(--crouwel);
+  scrollbar-color: #9FB0C7 var(--surface);
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--cad-blue-border);
-  color: var(--ink);
+  background: var(--crouwel);
+  color: #FFFFFF;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+::-webkit-scrollbar-thumb {
+  background: #9FB0C7;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--crouwel);
 }
 
 :focus-visible {
-  outline: 2px solid var(--cad-blue);
-  outline-offset: 2px;
+  outline: 2px solid var(--crouwel);
+  outline-offset: -2px;
 }
 
 .skip-link {
   position: fixed;
-  left: 16px;
-  top: 10px;
-  z-index: 200;
-  background: var(--ink);
+  left: 12px;
+  top: 8px;
+  z-index: 300;
+  background: var(--crouwel);
   color: #FFFFFF;
-  padding: 8px 12px;
-  border-radius: 6px;
-  font-weight: 600;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.78rem;
   text-decoration: none;
   transform: translateY(-220%);
   transition: transform 140ms var(--ease-out);
@@ -100,27 +107,60 @@ body {
   font-family: var(--font-mono);
 }
 
-/* Top Application Bar */
-.app-topbar {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  background: var(--ink);
-  color: #F8FAFC;
-  border-bottom: 1px solid #1E293B;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 8px 16px;
-  flex-wrap: wrap;
+.crouwel-slash {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+  display: inline-block;
 }
 
-.brand-cluster {
+/* ==========================================================================
+   FULL-SCREEN 100DVH SWISS CONSTRUCTION ARMATURE
+   ========================================================================== */
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  width: 100%;
+  background: var(--sheet);
+}
+
+@media (min-width: 1080px) {
+  html,
+  body {
+    height: 100dvh;
+    overflow: hidden;
+  }
+  .app-shell {
+    height: 100dvh;
+    display: grid;
+    grid-template-rows: 48px minmax(0, 1fr) 44px;
+    overflow: hidden;
+  }
+}
+
+/* ==========================================================================
+   ROW 1: TOP STRUCTURAL BAR (ALIGNED TO LEFT RAIL COLUMN)
+   ========================================================================== */
+
+.app-topbar {
+  background: var(--sheet);
+  border-bottom: 1.5px solid var(--rule-ink);
+  display: grid;
+  grid-template-columns: var(--rail-w) 1fr auto;
+  align-items: stretch;
+  min-height: 48px;
+}
+
+.brand-cell {
   display: flex;
   align-items: center;
   gap: 10px;
+  padding: 0 14px;
+  border-right: 1.5px solid var(--rule-ink);
   min-width: 0;
+  background: var(--sheet);
 }
 
 .brand-logo-slot {
@@ -129,670 +169,1020 @@ body {
   justify-content: center;
   flex-shrink: 0;
 }
+.brand-logo-slot svg {
+  width: 24px;
+  height: 24px;
+  display: block;
+}
 
 .brand-text-wrap {
+  min-width: 0;
+  flex: 1;
+}
+
+.brand-shop-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
   min-width: 0;
 }
 
 .brand-shop-name {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-  color: #FFFFFF;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.brand-sub-meta {
-  font-size: 0.71rem;
-  color: #94A3B8;
-  display: block;
-  max-width: 285px;
+  font-size: 0.875rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  color: var(--ink);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.license-pill {
+.license-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
+  font-size: 11px;
   font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(52, 211, 153, 0.35);
-  color: #6EE7B7;
+  color: var(--crouwel);
+  white-space: nowrap;
 }
 
+.brand-sub-meta {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* View Switcher Cells */
 .view-switcher {
-  display: inline-flex;
-  background: #1E293B;
-  padding: 3px;
-  border-radius: 8px;
-  gap: 2px;
-  flex-wrap: wrap;
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
 }
 
 .view-btn {
   appearance: none;
   border: 0;
-  background: transparent;
-  color: #CBD5E1;
+  border-right: 1px solid var(--rule-soft);
+  background: var(--sheet);
+  color: var(--ink-2);
   font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  padding: 6px 10px;
-  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 8px 16px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   white-space: nowrap;
-}
-.view-btn:hover {
-  color: #FFFFFF;
-}
-.view-btn.is-active {
-  background: #FFFFFF;
-  color: var(--ink);
+  position: relative;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .view-btn:hover {
+    background: var(--surface);
+    color: var(--crouwel);
+  }
+}
+
+.view-btn.is-active {
+  background: var(--crouwel-soft);
+  color: var(--crouwel);
+  box-shadow: inset 0 -3px 0 var(--crouwel);
+}
+
+/* Top Right Action Cells */
 .topbar-cta-group {
   display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
+  align-items: stretch;
+  border-left: 1px solid var(--rule-ink);
 }
 
-/* Buttons */
-.btn {
+.cell-btn {
   appearance: none;
-  border: 1px solid var(--border);
-  background: var(--bg-panel);
+  border: 0;
+  border-right: 1px solid var(--rule-soft);
+  background: var(--sheet);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 0.75rem;
-  font-weight: 600;
-  height: 32px;
-  padding: 0 11px;
-  border-radius: 7px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 0 14px;
+  height: 100%;
+  min-height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 120ms var(--ease-out);
+}
+
+.cell-btn:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cell-btn:hover {
+    background: var(--surface);
+    color: var(--crouwel);
+  }
+}
+
+.cell-btn-primary {
+  background: var(--crouwel);
+  color: #FFFFFF;
+  border-right: 0;
+  padding: 0 18px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .cell-btn-primary:hover {
+    background: var(--crouwel-hover);
+    color: #FFFFFF;
+  }
+}
+
+/* Standard Rectangular Controls inside Panels / Toolbars */
+.btn {
+  appearance: none;
+  height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--rule-ink);
+  background: var(--sheet);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  text-decoration: none;
+  cursor: pointer;
   white-space: nowrap;
-  transition: transform 140ms var(--ease-out), background-color 140ms ease, border-color 140ms ease;
-}
-.btn:hover {
-  background: var(--bg-subtle);
-}
-.btn:active {
-  transform: scale(0.97);
+  transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), border-color 140ms var(--ease-out), transform 120ms var(--ease-out);
 }
 
-.btn-dark-ghost {
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.18);
-  color: #F8FAFC;
+.btn:active {
+  transform: scale(0.98);
 }
-.btn-dark-ghost:hover {
-  background: rgba(255, 255, 255, 0.16);
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    border-color: var(--crouwel);
+    color: var(--crouwel);
+    background: var(--crouwel-soft);
+  }
 }
 
 .btn-brand {
-  background: var(--brand);
-  border-color: var(--brand);
-  color: var(--brand-fg);
-}
-.btn-brand:hover {
-  background: var(--brand-hover);
-  border-color: var(--brand-hover);
+  background: var(--crouwel);
+  border-color: var(--crouwel);
+  color: #FFFFFF;
 }
 
-.btn-sm {
-  height: 27px;
-  padding: 0 8px;
-  font-size: 0.7rem;
-  border-radius: 6px;
+@media (hover: hover) and (pointer: fine) {
+  .btn-brand:hover {
+    background: var(--crouwel-hover);
+    border-color: var(--crouwel-hover);
+    color: #FFFFFF;
+  }
 }
 
-/* Workbench Two-Column Architecture */
+.btn-ink-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-ink-active:hover {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #FFFFFF;
+  }
+}
+
+/* ==========================================================================
+   ROW 2: WORKBENCH SPLIT (LEFT RULED MATRIX + RIGHT CONTINUOUS SHEET)
+   ========================================================================== */
+
 .workbench {
   display: grid;
-  grid-template-columns: 400px minmax(0, 1fr);
-  min-height: calc(100vh - 54px);
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  min-height: 0;
+  flex: 1;
 }
 
-/* Left Engineering Inspector */
 .inspector {
-  background: var(--bg-panel);
-  border-right: 1px solid var(--border);
+  background: var(--sheet);
+  border-right: 1.5px solid var(--rule-ink);
   display: flex;
   flex-direction: column;
+  min-height: 0;
   min-width: 0;
 }
 
 .inspector-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-  border-bottom: 1px solid var(--border);
-  background: var(--bg-subtle);
+  grid-template-columns: repeat(5, 1fr);
+  height: 36px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-bottom: 1.5px solid var(--rule-ink);
 }
 
 .insp-tab {
   appearance: none;
   border: 0;
-  border-bottom: 2px solid transparent;
+  border-right: 1px solid var(--rule-soft);
   background: transparent;
   color: var(--ink-muted);
   font-family: var(--font-ui);
-  font-size: 0.71rem;
-  font-weight: 600;
-  padding: 9px 4px;
-  cursor: pointer;
-  text-align: center;
-}
-.insp-tab:hover {
-  color: var(--ink);
-}
-.insp-tab.is-active {
-  color: var(--cad-blue);
-  border-bottom-color: var(--cad-blue);
-  background: var(--bg-panel);
-}
-
-.inspector-scroll {
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.insp-pane[hidden] {
-  display: none !important;
-}
-
-.field-group {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.group-title {
-  margin: 0;
-  font-size: 0.78rem;
+  font-size: 11px;
   font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 8px 4px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.insp-tab:last-child {
+  border-right: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .insp-tab:hover {
+    color: var(--ink);
+    background: var(--sheet);
+  }
+}
+
+.insp-tab.is-active {
+  background: var(--sheet);
+  color: var(--crouwel);
+  box-shadow: inset 0 3px 0 var(--crouwel);
+}
+
+.inspector-body {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.insp-pane {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Flush Swiss Specification Section Header Band */
+.spec-section-head {
+  margin: 0;
+  min-height: 32px;
+  padding: 7px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   color: var(--ink);
   display: flex;
   align-items: center;
   justify-content: space-between;
+}
+
+.spec-section-head .crouwel-slash {
+  color: var(--crouwel);
+}
+
+/* 2x3 Flush Sign Construction System Matrix */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-bottom: 1px solid var(--rule-ink);
+}
+
+.choice-btn {
+  appearance: none;
+  border: 0;
+  border-right: 1px solid var(--rule-soft);
+  border-bottom: 1px solid var(--rule-soft);
+  background: var(--sheet);
+  color: var(--ink-2);
+  padding: 9px 11px;
+  text-align: left;
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 6px;
+  position: relative;
+  transition: background-color 120ms var(--ease-out), color 120ms var(--ease-out);
 }
 
-.field-hint {
+.choice-btn:nth-child(2n) {
+  border-right: 0;
+}
+.choice-btn:nth-last-child(-n + 2) {
+  border-bottom: 0;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .choice-btn:hover {
+    background: var(--surface);
+    color: var(--crouwel);
+  }
+}
+
+.choice-btn.is-active {
+  background: var(--crouwel);
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+.choice-glyph {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  opacity: 0.75;
+}
+.choice-btn.is-active .choice-glyph {
+  opacity: 1;
+}
+
+/* Flush Horizontal Specification Rows (Zero Nested Cards!) */
+.spec-row {
+  display: grid;
+  grid-template-columns: 122px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 5px 14px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.spec-row-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--grid-line);
+}
+
+.spec-lbl-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.spec-lbl {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  line-height: 1.25;
+}
+
+.spec-check-lbl {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--ink-2);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.spec-check-lbl input[type='checkbox'] {
+  accent-color: var(--crouwel);
+  width: 14px;
+  height: 14px;
   margin: 0;
-  font-size: 0.71rem;
-  color: var(--ink-muted);
 }
 
-/* Controls & Inputs */
+/* Sharp Rectangular Swiss Inputs & Selects */
 .input-text,
 .select-box,
 .textarea-box {
   width: 100%;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-  background: var(--bg-panel);
+  height: 30px;
+  padding: 0 9px;
+  border: 1px solid var(--rule-soft);
+  background: var(--sheet);
   color: var(--ink);
   font-family: var(--font-ui);
-  font-size: 0.8125rem;
-  padding: 7px 9px;
+  font-size: 0.79rem;
+  font-weight: 500;
+  transition: border-color 120ms var(--ease-out), background-color 120ms var(--ease-out);
 }
+
+.textarea-box {
+  height: auto;
+  padding: 7px 9px;
+  resize: vertical;
+}
+
 .input-text:focus,
 .select-box:focus,
 .textarea-box:focus {
   outline: none;
-  border-color: var(--cad-blue);
+  border-color: var(--crouwel);
+  background: var(--crouwel-soft);
 }
 
-.dim-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-}
-
-.dim-card {
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-soft);
-  border-radius: 8px;
-  padding: 8px 9px;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-}
-
-.dim-card-lbl {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--ink-2);
-  display: flex;
-  justify-content: space-between;
-  gap: 4px;
+.input-text:disabled,
+.unit-input:disabled {
+  background: var(--surface);
+  color: var(--ink-muted);
+  cursor: not-allowed;
 }
 
 .ft-in-pair {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 5px;
+  gap: 6px;
 }
 
 .unit-wrap {
-  position: relative;
   display: flex;
-  align-items: center;
+  align-items: stretch;
+  height: 30px;
+  border: 1px solid var(--rule-soft);
+  background: var(--sheet);
+  transition: border-color 120ms var(--ease-out);
+}
+
+.unit-wrap:focus-within {
+  border-color: var(--crouwel);
+  background: var(--crouwel-soft);
 }
 
 .unit-input {
   width: 100%;
-  height: 31px;
-  padding: 0 24px 0 7px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  background: #FFFFFF;
-  color: var(--ink);
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  padding: 0 7px;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
+
 .unit-input:focus {
   outline: none;
-  border-color: var(--cad-blue);
 }
 
 .unit-suffix {
-  position: absolute;
-  right: 7px;
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--ink-muted);
-  pointer-events: none;
-}
-
-/* Pill Grids */
-.choice-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.choice-btn {
-  appearance: none;
-  border: 1px solid var(--border);
-  background: var(--bg-subtle);
-  color: var(--ink-2);
-  font-family: var(--font-ui);
-  font-size: 0.73rem;
-  font-weight: 600;
-  padding: 7px 8px;
-  border-radius: 7px;
-  cursor: pointer;
-  text-align: left;
-  line-height: 1.25;
-  transition: transform 120ms var(--ease-out), border-color 120ms ease, background-color 120ms ease;
-}
-.choice-btn:hover {
-  border-color: #94A3B8;
-}
-.choice-btn:active {
-  transform: scale(0.98);
-}
-.choice-btn.is-active {
-  background: var(--cad-blue-bg);
-  border-color: var(--cad-blue);
-  color: var(--cad-blue);
-}
-
-/* Color Swatches */
-.swatch-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: inline-flex;
   align-items: center;
+  padding: 0 7px;
+  background: var(--surface);
+  border-left: 1px solid var(--grid-line);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Square Plaskolite Acrylic Swatch Grid */
+.swatch-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border: 1px solid var(--rule-ink);
 }
 
 .swatch-btn {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  border: 2px solid var(--border);
-  cursor: pointer;
+  height: 28px;
+  border: 0;
+  border-right: 1px solid var(--rule-ink);
   padding: 0;
-  transition: transform 120ms var(--ease-out);
+  cursor: pointer;
+  position: relative;
+}
+.swatch-btn:last-child {
+  border-right: 0;
 }
 .swatch-btn.is-active {
-  border-color: var(--cad-blue);
-  box-shadow: 0 0 0 2px var(--cad-blue-border);
+  outline: 2.5px solid var(--crouwel);
+  outline-offset: -2.5px;
+  z-index: 2;
 }
 
-/* Right CAD Stage */
+.color-picker-cell {
+  width: 34px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid var(--rule-ink);
+  background: none;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   RIGHT CONTINUOUS SWISS CONSTRUCTION STAGE
+   ========================================================================== */
+
 .cad-stage {
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  display: grid;
+  grid-template-rows: 36px minmax(0, 1fr);
   min-width: 0;
-  background: var(--bg-stage);
+  min-height: 0;
+  background-color: var(--sheet);
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
+.cad-stage[data-grid='off'] {
+  background-image: none;
+}
+
+/* Slim 36px Stage Header & Inline Engineering Gate */
 .stage-toolbar {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 12px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--rule-ink);
+  padding: 0 14px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 12px;
+  min-width: 0;
 }
 
-.stage-status-pills {
+.inline-gate-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.gate-indicator {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+  text-transform: uppercase;
+}
+.gate-indicator.ok {
+  color: var(--ok-ink);
+  background: var(--ok-bg);
+}
+.gate-indicator.warn {
+  color: var(--warn-ink);
+  background: var(--warn-bg);
+}
+.gate-indicator.danger {
+  color: var(--err-ink);
+  background: var(--err-bg);
+}
+
+.gate-detail-text {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-controls-cluster {
   display: flex;
   align-items: center;
   gap: 6px;
-  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
-.metric-chip {
-  font-size: 0.72rem;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 6px;
-  background: var(--bg-subtle);
-  border: 1px solid var(--border-soft);
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
+.stage-controls-cluster .btn {
+  height: 26px;
+  padding: 0 10px;
+  font-size: 11px;
 }
 
+.segmented-toggle {
+  display: inline-flex;
+  border: 1px solid var(--rule-ink);
+}
+.segmented-toggle .btn {
+  border: 0;
+  border-right: 1px solid var(--rule-ink);
+  height: 24px;
+}
+.segmented-toggle .btn:last-child {
+  border-right: 0;
+}
+
+/* Flush Two-Plate CAD Sheet (Zero Outer Gap, Zero Floating Boxes) */
 .dual-cad-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
-  gap: 12px;
-  align-items: stretch;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
 }
+
 .dual-cad-grid.single-front {
   grid-template-columns: minmax(0, 1fr);
 }
 
-.drawing-card {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
+.drawing-plate {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  min-height: 0;
+  height: 100%;
+  border-right: 1.5px solid var(--rule-ink);
 }
 
-.drawing-card-head {
-  padding: 8px 12px;
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-soft);
+.drawing-plate:last-child,
+.dual-cad-grid.single-front .drawing-plate {
+  border-right: 0;
+}
+
+.plate-head {
+  min-height: 32px;
+  padding: 7px 14px;
+  border-bottom: 1px solid var(--rule-soft);
+  background: rgba(255, 255, 255, 0.9);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 0.74rem;
+  font-family: var(--font-mono);
+  font-size: 11px;
   font-weight: 700;
-  color: var(--ink-2);
-  flex-wrap: wrap;
+  letter-spacing: 0.03em;
+  color: var(--ink);
+  flex-shrink: 0;
+}
+
+.plate-scale-tag {
+  color: var(--crouwel);
 }
 
 .svg-viewport {
+  flex: 1;
+  min-height: 0;
   width: 100%;
-  aspect-ratio: 760 / 440;
-  background: #F8FAFC;
-  position: relative;
-}
-.svg-viewport.side-aspect {
-  aspect-ratio: 430 / 440;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 8px;
 }
 
-/* Photo Calibrator View */
+.svg-viewport svg {
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  display: block;
+}
+
+/* View 3: Photo Scale Workbench (Flush Edge-to-Edge) */
 .photo-workbench {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  background: var(--sheet);
 }
 
 .photo-controls-bar {
-  padding: 10px 12px;
-  background: var(--bg-subtle);
-  border-bottom: 1px solid var(--border-soft);
+  min-height: 38px;
+  padding: 4px 14px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--rule-soft);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .photo-canvas-wrap {
-  width: 100%;
-  background: #0F172A;
+  flex: 1;
+  min-height: 0;
+  background: #0B0F17;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  overflow: hidden;
 }
 
 #photo-calibrator-canvas {
-  width: 100%;
   max-width: 100%;
+  max-height: 100%;
+  width: auto;
   height: auto;
+  object-fit: contain;
   display: block;
-  touch-action: none;
   cursor: grab;
+  touch-action: none;
+}
+#photo-calibrator-canvas:active {
+  cursor: grabbing;
 }
 
-/* Telemetry & Engineering Alerts Strip */
-.telemetry-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.tele-card {
-  background: var(--bg-panel);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 9px 11px;
-  min-width: 0;
-}
-
-.tele-lbl {
-  font-size: 0.69rem;
-  color: var(--ink-muted);
-  display: block;
-}
-
-.tele-val {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-  margin-top: 2px;
-  display: block;
-}
-
-.tele-sub {
-  font-size: 0.69rem;
-  color: var(--ink-2);
-  margin-top: 2px;
-  display: block;
-}
-
-.warnings-stack {
+/* View 4: 11x17 ANSI B Submittal Sheet Preview */
+.submittal-workbench {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  min-height: 0;
+  height: 100%;
 }
 
-.eng-alert {
-  padding: 8px 11px;
-  border-radius: 8px;
-  font-size: 0.75rem;
-  border: 1px solid var(--border);
+.submittal-bar {
+  min-height: 38px;
+  padding: 4px 14px;
+  background: var(--sheet);
+  border-bottom: 1px solid var(--rule-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.submittal-scroll-pane {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 16px 20px;
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-}
-.eng-alert.danger {
-  background: var(--err-bg);
-  border-color: var(--err-border);
-  color: var(--err-text);
-}
-.eng-alert.warn {
-  background: var(--warn-bg);
-  border-color: var(--warn-border);
-  color: var(--warn-text);
-}
-.eng-alert.info {
-  background: var(--cad-blue-bg);
-  border-color: var(--cad-blue-border);
-  color: var(--cad-blue);
-}
-.eng-alert.ok {
-  background: var(--ok-bg);
-  border-color: var(--ok-border);
-  color: var(--ok-text);
+  justify-content: center;
 }
 
-/* Submittal 11x17 Preview Container */
-.submittal-preview-card {
+#submittal-sheet-holder {
+  width: 100%;
+  max-width: 1080px;
   background: #FFFFFF;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 14px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
+  border: 1.5px solid var(--rule-ink);
 }
 
 #submittal-sheet-holder svg {
   width: 100%;
   height: auto;
   display: block;
-  border: 1px solid var(--border);
 }
 
-/* Integration Info Modal */
+/* ==========================================================================
+   ROW 3: BOTTOM SWISS ANSI TITLE-BLOCK TELEMETRY STRIP (ZERO CARDS!)
+   ========================================================================== */
+
+.telemetry-strip {
+  background: var(--sheet);
+  border-top: 1.5px solid var(--rule-ink);
+  display: grid;
+  grid-template-columns: 1.25fr 1.2fr 1.3fr 1.2fr 0.9fr;
+  align-items: stretch;
+  min-height: 44px;
+}
+
+.tele-cell {
+  padding: 6px 14px;
+  border-right: 1px solid var(--rule-ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.tele-cell:last-child {
+  border-right: 0;
+}
+
+.tele-head-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.tele-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.tele-sub {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tele-val {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--crouwel);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tele-cell-gate {
+  background: var(--crouwel-soft);
+}
+.tele-cell-gate.is-warn {
+  background: var(--warn-bg);
+}
+.tele-cell-gate.is-warn .tele-val {
+  color: var(--warn-ink);
+}
+.tele-cell-gate.is-danger {
+  background: var(--err-bg);
+}
+.tele-cell-gate.is-danger .tele-val {
+  color: var(--err-ink);
+}
+
+/* ==========================================================================
+   MODAL (SHARP SWISS DIALOG)
+   ========================================================================== */
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 120;
-  background: rgba(15, 23, 42, 0.62);
+  z-index: 200;
+  background: rgba(17, 17, 17, 0.58);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 16px;
 }
-.modal-backdrop[hidden] {
-  display: none !important;
-}
 
 .modal-box {
-  background: var(--bg-panel);
-  border-radius: 12px;
-  border: 1px solid var(--border);
-  max-width: 600px;
+  background: var(--sheet);
+  border: 2px solid var(--rule-ink);
+  max-width: 620px;
   width: 100%;
   padding: 20px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
 }
 
 .code-snippet {
-  background: #0F172A;
-  color: #A5F3FC;
+  background: var(--ink);
+  color: #E2E8F0;
+  padding: 10px 12px;
   font-family: var(--font-mono);
   font-size: 0.74rem;
-  padding: 10px 12px;
-  border-radius: 8px;
   overflow-x: auto;
   white-space: pre-wrap;
   word-break: break-all;
 }
 
-/* Responsive Breakpoints (Tablet & 375px Mobile Zero-Overflow) */
-@media (max-width: 1120px) {
+/* ==========================================================================
+   RESPONSIVE ADAPTATION (TABLET & 375px/390px IOS SAFARI)
+   ========================================================================== */
+
+@media (max-width: 1079px) {
+  .app-topbar {
+    grid-template-columns: 1fr;
+  }
+  .brand-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 10px 14px;
+  }
+  .view-switcher {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid var(--rule-ink);
+  }
+  .view-btn {
+    min-height: 40px;
+    justify-content: center;
+    border-bottom: 1px solid var(--rule-soft);
+  }
+  .topbar-cta-group {
+    border-left: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .cell-btn {
+    min-height: 40px;
+    border-bottom: 1px solid var(--rule-soft);
+  }
   .workbench {
     grid-template-columns: 1fr;
   }
   .inspector {
     border-right: 0;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1.5px solid var(--rule-ink);
+  }
+  .insp-tab {
+    min-height: 40px;
   }
   .dual-cad-grid {
     grid-template-columns: 1fr;
+    height: auto;
   }
-  .telemetry-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .drawing-plate {
+    border-right: 0;
+    border-bottom: 1.5px solid var(--rule-ink);
+    min-height: 320px;
+  }
+  .telemetry-strip {
+    grid-template-columns: 1fr 1fr;
+  }
+  .tele-cell {
+    border-bottom: 1px solid var(--rule-soft);
+    padding: 8px 12px;
+  }
+  .tele-cell-gate {
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 560px) {
-  .app-topbar {
-    padding: 8px 10px;
+  .spec-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 8px 14px;
   }
-  .view-switcher {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .stage-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 8px 12px;
+    height: auto;
   }
-  .view-btn {
-    justify-content: center;
-    font-size: 0.71rem;
-    padding: 6px 4px;
+  .cad-stage {
+    grid-template-rows: auto auto;
   }
-  .dim-grid-2,
-  .choice-grid,
-  .telemetry-grid {
+  .telemetry-strip {
     grid-template-columns: 1fr;
   }
-  .cad-stage,
-  .inspector-scroll {
-    padding: 10px;
+  .tele-cell {
+    border-right: 0;
   }
 }
 
-/* ANSI B (11x17 / Letter Landscape) Print Stylesheet */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+    animation-duration: 0ms !important;
+  }
+}
+
+/* ==========================================================================
+   PRINT: DEDICATED 11" x 17" LANDSCAPE ANSI B SUBMITTAL SHEET
+   ========================================================================== */
+
 #print-only-submittal {
   display: none;
 }
 
 @media print {
   @page {
-    size: landscape;
-    margin: 0.3in;
+    size: 17in 11in;
+    margin: 0.25in;
   }
   html,
   body {
+    height: auto !important;
+    overflow: visible !important;
     background: #FFFFFF !important;
   }
-  .app-topbar,
-  .workbench,
-  .modal-backdrop,
-  .skip-link {
+  .app-shell,
+  .modal-backdrop {
     display: none !important;
   }
   #print-only-submittal {
@@ -802,6 +1192,5 @@ body {
   #print-only-submittal svg {
     width: 100%;
     height: auto;
-    max-height: 96vh;
   }
 }

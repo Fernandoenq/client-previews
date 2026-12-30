@@ -4,171 +4,204 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
-  <title>SignSpec Studio — UL 48 Commercial Sign CAD Elevation, Photo Scale &amp; Quote Module</title>
-  <meta name="description" content="Standalone plug-in commercial sign engineering, storefront photo calibration, 1:5 UL 48 wall cross-section, and permit/quote intake module." />
-  <meta property="og:title" content="SignSpec Studio — Commercial Sign CAD &amp; Quote Intake Module" />
-  <meta property="og:description" content="Exact ft/in dimensions, 1:5 UL 48 wall cross-section, storefront photo scale calibration, and 11x17 submittal PDF/SVG export." />
+  <title>SignSpec Studio — UL 48 Commercial Sign CAD Elevation, Photo Scale &amp; Submittal</title>
+  <meta name="description" content="Standalone commercial sign CAD elevation, 1:5 UL 48 wall cross-section, storefront photo scale calibration, and 11x17 ANSI B submittal module." />
+  <meta property="og:title" content="SignSpec Studio — Commercial Sign CAD &amp; Submittal Module" />
+  <meta property="og:description" content="Exact ft/in dimensions, 1:5 UL 48 wall cross-section, storefront photo scale calibration, and 11x17 vector SVG/PDF submittal export." />
   <meta property="og:image" content="assets/og-preview.jpg" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cpolygon points='4,29 15,7 22,29' fill='%23C41E2A'/%3E%3Cpolygon points='15,7 25,13 22,29' fill='%238F141D'/%3E%3Cpolygon points='25,13 33,29 22,29' fill='%23334155'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23FFFFFF'/%3E%3Crect x='2' y='2' width='32' height='32' fill='none' stroke='%23111111' stroke-width='2.5'/%3E%3Cline x1='8' y1='28' x2='28' y2='8' stroke='%230057FF' stroke-width='4'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <a href="#main-workbench" class="skip-link">Skip to CAD workbench</a>
 
-  <!-- TOP APPLICATION BAR -->
-  <header class="app-topbar">
-    <div class="brand-cluster">
-      <span class="brand-logo-slot" id="tenant-logo-slot"></span>
-      <div class="brand-text-wrap">
-        <h1 class="brand-shop-name">
-          <span id="tenant-shop-name">Logo Sign Shop</span>
-          <span class="license-pill" id="tenant-license-pill">TDLR #18859 · UL 48 Listed</span>
-        </h1>
-        <span class="brand-sub-meta" id="tenant-sub-meta">Standalone Sign CAD &amp; Quote Intake Module · Plugs into existing domain</span>
-      </div>
-    </div>
-
-    <div class="view-switcher" role="tablist" aria-label="CAD and Proofing Views">
-      <button type="button" role="tab" aria-selected="true" class="view-btn is-active" data-view="dual">
-        Dual CAD (Front + Section)
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="view-btn" data-view="front">
-        Front Elevation
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="view-btn" data-view="photo">
-        Storefront Photo Scale
-      </button>
-      <button type="button" role="tab" aria-selected="false" class="view-btn" data-view="submittal">
-        11&quot;×17&quot; Submittal Sheet
-      </button>
-    </div>
-
-    <div class="topbar-cta-group">
-      <button type="button" class="btn btn-dark-ghost" id="btn-open-integration" title="See how this module links or embeds into your existing website">
-        Website Integration
-      </button>
-      <button type="button" class="btn btn-dark-ghost" id="btn-download-cad-svg" title="Download Illustrator / CorelDRAW / AutoCAD vector .SVG">
-        Export .SVG
-      </button>
-      <button type="button" class="btn btn-dark-ghost" id="btn-print-submittal" title="Print or Save 11x17 Landscape PDF Submittal Sheet">
-        Save PDF Sheet
-      </button>
-      <button type="button" class="btn btn-brand" id="btn-jump-submit">
-        Send for Quote
-      </button>
-    </div>
-  </header>
-
-  <!-- MAIN WORKBENCH -->
-  <main class="workbench" id="main-workbench">
-    <!-- LEFT INSPECTOR -->
-    <aside class="inspector" aria-label="Sign Engineering Specifications">
-      <div class="inspector-tabs" role="tablist" aria-label="Specification Categories">
-        <button type="button" role="tab" aria-selected="true" class="insp-tab is-active" data-itab="type">1. Type &amp; Copy</button>
-        <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="dims">2. Dimensions</button>
-        <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="wall">3. Mount &amp; Wall</button>
-        <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="elec">4. Colors &amp; UL</button>
-        <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="quote">5. Send Quote</button>
+  <div class="app-shell">
+    <!-- ROW 1: TOP STRUCTURAL BAR -->
+    <header class="app-topbar">
+      <div class="brand-cell">
+        <span class="brand-logo-slot" id="tenant-logo-slot"></span>
+        <div class="brand-text-wrap">
+          <div class="brand-shop-row">
+            <h1 class="brand-shop-name" id="tenant-shop-name">Logo Sign Shop</h1>
+            <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true" style="color:var(--crouwel);">
+              <line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.8" />
+            </svg>
+            <span class="license-tag" id="tenant-license-pill">TDLR #18859 · UL 48</span>
+          </div>
+          <span class="brand-sub-meta" id="tenant-sub-meta">Dallas–Fort Worth, TX · Standalone Sign CAD Module</span>
+        </div>
       </div>
 
-      <div class="inspector-scroll">
-        <!-- PANE 1: SIGN SYSTEM, MULTI-LINE COPY & ARTWORK -->
-        <section class="insp-pane" id="ipane-type">
-          <div class="field-group">
-            <h2 class="group-title">Sign Construction System</h2>
+      <div class="view-switcher" role="tablist" aria-label="CAD and Proofing Views">
+        <button type="button" role="tab" aria-selected="true" class="view-btn is-active" data-view="dual">
+          Dual CAD
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="view-btn" data-view="front">
+          Front Elevation
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="view-btn" data-view="photo">
+          Photo Scale
+        </button>
+        <button type="button" role="tab" aria-selected="false" class="view-btn" data-view="submittal">
+          11&quot;×17&quot; Sheet
+        </button>
+      </div>
+
+      <div class="topbar-cta-group">
+        <button type="button" class="cell-btn" id="btn-open-integration" title="Connect or embed into your existing website">
+          Domain Embed
+        </button>
+        <button type="button" class="cell-btn" id="btn-download-cad-svg" title="Download Illustrator / CorelDRAW / AutoCAD vector .SVG">
+          Export .SVG
+        </button>
+        <button type="button" class="cell-btn" id="btn-print-submittal" title="Print or Save 11x17 Landscape PDF Submittal Sheet">
+          Save PDF
+        </button>
+        <button type="button" class="cell-btn cell-btn-primary" id="btn-jump-submit">
+          <span>Send Quote</span>
+          <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true">
+            <line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.8" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ROW 2: CONTINUOUS WORKBENCH -->
+    <main class="workbench" id="main-workbench">
+      <!-- LEFT RULED PROPERTY MATRIX -->
+      <aside class="inspector" aria-label="Sign Engineering Specifications">
+        <div class="inspector-tabs" role="tablist" aria-label="Specification Sections">
+          <button type="button" role="tab" aria-selected="true" class="insp-tab is-active" data-itab="type">Copy</button>
+          <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="dims">Dims</button>
+          <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="wall">Mount</button>
+          <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="elec">UL / Color</button>
+          <button type="button" role="tab" aria-selected="false" class="insp-tab" data-itab="quote">Quote</button>
+        </div>
+
+        <div class="inspector-body">
+          <!-- PANE 1: SIGN SYSTEM, COPY & LOGO -->
+          <section class="insp-pane" id="ipane-type">
+            <h2 class="spec-section-head">
+              <span>Sign Construction System</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
             <div class="choice-grid" id="system-choices">
-              <button type="button" class="choice-btn is-active" data-system="frontlit">Front-Lit LED Channel</button>
-              <button type="button" class="choice-btn" data-system="halo">Reverse Halo Channel</button>
-              <button type="button" class="choice-btn" data-system="dual">Dual Front + Halo Lit</button>
-              <button type="button" class="choice-btn" data-system="pushthru">CNC Routed Push-Thru</button>
-              <button type="button" class="choice-btn" data-system="dimensional">Non-Lit Dimensional</button>
-              <button type="button" class="choice-btn" data-system="monument">Ground Monument Sign</button>
+              <button type="button" class="choice-btn is-active" data-system="frontlit">
+                <span>Front-Lit Channel</span>
+                <svg class="choice-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="8" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="3" y1="3" x2="3" y2="13" stroke="currentColor" stroke-width="2.5"/></svg>
+              </button>
+              <button type="button" class="choice-btn" data-system="halo">
+                <span>Reverse Halo</span>
+                <svg class="choice-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="3" width="7" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="12" y1="2" x2="12" y2="14" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 1.5"/></svg>
+              </button>
+              <button type="button" class="choice-btn" data-system="dual">
+                <span>Dual Front + Halo</span>
+                <svg class="choice-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="7" height="10" fill="none" stroke="currentColor" stroke-width="1.5"/><line x1="13" y1="2" x2="13" y2="14" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <button type="button" class="choice-btn" data-system="pushthru">
+                <span>CNC Push-Thru</span>
+                <svg class="choice-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="2" width="8" height="12" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="5" width="5" height="6" fill="currentColor"/></svg>
+              </button>
+              <button type="button" class="choice-btn" data-system="dimensional">
+                <span>Dimensional Plate</span>
+                <svg class="choice-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="6" y="3" width="4" height="10" fill="currentColor"/><line x1="10" y1="5" x2="14" y2="5" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="1.5"/></svg>
+              </button>
+              <button type="button" class="choice-btn" data-system="monument">
+                <span>Ground Monument</span>
+                <svg class="choice-glyph" viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="3" width="10" height="7" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="2" y="10" width="12" height="3" fill="currentColor"/><line x1="1" y1="13.5" x2="15" y2="13.5" stroke="currentColor" stroke-width="1.3"/></svg>
+              </button>
             </div>
-          </div>
 
-          <div class="field-group">
-            <div class="group-title">
-              <label for="inp-line1">Primary Copy (Line 1)</label>
-              <label style="font-weight:500;font-size:0.7rem;display:inline-flex;align-items:center;gap:4px;">
-                <input type="checkbox" id="chk-uppercase" checked /> ALL CAPS
-              </label>
+            <h2 class="spec-section-head">
+              <span>Typography &amp; Brand Mark</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
+
+            <div class="spec-row-stack">
+              <div class="spec-lbl-bar">
+                <label class="spec-lbl" for="inp-line1">Primary Copy (Line 1)</label>
+                <label class="spec-check-lbl">
+                  <input type="checkbox" id="chk-uppercase" checked /> ALL CAPS
+                </label>
+              </div>
+              <input type="text" id="inp-line1" class="input-text" value="APEX MEDICAL" maxlength="42" />
             </div>
-            <input type="text" id="inp-line1" class="input-text" maxlength="28" value="APEX MEDICAL" />
-          </div>
 
-          <div class="field-group">
-            <div class="group-title">
-              <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;">
-                <input type="checkbox" id="chk-line2" checked /> Secondary Sub-Copy (Line 2)
-              </label>
+            <div class="spec-row-stack">
+              <div class="spec-lbl-bar">
+                <label class="spec-check-lbl" for="chk-line2">
+                  <input type="checkbox" id="chk-line2" checked /> Secondary Copy (Line 2)
+                </label>
+              </div>
+              <input type="text" id="inp-line2" class="input-text" value="URGENT CARE &amp; IMAGING" maxlength="54" />
             </div>
-            <input type="text" id="inp-line2" class="input-text" maxlength="34" value="URGENT CARE &amp; IMAGING" />
-          </div>
 
-          <div class="dim-grid-2">
-            <div class="field-group">
-              <label class="group-title" for="sel-font">Letter Typestyle</label>
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-font">Typestyle</label>
               <select id="sel-font" class="select-box">
-                <option value="sans_bold">Block Architectural Sans</option>
+                <option value="sans_bold" selected>Block Architectural Sans</option>
                 <option value="condensed">Highway Condensed Gothic</option>
-                <option value="serif">Trajan Roman Serif</option>
+                <option value="serif">Classic Architectural Serif</option>
                 <option value="slab">Industrial Slab Bold</option>
               </select>
             </div>
-            <div class="field-group">
-              <label class="group-title" for="sel-tracking">Letter Spacing</label>
+
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-tracking">Letter Spacing</label>
               <select id="sel-tracking" class="select-box">
                 <option value="tight">Tight Kerning</option>
                 <option value="normal" selected>Standard UL Spacing</option>
-                <option value="wide">Wide Architectural</option>
+                <option value="wide">Wide Architectural (+12%)</option>
               </select>
             </div>
-          </div>
 
-          <div class="field-group">
-            <label class="group-title" for="sel-logo-mode">Brand Logo / Cabinet Mark</label>
-            <select id="sel-logo-mode" class="select-box">
-              <option value="none">Text Only (No Logo Box)</option>
-              <option value="left" selected>Logo Cabinet Left of Copy</option>
-              <option value="above">Logo Cabinet Centered Above Copy</option>
-            </select>
-            <div id="logo-upload-controls" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;">
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <label class="btn btn-sm" style="cursor:pointer;">
-                  Upload Client Logo (.SVG / .PNG)
-                  <input type="file" id="inp-logo-file" accept=".svg,.png,.jpg,.jpeg,.webp" hidden />
-                </label>
-                <button type="button" class="btn btn-sm" id="btn-clear-logo">Reset Emblem</button>
-              </div>
-              <div class="dim-grid-2">
-                <div class="dim-card">
-                  <span class="dim-card-lbl">Logo Width</span>
-                  <div class="unit-wrap">
-                    <input type="number" id="inp-logo-w" class="unit-input" min="6" max="120" step="0.5" value="28" />
-                    <span class="unit-suffix">in</span>
-                  </div>
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-logo-mode">Logo Placement</label>
+              <select id="sel-logo-mode" class="select-box">
+                <option value="left" selected>Cabinet Left of Copy</option>
+                <option value="above">Centered Above Copy</option>
+                <option value="none">Text Only (No Logo)</option>
+              </select>
+            </div>
+
+            <div id="logo-upload-controls" style="display:flex;flex-direction:column;">
+              <div class="spec-row">
+                <span class="spec-lbl">Logo Artwork</span>
+                <div style="display:flex;gap:6px;">
+                  <label class="btn" style="flex:1;cursor:pointer;">
+                    Upload .SVG / .PNG
+                    <input type="file" id="inp-logo-file" accept=".svg,image/svg+xml,image/png,image/jpeg,image/webp" hidden />
+                  </label>
+                  <button type="button" class="btn" id="btn-clear-logo">Reset</button>
                 </div>
-                <div class="dim-card">
-                  <span class="dim-card-lbl">Logo Height</span>
+              </div>
+
+              <div class="spec-row">
+                <span class="spec-lbl">Logo Box (W × H)</span>
+                <div class="ft-in-pair">
                   <div class="unit-wrap">
-                    <input type="number" id="inp-logo-h" class="unit-input" min="6" max="120" step="0.5" value="28" />
-                    <span class="unit-suffix">in</span>
+                    <input type="number" id="inp-logo-w" class="unit-input" min="6" max="120" step="0.5" value="28" aria-label="Logo width inches" />
+                    <span class="unit-suffix">W in</span>
+                  </div>
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-logo-h" class="unit-input" min="6" max="120" step="0.5" value="28" aria-label="Logo height inches" />
+                    <span class="unit-suffix">H in</span>
                   </div>
                 </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
 
-        <!-- PANE 2: EXACT IMPERIAL DIMENSIONS (FT + IN) -->
-        <section class="insp-pane" id="ipane-dims" hidden>
-          <div id="storefront-dims-block" class="field-group">
-            <h2 class="group-title">Available Building Sign Band (Fascia)</h2>
-            <p class="field-hint">Enter exact available wall area and installation elevation above grade (AFF).</p>
+          <!-- PANE 2: EXACT IMPERIAL DIMENSIONS (FT + IN) -->
+          <section class="insp-pane" id="ipane-dims" hidden>
+            <div id="storefront-dims-block">
+              <h2 class="spec-section-head">
+                <span>Building Sign Band (Fascia)</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
 
-            <div class="dim-grid-2">
-              <div class="dim-card">
-                <span class="dim-card-lbl">Fascia Width</span>
+              <div class="spec-row">
+                <span class="spec-lbl">Fascia Width</span>
                 <div class="ft-in-pair">
                   <div class="unit-wrap">
                     <input type="number" id="inp-fascia-w-ft" class="unit-input" min="4" max="160" value="36" aria-label="Fascia width feet" />
@@ -181,8 +214,8 @@
                 </div>
               </div>
 
-              <div class="dim-card">
-                <span class="dim-card-lbl">Sign Band Height</span>
+              <div class="spec-row">
+                <span class="spec-lbl">Sign Band Height</span>
                 <div class="ft-in-pair">
                   <div class="unit-wrap">
                     <input type="number" id="inp-fascia-h-ft" class="unit-input" min="1" max="35" value="6" aria-label="Sign band height feet" />
@@ -194,157 +227,172 @@
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="dim-card">
-              <span class="dim-card-lbl">Install Height Above Grade (AFF — Sets Bucket vs. Crane)</span>
-              <div class="ft-in-pair">
-                <div class="unit-wrap">
-                  <input type="number" id="inp-aff-ft" class="unit-input" min="0" max="140" value="14" aria-label="Install height above grade feet" />
-                  <span class="unit-suffix">ft</span>
-                </div>
-                <div class="unit-wrap">
-                  <input type="number" id="inp-aff-in" class="unit-input" min="0" max="11" value="6" aria-label="Install height above grade inches" />
-                  <span class="unit-suffix">in</span>
+              <div class="spec-row">
+                <span class="spec-lbl">Install AFF Height</span>
+                <div class="ft-in-pair">
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-aff-ft" class="unit-input" min="0" max="140" value="14" aria-label="Install height above grade feet" />
+                    <span class="unit-suffix">ft</span>
+                  </div>
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-aff-in" class="unit-input" min="0" max="11" value="6" aria-label="Install height above grade inches" />
+                    <span class="unit-suffix">in</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <div id="letter-dims-block" class="field-group">
-            <h2 class="group-title">Exact Letter Heights &amp; Overall Sign Span</h2>
-            <div class="dim-grid-2">
-              <div class="dim-card">
-                <span class="dim-card-lbl">Line 1 Letter Height</span>
+            <div id="letter-dims-block">
+              <h2 class="spec-section-head">
+                <span>Letter Heights &amp; Span</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-l1-h">Line 1 Height</label>
                 <div class="unit-wrap">
                   <input type="number" id="inp-l1-h" class="unit-input" min="6" max="84" step="0.5" value="22" />
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-              <div class="dim-card">
-                <span class="dim-card-lbl">Line 2 Sub-Copy Height</span>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-l2-h">Line 2 Height</label>
                 <div class="unit-wrap">
                   <input type="number" id="inp-l2-h" class="unit-input" min="4" max="48" step="0.5" value="9.5" />
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-            </div>
 
-            <div class="dim-grid-2">
-              <div class="dim-card">
-                <span class="dim-card-lbl">Inter-Line Gap</span>
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-line-gap">Inter-Line Gap</label>
                 <div class="unit-wrap">
                   <input type="number" id="inp-line-gap" class="unit-input" min="1" max="36" step="0.5" value="4.5" />
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-              <div class="dim-card" id="width-mode-card">
-                <span class="dim-card-lbl">Overall Width Mode</span>
-                <select id="sel-width-mode" class="select-box" style="height:31px;padding:0 6px;font-size:0.74rem;">
+
+              <div class="spec-row" id="width-mode-card">
+                <label class="spec-lbl" for="sel-width-mode">Span Control</label>
+                <select id="sel-width-mode" class="select-box">
                   <option value="auto">Auto Proportional</option>
-                  <option value="locked">Lock Exact Span</option>
+                  <option value="locked">Lock Max Lease Span</option>
                 </select>
               </div>
-            </div>
 
-            <div class="dim-card" id="locked-width-card" hidden>
-              <span class="dim-card-lbl">Locked Overall Sign Width (Lease / Permit Cap)</span>
-              <div class="ft-in-pair">
-                <div class="unit-wrap">
-                  <input type="number" id="inp-lock-w-ft" class="unit-input" min="2" max="120" value="18" />
-                  <span class="unit-suffix">ft</span>
+              <div class="spec-row" id="locked-width-card" hidden>
+                <span class="spec-lbl">Max Lease Width</span>
+                <div class="ft-in-pair">
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-lock-w-ft" class="unit-input" min="2" max="120" value="18" aria-label="Locked width feet" />
+                    <span class="unit-suffix">ft</span>
+                  </div>
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-lock-w-in" class="unit-input" min="0" max="11.5" step="0.5" value="0" aria-label="Locked width inches" />
+                    <span class="unit-suffix">in</span>
+                  </div>
                 </div>
-                <div class="unit-wrap">
-                  <input type="number" id="inp-lock-w-in" class="unit-input" min="0" max="11.5" step="0.5" value="0" />
-                  <span class="unit-suffix">in</span>
+              </div>
+
+              <div class="spec-row-stack" id="fascia-offset-card">
+                <div class="spec-lbl-bar">
+                  <span class="spec-lbl">Wall Offset (or Drag on CAD)</span>
+                  <button type="button" class="btn" id="btn-center-sign" style="height:22px;padding:0 8px;font-size:0.66rem;">Center</button>
+                </div>
+                <div class="ft-in-pair">
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-offset-x" class="unit-input" min="-600" max="600" step="1" value="0" aria-label="Horizontal offset inches" />
+                    <span class="unit-suffix">X in</span>
+                  </div>
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-offset-y" class="unit-input" min="-200" max="200" step="0.5" value="0" aria-label="Vertical offset inches" />
+                    <span class="unit-suffix">Y in</span>
+                  </div>
                 </div>
               </div>
             </div>
 
-            <div class="dim-card" id="fascia-offset-card">
-              <div class="dim-card-lbl">
-                <span>Position Offset on Fascia (or Drag Sign on Drawing)</span>
-                <button type="button" class="btn btn-sm" id="btn-center-sign" style="height:20px;padding:0 6px;">Center</button>
-              </div>
-              <div class="ft-in-pair">
-                <div class="unit-wrap">
-                  <input type="number" id="inp-offset-x" class="unit-input" min="-600" max="600" step="1" value="0" aria-label="Horizontal offset inches" />
-                  <span class="unit-suffix">X in</span>
-                </div>
-                <div class="unit-wrap">
-                  <input type="number" id="inp-offset-y" class="unit-input" min="-200" max="200" step="0.5" value="0" aria-label="Vertical offset inches" />
-                  <span class="unit-suffix">Y in</span>
-                </div>
-              </div>
-            </div>
-          </div>
+            <!-- Monument Dimensions -->
+            <div id="monument-dims-block" hidden>
+              <h2 class="spec-section-head">
+                <span>Monument Structure</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
 
-          <!-- Monument Dimensions (visible when Monument selected) -->
-          <div id="monument-dims-block" class="field-group" hidden>
-            <h2 class="group-title">Ground Monument Exact Dimensions</h2>
-            <div class="dim-grid-2">
-              <div class="dim-card">
-                <span class="dim-card-lbl">Overall Width (in)</span>
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-mon-w">Overall Width</label>
                 <div class="unit-wrap">
                   <input type="number" id="inp-mon-w" class="unit-input" min="36" max="240" value="96" />
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-              <div class="dim-card">
-                <span class="dim-card-lbl">Overall Height (in)</span>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-mon-h">Overall Height</label>
                 <div class="unit-wrap">
                   <input type="number" id="inp-mon-h" class="unit-input" min="36" max="240" value="72" />
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-              <div class="dim-card">
-                <span class="dim-card-lbl">Masonry Base Height</span>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-mon-base">Masonry Base H</label>
                 <div class="unit-wrap">
                   <input type="number" id="inp-mon-base" class="unit-input" min="12" max="96" value="24" />
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-              <div class="dim-card">
-                <span class="dim-card-lbl">Sign Faces</span>
-                <select id="sel-mon-faces" class="select-box" style="height:31px;padding:0 6px;">
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-mon-faces">Sign Faces</label>
+                <select id="sel-mon-faces" class="select-box">
                   <option value="double">Double-Sided</option>
                   <option value="single">Single-Sided</option>
                 </select>
               </div>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="inp-mon-addr">Address Plaque</label>
+                <input type="text" id="inp-mon-addr" class="input-text" value="10720 N. STEMMONS FWY" />
+              </div>
             </div>
-            <div class="field-group">
-              <label class="group-title" for="inp-mon-addr">Masonry Base Street Number Plaque</label>
-              <input type="text" id="inp-mon-addr" class="input-text" value="10720 N. STEMMONS FWY" />
+
+            <h2 class="spec-section-head">
+              <span>USSC Traffic Readability</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-speed">Roadway Speed</label>
+              <select id="sel-speed" class="select-box">
+                <option value="25">25 mph — Local / Plaza</option>
+                <option value="35" selected>35 mph — Arterial</option>
+                <option value="45">45 mph — Parkway</option>
+                <option value="55">55+ mph — Highway</option>
+              </select>
             </div>
-          </div>
+          </section>
 
-          <div class="field-group">
-            <label class="group-title" for="sel-speed">Approaching Traffic Speed (MUTCD / USSC Check)</label>
-            <select id="sel-speed" class="select-box">
-              <option value="25">25 mph — Shopping Center / Local Street</option>
-              <option value="35" selected>35 mph — Commercial Arterial</option>
-              <option value="45">45 mph — Divided Parkway</option>
-              <option value="55">55+ mph — Highway / Freeway Frontage</option>
-            </select>
-          </div>
-        </section>
+          <!-- PANE 3: MOUNTING, RACEWAY, RETURN DEPTH & SUBSTRATE -->
+          <section class="insp-pane" id="ipane-wall" hidden>
+            <h2 class="spec-section-head">
+              <span>Mounting &amp; Metal Fabrication</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
 
-        <!-- PANE 3: MOUNTING, RACEWAY, RETURN DEPTH & SUBSTRATE -->
-        <section class="insp-pane" id="ipane-wall" hidden>
-          <div class="field-group">
-            <label class="group-title" for="sel-mounting">Wall Mounting Method</label>
-            <select id="sel-mounting" class="select-box">
-              <option value="raceway" selected>Aluminum Raceway Wireway Box</option>
-              <option value="flush">Flush / Direct Stud Mount (Remote Power)</option>
-              <option value="backer">ACM / Aluminum Backer Panel</option>
-              <option value="raceway_backer">Raceway Mounted on Backer Panel</option>
-            </select>
-          </div>
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-mounting">Mounting Method</label>
+              <select id="sel-mounting" class="select-box">
+                <option value="raceway" selected>Aluminum Raceway Box</option>
+                <option value="flush">Flush Direct Stud (Remote)</option>
+                <option value="backer">ACM / Alum Backer Pan</option>
+                <option value="raceway_backer">Raceway on Backer Pan</option>
+              </select>
+            </div>
 
-          <div class="dim-grid-2">
-            <div class="dim-card">
-              <span class="dim-card-lbl">Return / Plate Depth</span>
-              <select id="sel-return-depth" class="select-box" style="height:31px;padding:0 6px;">
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-return-depth">Return / Plate</label>
+              <select id="sel-return-depth" class="select-box">
                 <option value="0.5">0.5&quot; Cut Acrylic / Alum</option>
                 <option value="1">1.0&quot; Dimensional Plate</option>
                 <option value="2">2.0&quot; Formed Dimensional</option>
@@ -355,105 +403,113 @@
                 <option value="8">8.0&quot; Cabinet Depth</option>
               </select>
             </div>
-            <div class="dim-card">
-              <span class="dim-card-lbl">Trim Cap &amp; Coil</span>
-              <select id="sel-trim-size" class="select-box" style="height:31px;padding:0 6px;">
+
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-trim-size">Trim Cap &amp; Coil</label>
+              <select id="sel-trim-size" class="select-box">
                 <option value="1" selected>1&quot; Trim · .040 Alum</option>
                 <option value="0.75">3/4&quot; Trim · .040 Alum</option>
                 <option value="1.0_050">1&quot; Trim · .050 Heavy</option>
               </select>
             </div>
-          </div>
 
-          <div id="raceway-dims-row" class="dim-grid-2">
-            <div class="dim-card">
-              <span class="dim-card-lbl">Raceway Height</span>
-              <div class="unit-wrap">
-                <input type="number" id="inp-rw-h" class="unit-input" min="4" max="14" step="0.5" value="7" />
-                <span class="unit-suffix">in</span>
+            <div id="raceway-dims-row">
+              <div class="spec-row">
+                <span class="spec-lbl">Raceway (H × D)</span>
+                <div class="ft-in-pair">
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-rw-h" class="unit-input" min="4" max="14" step="0.5" value="7" aria-label="Raceway height inches" />
+                    <span class="unit-suffix">H in</span>
+                  </div>
+                  <div class="unit-wrap">
+                    <input type="number" id="inp-rw-d" class="unit-input" min="3" max="10" step="0.5" value="5" aria-label="Raceway depth inches" />
+                    <span class="unit-suffix">D in</span>
+                  </div>
+                </div>
               </div>
             </div>
-            <div class="dim-card">
-              <span class="dim-card-lbl">Raceway Depth</span>
-              <div class="unit-wrap">
-                <input type="number" id="inp-rw-d" class="unit-input" min="3" max="10" step="0.5" value="5" />
-                <span class="unit-suffix">in</span>
-              </div>
-            </div>
-          </div>
 
-          <div class="dim-grid-2">
-            <div class="dim-card">
-              <span class="dim-card-lbl">Standoff Spacer</span>
-              <select id="sel-standoff" class="select-box" style="height:31px;padding:0 6px;">
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-standoff">Standoff Spacer</label>
+              <select id="sel-standoff" class="select-box">
                 <option value="0" selected>0&quot; Flush to Surface</option>
                 <option value="1">1.0&quot; Drainage Spacer</option>
                 <option value="1.5">1.5&quot; Halo Standoff</option>
                 <option value="2">2.0&quot; Wide Halo Gap</option>
               </select>
             </div>
-            <div class="dim-card">
-              <span class="dim-card-lbl">Backer Margin</span>
+
+            <div class="spec-row">
+              <label class="spec-lbl" for="inp-backer-pad">Backer Margin</label>
               <div class="unit-wrap">
                 <input type="number" id="inp-backer-pad" class="unit-input" min="2" max="24" step="0.5" value="6" />
                 <span class="unit-suffix">in</span>
               </div>
             </div>
-          </div>
 
-          <div class="field-group">
-            <label class="group-title" for="sel-substrate">Building Wall Substrate (Sets Anchor Spec)</label>
-            <select id="sel-substrate" class="select-box">
-              <option value="brick">Brick / CMU Masonry</option>
-              <option value="eifs">EIFS / Synthetic Stucco (Foam Insulated)</option>
-              <option value="tiltwall">Tilt-Wall Precast Concrete</option>
-              <option value="metal">Corrugated / Ribbed Metal Building Panel</option>
-              <option value="wood">Wood Framing / Hardie Siding</option>
-              <option value="drywall">Interior Drywall / Lobby Partition</option>
-            </select>
-          </div>
+            <h2 class="spec-section-head">
+              <span>Wall Substrate &amp; Site Access</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
 
-          <div class="field-group">
-            <label class="group-title" for="sel-rear-access">Rear Wall Electrical &amp; Fastener Access</label>
-            <select id="sel-rear-access" class="select-box">
-              <option value="accessible">Accessible Attic / Drop Ceiling Behind Fascia</option>
-              <option value="sealed">Sealed Parapet / No Rear Wall Access</option>
-            </select>
-          </div>
-
-          <div class="field-group">
-            <label class="group-title" for="sel-obstruction">Truck / Crane Ground Access Below Sign</label>
-            <select id="sel-obstruction" class="select-box">
-              <option value="clear">Clear Paved Parking / Curbside Access</option>
-              <option value="setback_obstruction">Deep Awning, Canopy, or Landscaped Slope</option>
-            </select>
-          </div>
-        </section>
-
-        <!-- PANE 4: INDUSTRY COLORS & UL 48 ELECTRICAL -->
-        <section class="insp-pane" id="ipane-elec" hidden>
-          <div class="field-group">
-            <h2 class="group-title">Acrylic Face Pigment (Plaskolite Codes)</h2>
-            <div class="swatch-row" id="face-swatches"></div>
-            <div style="display:flex;gap:6px;align-items:center;margin-top:3px;">
-              <input type="color" id="inp-face-custom" value="#F8FAFC" style="width:34px;height:30px;padding:1px;border-radius:5px;border:1px solid var(--border);" />
-              <input type="text" id="inp-pms-note" class="input-text" placeholder="Optional PMS / Vinyl spec (e.g. 3M 3630-33 Red)" />
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-substrate">Wall Substrate</label>
+              <select id="sel-substrate" class="select-box">
+                <option value="brick">Brick / CMU Masonry</option>
+                <option value="eifs">EIFS / Foam Stucco</option>
+                <option value="tiltwall">Tilt-Wall Concrete</option>
+                <option value="metal">Ribbed Metal Panel</option>
+                <option value="wood">Wood / Hardie Siding</option>
+                <option value="drywall">Interior Drywall</option>
+              </select>
             </div>
-          </div>
 
-          <div class="dim-grid-2">
-            <div class="field-group">
-              <label class="group-title" for="sel-return-col">Aluminum Return Color</label>
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-rear-access">Rear Wall Access</label>
+              <select id="sel-rear-access" class="select-box">
+                <option value="accessible">Accessible Attic / Drop Ceiling</option>
+                <option value="sealed">Sealed Parapet / No Rear Access</option>
+              </select>
+            </div>
+
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-obstruction">Truck Ground</label>
+              <select id="sel-obstruction" class="select-box">
+                <option value="clear">Clear Curbside / Parking</option>
+                <option value="setback_obstruction">Deep Canopy / Slope Setback</option>
+              </select>
+            </div>
+          </section>
+
+          <!-- PANE 4: INDUSTRY COLORS & UL 48 ELECTRICAL -->
+          <section class="insp-pane" id="ipane-elec" hidden>
+            <h2 class="spec-section-head">
+              <span>Plaskolite Acrylic &amp; Coil Finishes</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
+
+            <div class="spec-row-stack">
+              <span class="spec-lbl">Acrylic / Front Face Pigment</span>
+              <div class="swatch-row" id="face-swatches"></div>
+              <div style="display:flex;gap:6px;align-items:center;">
+                <input type="color" id="inp-face-custom" class="color-picker-cell" value="#F8FAFC" aria-label="Custom face color" />
+                <input type="text" id="inp-pms-note" class="input-text" placeholder="PMS / 3M Vinyl code (optional)" />
+              </div>
+            </div>
+
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-return-col">Return Coil</label>
               <select id="sel-return-col" class="select-box">
-                <option value="#181B20" selected>Satin Black</option>
-                <option value="#3B2F28">Dark Bronze</option>
-                <option value="#F1F5F9">Gloss White</option>
-                <option value="#94A3B8">Brushed Aluminum</option>
+                <option value="#181B20" selected>Satin Anodized Black</option>
+                <option value="#3B2F28">Dark Duranodic Bronze</option>
+                <option value="#F1F5F9">Gloss White Coil</option>
+                <option value="#94A3B8">Brushed Clear Aluminum</option>
                 <option value="MATCH">Match Face Color</option>
               </select>
             </div>
-            <div class="field-group">
-              <label class="group-title" for="sel-trim-col">Trim Cap Color</label>
+
+            <div class="spec-row">
+              <label class="spec-lbl" for="sel-trim-col">Trim Cap</label>
               <select id="sel-trim-col" class="select-box">
                 <option value="#181B20" selected>Black Trim Cap</option>
                 <option value="#F1F5F9">White Trim Cap</option>
@@ -462,260 +518,286 @@
                 <option value="MATCH">Match Face Color</option>
               </select>
             </div>
-          </div>
 
-          <div class="dim-grid-2">
-            <div class="field-group">
-              <label class="group-title" for="inp-wall-col">Building Fascia Color</label>
-              <input type="color" id="inp-wall-col" value="#ACA495" style="width:100%;height:32px;border:1px solid var(--border);border-radius:6px;" />
+            <div class="spec-row">
+              <label class="spec-lbl" for="inp-wall-col">Fascia Surface</label>
+              <input type="color" id="inp-wall-col" class="color-picker-cell" style="width:100%;" value="#ACA495" />
             </div>
-            <div class="field-group">
-              <div class="group-title">
-                <label for="inp-backer-col">Backer / Raceway</label>
-                <label style="font-size:0.68rem;font-weight:500;">
+
+            <div class="spec-row">
+              <div class="spec-lbl">
+                <div>Backer / Raceway</div>
+                <label class="spec-check-lbl" style="margin-top:2px;">
                   <input type="checkbox" id="chk-rw-match" checked /> Match Wall
                 </label>
               </div>
-              <input type="color" id="inp-backer-col" value="#1E293B" style="width:100%;height:32px;border:1px solid var(--border);border-radius:6px;" />
+              <input type="color" id="inp-backer-col" class="color-picker-cell" style="width:100%;" value="#1E293B" />
             </div>
-          </div>
 
-          <div id="ul-electrical-block" class="field-group">
-            <h2 class="group-title">UL 48 &amp; NEC Article 600 Electrical Spec</h2>
-            <div class="dim-grid-2">
-              <div class="field-group">
-                <label class="dim-card-lbl" for="sel-kelvin">LED Color Temp</label>
+            <div id="ul-electrical-block">
+              <h2 class="spec-section-head">
+                <span>UL 48 &amp; NEC Art. 600 Circuit</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-kelvin">LED Kelvin</label>
                 <select id="sel-kelvin" class="select-box">
                   <option value="6500K" selected>6500K Daylight White</option>
                   <option value="5000K">5000K Pure White</option>
                   <option value="4000K">4000K Neutral White</option>
-                  <option value="3000K">3000K Warm Architectural</option>
-                  <option value="RED">Red 625nm Dedicated LED</option>
+                  <option value="3000K">3000K Warm White</option>
+                  <option value="RED">Red 625nm Dedicated</option>
                 </select>
               </div>
-              <div class="field-group">
-                <label class="dim-card-lbl" for="sel-voltage">Primary Circuit</label>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-voltage">Primary Supply</label>
                 <select id="sel-voltage" class="select-box">
-                  <option value="120" selected>120V AC Dedicated</option>
-                  <option value="277">277V Commercial</option>
+                  <option value="120" selected>120V AC Dedicated 20A</option>
+                  <option value="277">277V Commercial Lighting</option>
+                </select>
+              </div>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-power-status">J-Box Status</label>
+                <select id="sel-power-status" class="select-box">
+                  <option value="Existing J-Box & dedicated circuit ready at sign wall">Existing J-Box ready at wall</option>
+                  <option value="Power nearby inside building (needs wall penetration)">Power nearby (needs penetration)</option>
+                  <option value="No electrical circuit at sign location (quote electrical run)">No circuit (quote electrical run)</option>
                 </select>
               </div>
             </div>
+          </section>
 
-            <div class="field-group">
-              <label class="dim-card-lbl" for="sel-power-status">Existing Electrical J-Box Status</label>
-              <select id="sel-power-status" class="select-box">
-                <option value="Existing J-Box & dedicated circuit ready at sign wall">Existing J-Box &amp; circuit ready at sign wall</option>
-                <option value="Power nearby inside building (needs wall penetration)">Power nearby inside building (needs penetration)</option>
-                <option value="No electrical circuit at sign location (quote electrical run)">No power present (include electrical run)</option>
-              </select>
-            </div>
-          </div>
-        </section>
+          <!-- PANE 5: SITE SURVEY & SUBMIT TO ESTIMATOR -->
+          <section class="insp-pane" id="ipane-quote" hidden>
+            <h2 class="spec-section-head">
+              <span>Estimator Submittal Packet</span>
+              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+            </h2>
 
-        <!-- PANE 5: SITE SURVEY & SUBMIT TO ESTIMATOR -->
-        <section class="insp-pane" id="ipane-quote" hidden>
-          <form id="quote-intake-form" style="display:flex;flex-direction:column;gap:10px;" novalidate>
-            <h2 class="group-title">Project Site &amp; Estimator Submittal Packet</h2>
-            <p class="field-hint">Attaches your exact 2D elevation, 1:5 wall section, substrate, rigging height, and electrical load directly to the estimating team.</p>
-
-            <div class="dim-grid-2">
-              <div>
-                <label class="dim-card-lbl" for="q-name">Contact Name *</label>
+            <form id="quote-intake-form" novalidate>
+              <div class="spec-row">
+                <label class="spec-lbl" for="q-name">Contact Name *</label>
                 <input type="text" id="q-name" class="input-text" required placeholder="Jordan Miller" />
               </div>
-              <div>
-                <label class="dim-card-lbl" for="q-company">Business / Property</label>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="q-company">Business Name</label>
                 <input type="text" id="q-company" class="input-text" placeholder="Apex Medical" />
               </div>
-            </div>
 
-            <div class="dim-grid-2">
-              <div>
-                <label class="dim-card-lbl" for="q-email">Work Email *</label>
+              <div class="spec-row">
+                <label class="spec-lbl" for="q-email">Work Email *</label>
                 <input type="email" id="q-email" class="input-text" required placeholder="name@company.com" />
               </div>
-              <div>
-                <label class="dim-card-lbl" for="q-phone">Phone *</label>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="q-phone">Phone *</label>
                 <input type="tel" id="q-phone" class="input-text" required placeholder="(214) 555-0140" />
               </div>
-            </div>
 
-            <div>
-              <label class="dim-card-lbl" for="q-addr">Installation Street Address &amp; City/ZIP *</label>
-              <input type="text" id="q-addr" class="input-text" required placeholder="e.g. 10720 N. Stemmons Fwy, Dallas, TX 75220" />
-            </div>
+              <div class="spec-row-stack">
+                <label class="spec-lbl" for="q-addr">Installation Street Address &amp; ZIP *</label>
+                <input type="text" id="q-addr" class="input-text" required placeholder="10720 N. Stemmons Fwy, Dallas, TX 75220" />
+              </div>
 
-            <div>
-              <label class="dim-card-lbl" for="q-criteria">Landlord Sign Criteria / Municipal Permit Status</label>
-              <select id="q-criteria" class="select-box">
-                <option value="Need full municipal sign permit & engineering submittal">Need full city sign permit &amp; engineering submittal</option>
-                <option value="Have landlord sign criteria PDF ready to share">Have landlord sign criteria PDF ready to share</option>
-                <option value="Fabrication only / permit already approved">Fabrication only / permit already approved</option>
-              </select>
-            </div>
+              <div class="spec-row-stack">
+                <label class="spec-lbl" for="q-criteria">Permit &amp; Landlord Criteria</label>
+                <select id="q-criteria" class="select-box">
+                  <option value="Need full municipal sign permit & engineering submittal">Need full city permit &amp; submittal</option>
+                  <option value="Have landlord sign criteria PDF ready to share">Have landlord sign criteria PDF</option>
+                  <option value="Fabrication only / permit already approved">Fabrication only (permit approved)</option>
+                </select>
+              </div>
 
-            <div>
-              <label class="dim-card-lbl" for="q-notes">Additional Fabrication or Timeline Notes</label>
-              <textarea id="q-notes" class="textarea-box" rows="2" placeholder="Target opening date, existing sign removal needed, etc."></textarea>
-            </div>
+              <div class="spec-row-stack">
+                <label class="spec-lbl" for="q-notes">Fabrication or Timeline Notes</label>
+                <textarea id="q-notes" class="textarea-box" rows="2" placeholder="Target opening date, existing sign removal, etc."></textarea>
+              </div>
 
-            <p id="quote-form-msg" style="margin:0;font-size:0.75rem;color:var(--err-text);" hidden></p>
+              <div class="spec-row-stack" style="gap:8px;">
+                <p id="quote-form-msg" style="margin:0;font-size:0.74rem;font-weight:600;" hidden></p>
+                <button type="submit" class="btn btn-brand" style="height:36px;width:100%;">
+                  <span>Send Complete Spec Packet</span>
+                  <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.8" /></svg>
+                </button>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                  <button type="button" class="btn" id="btn-copy-spec-text">Copy Spec Text</button>
+                  <button type="button" class="btn" id="btn-form-print-pdf">Save 11&quot;×17&quot; PDF</button>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </aside>
 
-            <button type="submit" class="btn btn-brand" style="height:38px;width:100%;font-size:0.82rem;">
-              Generate &amp; Send Complete Spec Packet
+      <!-- RIGHT CONTINUOUS SWISS CONSTRUCTION STAGE -->
+      <section class="cad-stage" id="cad-stage-root" data-grid="on" aria-label="Interactive Sign CAD Sheet">
+        <!-- SLIM 36PX INLINE GATE & CONSTRUCTION CONTROLS -->
+        <div class="stage-toolbar">
+          <div class="inline-gate-wrap" id="warnings-container" aria-live="polite">
+            <span class="gate-indicator ok">UL / LEASE PASS</span>
+            <span class="gate-detail-text">Clearances, LED stroke width, UL Class 2 loading, and mounting access compliant.</span>
+          </div>
+
+          <div class="stage-controls-cluster">
+            <button type="button" class="btn" id="btn-toggle-grid" aria-pressed="true" title="Toggle visible Swiss construction grid">
+              Grid: On
             </button>
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-              <button type="button" class="btn" id="btn-copy-spec-text">Copy Spec Sheet Text</button>
-              <button type="button" class="btn" id="btn-form-print-pdf">Save 11&quot;×17&quot; PDF</button>
+            <div class="segmented-toggle" role="group" aria-label="Lighting Preview Mode">
+              <button type="button" class="btn btn-ink-active" id="btn-day-mode" aria-pressed="true">Daylight</button>
+              <button type="button" class="btn" id="btn-night-mode" aria-pressed="false">Night LED</button>
             </div>
-          </form>
-        </section>
-      </div>
-    </aside>
-
-    <!-- RIGHT INTERACTIVE CAD & PHOTO STAGE -->
-    <section class="cad-stage" aria-label="Interactive Sign CAD Viewport">
-      <!-- Top Telemetry Bar -->
-      <div class="stage-toolbar">
-        <div class="stage-status-pills">
-          <span class="metric-chip mono" id="chip-overall-dim">SIGN: 18'-2" × 2'-9"</span>
-          <span class="metric-chip mono" id="chip-sq-ft">49.8 sq. ft.</span>
-          <span class="metric-chip mono" id="chip-rigging">42ft Bucket Truck</span>
-        </div>
-
-        <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-sm" id="btn-day-mode" aria-pressed="true">Daylight Drafting</button>
-          <button type="button" class="btn btn-sm" id="btn-night-mode" aria-pressed="false">Night UL LED Glow</button>
-        </div>
-      </div>
-
-      <!-- Engineering Guardrails / Warnings -->
-      <div id="warnings-container" class="warnings-stack" aria-live="polite"></div>
-
-      <!-- VIEW 1 & 2: DUAL CAD / FRONT ELEVATION -->
-      <div id="stage-cad-views" class="dual-cad-grid">
-        <div class="drawing-card" id="front-drawing-card">
-          <div class="drawing-card-head">
-            <span id="front-card-title">VIEW A — SCALED FRONT ARCHITECTURAL ELEVATION (DRAG SIGN TO POSITION)</span>
-            <span class="mono" id="front-scale-tag">IMP. FT / IN</span>
           </div>
-          <div class="svg-viewport" id="front-svg-holder"></div>
         </div>
 
-        <div class="drawing-card" id="side-drawing-card">
-          <div class="drawing-card-head">
-            <span id="side-card-title">VIEW B — 1:5 WALL &amp; UL 48 SECTION</span>
-            <span class="mono" id="side-scale-tag">NEC ART. 600</span>
-          </div>
-          <div class="svg-viewport side-aspect" id="side-svg-holder"></div>
-        </div>
-      </div>
-
-      <!-- VIEW 3: STOREFRONT PHOTO SCALE CALIBRATOR -->
-      <div id="stage-photo-view" class="photo-workbench" hidden>
-        <div class="photo-controls-bar">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <label class="btn btn-brand btn-sm" style="cursor:pointer;">
-              Upload Building Photo (.JPG / .PNG)
-              <input type="file" id="inp-building-photo" accept="image/*" hidden />
-            </label>
-            <button type="button" class="btn btn-sm" id="btn-load-sample-photo">Reset Sample Facade</button>
-            <label style="font-size:0.74rem;font-weight:600;display:inline-flex;align-items:center;gap:4px;margin-left:4px;">
-              <input type="checkbox" id="chk-show-ruler" checked /> Show A–B Scale Ruler
-            </label>
-          </div>
-
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-            <span style="font-size:0.73rem;font-weight:600;color:var(--ink-2);">Known A–B Distance:</span>
-            <div class="unit-wrap" style="width:66px;">
-              <input type="number" id="inp-ref-ft" class="unit-input" min="1" max="100" value="6" style="height:27px;" aria-label="Reference feet" />
-              <span class="unit-suffix">ft</span>
+        <!-- VIEW 1 & 2: FLUSH TWO-PLATE DUAL CAD / FRONT ELEVATION -->
+        <div id="stage-cad-views" class="dual-cad-grid">
+          <div class="drawing-plate" id="front-drawing-card">
+            <div class="plate-head">
+              <span id="front-card-title">VIEW A — SCALED FRONT ARCHITECTURAL ELEVATION (DRAG SIGN TO POSITION)</span>
+              <span class="plate-scale-tag" id="front-scale-tag">IMP. FT / IN</span>
             </div>
-            <div class="unit-wrap" style="width:66px;">
-              <input type="number" id="inp-ref-in" class="unit-input" min="0" max="11" value="0" style="height:27px;" aria-label="Reference inches" />
-              <span class="unit-suffix">in</span>
+            <div class="svg-viewport" id="front-svg-holder"></div>
+          </div>
+
+          <div class="drawing-plate" id="side-drawing-card">
+            <div class="plate-head">
+              <span id="side-card-title">VIEW B — 1:5 WALL &amp; UL 48 SECTION</span>
+              <span class="plate-scale-tag" id="side-scale-tag">NEC ART. 600</span>
             </div>
-            <button type="button" class="btn btn-sm" id="btn-export-photo-png">Download Photo Proof (.PNG)</button>
+            <div class="svg-viewport" id="side-svg-holder"></div>
           </div>
         </div>
 
-        <div class="photo-canvas-wrap">
-          <canvas id="photo-calibrator-canvas" width="1120" height="660"></canvas>
+        <!-- VIEW 3: STOREFRONT PHOTO SCALE CALIBRATOR -->
+        <div id="stage-photo-view" class="photo-workbench" hidden>
+          <div class="photo-controls-bar">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <label class="btn btn-brand" style="cursor:pointer;">
+                Upload Photo (.JPG / .PNG)
+                <input type="file" id="inp-building-photo" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn" id="btn-load-sample-photo">Reset Sample</button>
+              <label class="spec-check-lbl" style="margin-left:6px;">
+                <input type="checkbox" id="chk-show-ruler" checked /> Show A–B Scale Ruler
+              </label>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;">Ref A–B:</span>
+              <div class="unit-wrap" style="width:68px;height:28px;">
+                <input type="number" id="inp-ref-ft" class="unit-input" min="1" max="100" value="6" aria-label="Reference feet" />
+                <span class="unit-suffix">ft</span>
+              </div>
+              <div class="unit-wrap" style="width:68px;height:28px;">
+                <input type="number" id="inp-ref-in" class="unit-input" min="0" max="11" value="0" aria-label="Reference inches" />
+                <span class="unit-suffix">in</span>
+              </div>
+              <button type="button" class="btn" id="btn-export-photo-png">Export Proof (.PNG)</button>
+            </div>
+          </div>
+
+          <div class="photo-canvas-wrap">
+            <canvas id="photo-calibrator-canvas" width="1120" height="660"></canvas>
+          </div>
         </div>
+
+        <!-- VIEW 4: 11x17 LANDSCAPE SUBMITTAL SHEET PREVIEW -->
+        <div id="stage-submittal-view" class="submittal-workbench" hidden>
+          <div class="submittal-bar">
+            <div>
+              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.03em;">ANSI B (11&quot;×17&quot; Landscape) Pre-Submittal Sheet</strong>
+              <span style="font-size:0.73rem;color:var(--ink-muted);margin-left:8px;">Vector-ready for Illustrator, CorelDRAW, FlexiSIGN &amp; AutoCAD.</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="btn" id="btn-sub-svg">Download Vector .SVG</button>
+              <button type="button" class="btn btn-brand" id="btn-sub-pdf">Print / Save PDF</button>
+            </div>
+          </div>
+          <div class="submittal-scroll-pane">
+            <div id="submittal-sheet-holder"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ROW 3: CONTINUOUS SWISS TELEMETRY TITLE-BLOCK STRIP -->
+    <footer class="telemetry-strip" aria-label="Live Engineering Telemetry">
+      <div class="tele-cell">
+        <div class="tele-head-row">
+          <span class="tele-lbl">Sign Envelope</span>
+          <span class="tele-sub" id="t-ratio">49.9% span · 23.0% area</span>
+        </div>
+        <strong class="tele-val" id="t-area">17'-11-1/2" × 3'-0" · 53.9 SF</strong>
       </div>
 
-      <!-- VIEW 4: 11x17 LANDSCAPE SUBMITTAL SHEET PREVIEW -->
-      <div id="stage-submittal-view" class="submittal-preview-card" hidden>
-        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <div>
-            <strong style="font-size:0.88rem;">ANSI B (11&quot;×17&quot; Landscape) Pre-Permit &amp; Estimator Submittal Drawing</strong>
-            <div style="font-size:0.74rem;color:var(--ink-muted);">Ready for landlord review, estimator takeoff, or direct import into Illustrator, CorelDRAW, FlexiSIGN &amp; AutoCAD.</div>
-          </div>
-          <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-sm" id="btn-sub-svg">Download Vector .SVG</button>
-            <button type="button" class="btn btn-brand btn-sm" id="btn-sub-pdf">Print / Save as PDF</button>
-          </div>
+      <div class="tele-cell">
+        <div class="tele-head-row">
+          <span class="tele-lbl">Edge Clearances</span>
+          <span class="tele-sub" id="t-side-clear">L 9'-0" · R 9'-0"</span>
         </div>
-        <div id="submittal-sheet-holder"></div>
+        <strong class="tele-val" id="t-clearances">T 21" · B 21"</strong>
       </div>
 
-      <!-- BOTTOM 4-CARD ENGINEERING TELEMETRY -->
-      <div class="telemetry-grid">
-        <div class="tele-card">
-          <span class="tele-lbl">Sign Envelope &amp; Fascia Ratio</span>
-          <strong class="tele-val mono" id="t-area">49.8 sq. ft.</strong>
-          <span class="tele-sub" id="t-ratio">50.5% width · 21.3% fascia area</span>
+      <div class="tele-cell">
+        <div class="tele-head-row">
+          <span class="tele-lbl">UL 48 / NEC 600</span>
+          <span class="tele-sub" id="t-amps">2.06A @ 120V · 600.6 Disc.</span>
         </div>
-        <div class="tele-card">
-          <span class="tele-lbl">Edge Clearances (T / B / L / R)</span>
-          <strong class="tele-val mono" id="t-clearances">22.5" / 22.5"</strong>
-          <span class="tele-sub mono" id="t-side-clear">L 8'-11" · R 8'-11"</span>
-        </div>
-        <div class="tele-card">
-          <span class="tele-lbl">UL 48 Electrical &amp; Power Load</span>
-          <strong class="tele-val mono" id="t-elec">112W · 3× Class 2 PSU</strong>
-          <span class="tele-sub" id="t-amps">1.07A @ 120V · NEC 600.6 Disc.</span>
-        </div>
-        <div class="tele-card">
-          <span class="tele-lbl">USSC Traffic Readability &amp; Stroke</span>
-          <strong class="tele-val mono" id="t-legibility">220 ft (4.3s @ 35 mph)</strong>
-          <span class="tele-sub" id="t-stroke">Est. stroke: 3.85" (UL LED OK)</span>
-        </div>
+        <strong class="tele-val" id="t-elec">215W · 5× 60W Class 2</strong>
       </div>
-    </section>
-  </main>
+
+      <div class="tele-cell">
+        <div class="tele-head-row">
+          <span class="tele-lbl">Rigging &amp; Sight</span>
+          <span class="tele-sub" id="t-stroke">3.85" stroke (UL OK)</span>
+        </div>
+        <strong class="tele-val" id="t-legibility">42ft Bucket · 220 ft</strong>
+      </div>
+
+      <div class="tele-cell tele-cell-gate" id="tele-gate-cell">
+        <div class="tele-head-row">
+          <span class="tele-lbl">Pre-Permit Gate</span>
+          <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true" style="color:var(--crouwel);"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.8" /></svg>
+        </div>
+        <strong class="tele-val" id="t-gate-val">PASS · COMPLIANT</strong>
+      </div>
+    </footer>
+  </div>
 
   <!-- DEDICATED PRINT-ONLY 11x17 SHEET -->
   <div id="print-only-submittal" aria-hidden="true"></div>
 
-  <!-- PLUG-IN WEBSITE INTEGRATION MODAL -->
+  <!-- PLUG-IN WEBSITE INTEGRATION DIALOG -->
   <div class="modal-backdrop" id="integration-modal" hidden>
     <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="int-modal-title">
-      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
-        <h2 id="int-modal-title" style="margin:0;font-size:1rem;">Plug-and-Play Integration (Zero Changes to Your Current Website)</h2>
-        <button type="button" class="btn btn-sm" id="btn-close-integration">Close</button>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid var(--rule-ink);padding-bottom:10px;">
+        <h2 id="int-modal-title" style="margin:0;font-size:0.9rem;text-transform:uppercase;letter-spacing:0.02em;">Domain &amp; Website Integration (Zero Redesign Needed)</h2>
+        <button type="button" class="btn" id="btn-close-integration">Close</button>
       </div>
       <p style="margin:0;font-size:0.8rem;color:var(--ink-2);">
-        Keep your existing website untouched. This standalone sign engineering &amp; quote module connects to your domain in two turn-key ways:
+        Keep your existing website untouched. Connect this standalone CAD &amp; quote intake module in either of two ways:
       </p>
       <div>
-        <strong style="font-size:0.78rem;">Option A — Dedicated Subdomain Link (Recommended · 2-Minute DNS Setup)</strong>
-        <p style="margin:3px 0 6px;font-size:0.74rem;color:var(--ink-muted);">
-          Add a single <em>&ldquo;Design Sign &amp; Request Quote&rdquo;</em> button on your existing menu linking to your branded subdomain:
+        <strong style="font-size:0.76rem;text-transform:uppercase;">Option A — Branded Subdomain Link (2-Minute DNS CNAME)</strong>
+        <p style="margin:4px 0 6px;font-size:0.74rem;color:var(--ink-muted);">
+          Point a subdomain and link any existing <em>&ldquo;Request a Quote&rdquo;</em> button directly to it:
         </p>
         <div class="code-snippet" id="snippet-subdomain">https://quote.logosignshop.com</div>
       </div>
       <div>
-        <strong style="font-size:0.78rem;">Option B — 1-Line Embed Inside Any Existing WordPress Page</strong>
-        <div class="code-snippet" id="snippet-iframe">&lt;iframe src="https://quote.logosignshop.com" style="width:100%;min-height:860px;border:0;border-radius:10px;" loading="lazy"&gt;&lt;/iframe&gt;</div>
+        <strong style="font-size:0.76rem;text-transform:uppercase;">Option B — 1-Line Embed Inside Any Existing Page</strong>
+        <div class="code-snippet" id="snippet-iframe">&lt;iframe src="https://quote.logosignshop.com" style="width:100%;min-height:860px;border:0;" loading="lazy"&gt;&lt;/iframe&gt;</div>
       </div>
     </div>
   </div>
 
-  <script src="tenants.js"></script>
-  <script src="cad-engine.js"></script>
-  <script src="photo-calibrator.js"></script>
-  <script src="app.js"></script>
+  <script src="tenants.js?v=3"></script>
+  <script src="cad-engine.js?v=3"></script>
+  <script src="photo-calibrator.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
