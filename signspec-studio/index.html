@@ -238,7 +238,7 @@
                   <span class="unit-suffix">in</span>
                 </div>
               </div>
-              <div class="dim-card">
+              <div class="dim-card" id="width-mode-card">
                 <span class="dim-card-lbl">Overall Width Mode</span>
                 <select id="sel-width-mode" class="select-box" style="height:31px;padding:0 6px;font-size:0.74rem;">
                   <option value="auto">Auto Proportional</option>
@@ -261,7 +261,7 @@
               </div>
             </div>
 
-            <div class="dim-card">
+            <div class="dim-card" id="fascia-offset-card">
               <div class="dim-card-lbl">
                 <span>Position Offset on Fascia (or Drag Sign on Drawing)</span>
                 <button type="button" class="btn btn-sm" id="btn-center-sign" style="height:20px;padding:0 6px;">Center</button>
@@ -343,12 +343,15 @@
 
           <div class="dim-grid-2">
             <div class="dim-card">
-              <span class="dim-card-lbl">Return Depth</span>
+              <span class="dim-card-lbl">Return / Plate Depth</span>
               <select id="sel-return-depth" class="select-box" style="height:31px;padding:0 6px;">
-                <option value="3">3.0&quot; Shallow Return</option>
-                <option value="4">4.0&quot; Medium Return</option>
+                <option value="0.5">0.5&quot; Cut Acrylic / Alum</option>
+                <option value="1">1.0&quot; Dimensional Plate</option>
+                <option value="2">2.0&quot; Formed Dimensional</option>
+                <option value="3">3.0&quot; Shallow UL Return</option>
+                <option value="4">4.0&quot; Medium UL Return</option>
                 <option value="5" selected>5.0&quot; Standard UL Return</option>
-                <option value="6">6.0&quot; Deep Return</option>
+                <option value="6">6.0&quot; Deep UL Return</option>
                 <option value="8">8.0&quot; Cabinet Depth</option>
               </select>
             </div>
@@ -602,8 +605,8 @@
 
         <div class="drawing-card" id="side-drawing-card">
           <div class="drawing-card-head">
-            <span>VIEW B — 1:5 WALL &amp; UL 48 SECTION</span>
-            <span class="mono">NEC ART. 600</span>
+            <span id="side-card-title">VIEW B — 1:5 WALL &amp; UL 48 SECTION</span>
+            <span class="mono" id="side-scale-tag">NEC ART. 600</span>
           </div>
           <div class="svg-viewport side-aspect" id="side-svg-holder"></div>
         </div>

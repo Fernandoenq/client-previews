@@ -399,6 +399,7 @@
     const mx = (x1 + x2) / 2;
     const my = (y1 + y2) / 2;
     const tick = 4.5;
+    const pillW = Math.max(46, Math.round(String(label || '').length * 6.1 + 14));
 
     if (isVert) {
       return `
@@ -406,7 +407,7 @@
           <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />
           <line x1="${x1 - tick}" y1="${y1 + tick}" x2="${x1 + tick}" y2="${y1 - tick}" stroke-width="1.3"/>
           <line x1="${x2 - tick}" y1="${y2 + tick}" x2="${x2 + tick}" y2="${y2 - tick}" stroke-width="1.3"/>
-          <rect x="${mx - 28}" y="${my - 8}" width="56" height="16" rx="3" fill="#0F172A" stroke="${color}" stroke-width="0.7"/>
+          <rect x="${mx - pillW / 2}" y="${my - 8}" width="${pillW}" height="16" rx="3" fill="#0F172A" stroke="${color}" stroke-width="0.7"/>
           <text x="${mx}" y="${my + 3.5}" text-anchor="middle" fill="#F8FAFC" stroke="none" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">${escXml(
             label
           )}</text>
@@ -419,11 +420,40 @@
         <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" />
         <line x1="${x1 - tick}" y1="${y1 + tick}" x2="${x1 + tick}" y2="${y1 - tick}" stroke-width="1.3"/>
         <line x1="${x2 - tick}" y1="${y2 + tick}" x2="${x2 + tick}" y2="${y2 - tick}" stroke-width="1.3"/>
-        <rect x="${mx - 34}" y="${ly - 8}" width="68" height="16" rx="3" fill="#0F172A" stroke="${color}" stroke-width="0.7"/>
+        <rect x="${mx - pillW / 2}" y="${ly - 8}" width="${pillW}" height="16" rx="3" fill="#0F172A" stroke="${color}" stroke-width="0.7"/>
         <text x="${mx}" y="${ly + 3.5}" text-anchor="middle" fill="#F8FAFC" stroke="none" font-family="ui-monospace, Consolas, monospace" font-size="9.5" font-weight="600">${escXml(
           label
         )}</text>
       </g>`;
+  }
+
+  function buildFittedSvgText(params) {
+    const text = String(params.text || '');
+    if (!text) return '';
+    const trackMult =
+      params.tracking === 'wide' ? 1.2 : params.tracking === 'tight' ? 0.96 : 1.08;
+    const estW = text.length * params.fontSize * (params.widthFactor || 0.68) * trackMult;
+    const safeMaxW = Math.max(16, params.maxWidth || 9999);
+    const clampAttr =
+      estW > safeMaxW * 0.97
+        ? `textLength="${(safeMaxW * 0.96).toFixed(1)}" lengthAdjust="spacingAndGlyphs"`
+        : '';
+
+    return `<text
+      x="${params.x}"
+      y="${params.y}"
+      text-anchor="middle"
+      font-family="${params.fontFamily}"
+      font-weight="${params.fontWeight}"
+      font-size="${params.fontSize}"
+      letter-spacing="${params.letterSpacing || '0.03em'}"
+      paint-order="stroke fill"
+      stroke-linejoin="round"
+      fill="${escXml(params.fill)}"
+      ${params.strokeW > 0 ? `stroke="${escXml(params.stroke)}" stroke-width="${params.strokeW}"` : ''}
+      ${clampAttr}
+      ${params.filterAttr || ''}
+    >${escXml(text)}</text>`;
   }
 
   /**
@@ -441,6 +471,8 @@
     const dimCol = isNight ? '#93C5FD' : '#1E3A8A';
     const clearCol = isNight ? '#6EE7B7' : '#047857';
     const glowHex = eng.kelvinSpec.glowHex;
+    const letterSpacingEm =
+      cfg.tracking === 'tight' ? '-0.02em' : cfg.tracking === 'wide' ? '0.12em' : '0.04em';
 
     const defs = `
       <defs>
@@ -475,13 +507,125 @@
       const mx0 = (w - monW) / 2;
       const baseY = gradeY - baseH;
       const cabY = baseY - cabH;
+      const cabX = mx0 + 6;
+      const cabW = Math.max(48, monW - 12);
 
-      const l1Px = Math.min(cabH * 0.46, Math.max(14, eng.l1H * pxPerIn * 0.85));
-      const l2Px = eng.line2Text ? Math.min(cabH * 0.22, Math.max(10, eng.l2H * pxPerIn * 0.85)) : 0;
+      // Proportional auto-fit of Logo + Line 1 + Line 2 strictly inside Monument Cabinet
+      const padX = Math.max(12, cabW * 0.065);
+      const padY = Math.max(10, cabH * 0.13);
+      const availW = Math.max(24, cabW - padX * 2);
+      const availH = Math.max(18, cabH - padY * 2);
+
+      const trackMult = cfg.tracking === 'wide' ? 1.2 : cfg.tracking === 'tight' ? 0.96 : 1.08;
+      const rawL1 = eng.l1H * pxPerIn * 0.85;
+      const rawL2 = eng.line2Text ? eng.l2H * pxPerIn * 0.85 : 0;
+      const rawGap = eng.line2Text ? Math.max(3, eng.lineGap * pxPerIn * 0.72) : 0;
+
+      const rawL1W = eng.line1Text.length * rawL1 * eng.fontMeta.widthFactor * trackMult;
+      const rawL2W = eng.line2Text
+        ? eng.line2Text.length * rawL2 * eng.fontMeta.widthFactor * trackMult
+        : 0;
+      const rawTextW = Math.max(rawL1W, rawL2W);
+      const rawTextH = rawL1 + (eng.line2Text ? rawGap + rawL2 : 0);
+
+      const hasLogo = cfg.logoMode !== 'none';
+      const rawLogoW = hasLogo ? (Number(cfg.logoWidthIn) || 24) * pxPerIn * 0.82 : 0;
+      const rawLogoH = hasLogo ? (Number(cfg.logoHeightIn) || 24) * pxPerIn * 0.82 : 0;
+      const rawLogoGap = hasLogo ? 6 * pxPerIn : 0;
+
+      let groupW = rawTextW;
+      let groupH = rawTextH;
+      if (cfg.logoMode === 'left') {
+        groupW = rawLogoW + rawLogoGap + rawTextW;
+        groupH = Math.max(rawLogoH, rawTextH);
+      } else if (cfg.logoMode === 'above') {
+        groupW = Math.max(rawLogoW, rawTextW);
+        groupH = rawLogoH + rawLogoGap + rawTextH;
+      }
+
+      const fitScale = Math.min(1, availW / Math.max(1, groupW), availH / Math.max(1, groupH));
+      const l1Px = Math.max(8, rawL1 * fitScale);
+      const l2Px = eng.line2Text ? Math.max(6.5, rawL2 * fitScale) : 0;
+      const gapPx = rawGap * fitScale;
+      const mLogoW = rawLogoW * fitScale;
+      const mLogoH = rawLogoH * fitScale;
+      const mLogoGap = rawLogoGap * fitScale;
+
+      const monFilter = isNight ? `filter="url(#${pfx}-face-glow)"` : '';
+      const monOutline = cfg.trimColor === 'MATCH' ? 'none' : eng.trimColorHex;
+      const monStrokeW = cfg.trimColor === 'MATCH' ? 0 : 1.1;
+
+      let monInnerSvg = '';
+      const cabCenterY = cabY + cabH / 2;
+      const totalTextH = l1Px + (eng.line2Text ? gapPx + l2Px : 0);
+      let textCx = cabX + cabW / 2;
+      let textTopY = cabCenterY - totalTextH / 2;
+      let maxTextSpanW = availW;
+
+      if (cfg.logoMode === 'left') {
+        const fittedTextW = Math.min(availW - mLogoW - mLogoGap, rawTextW * fitScale);
+        const totalRowW = mLogoW + mLogoGap + fittedTextW;
+        const startX = cabX + (cabW - totalRowW) / 2;
+        const ly = cabCenterY - mLogoH / 2;
+        monInnerSvg += renderLogoElementSvg(cfg, startX, ly, mLogoW, mLogoH, monFilter);
+        maxTextSpanW = Math.max(20, availW - mLogoW - mLogoGap);
+        textCx = startX + mLogoW + mLogoGap + fittedTextW / 2;
+      } else if (cfg.logoMode === 'above') {
+        const totalColH = mLogoH + mLogoGap + totalTextH;
+        const startY = cabCenterY - totalColH / 2;
+        const lx = cabX + (cabW - mLogoW) / 2;
+        monInnerSvg += renderLogoElementSvg(cfg, lx, startY, mLogoW, mLogoH, monFilter);
+        textTopY = startY + mLogoH + mLogoGap;
+      }
+
+      monInnerSvg += buildFittedSvgText({
+        text: eng.line1Text,
+        x: textCx,
+        y: textTopY + l1Px * 0.84,
+        fontSize: l1Px,
+        maxWidth: maxTextSpanW,
+        fontFamily: eng.fontMeta.family,
+        fontWeight: eng.fontMeta.weight,
+        letterSpacing: letterSpacingEm,
+        fill: cfg.faceColor,
+        stroke: monOutline,
+        strokeW: monStrokeW,
+        filterAttr: monFilter,
+        widthFactor: eng.fontMeta.widthFactor,
+        tracking: cfg.tracking
+      });
+
+      if (eng.line2Text) {
+        monInnerSvg += buildFittedSvgText({
+          text: eng.line2Text,
+          x: textCx,
+          y: textTopY + l1Px + gapPx + l2Px * 0.84,
+          fontSize: l2Px,
+          maxWidth: maxTextSpanW,
+          fontFamily: eng.fontMeta.family,
+          fontWeight: '700',
+          letterSpacing: letterSpacingEm,
+          fill: cfg.faceColor,
+          stroke: monOutline,
+          strokeW: monStrokeW > 0 ? 0.8 : 0,
+          filterAttr: monFilter,
+          widthFactor: eng.fontMeta.widthFactor,
+          tracking: cfg.tracking
+        });
+      }
+
+      const addrStr = (cfg.monAddress || '10720 N. STEMMONS FWY').trim();
+      const addrFontPx = Math.min(12.5, Math.max(8, baseH * 0.26));
 
       return `
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%">
           ${defs}
+          <clipPath id="${pfx}-mon-clip">
+            <rect x="${cabX + 3}" y="${cabY + 3}" width="${Math.max(10, cabW - 6)}" height="${Math.max(
+              10,
+              cabH - 6
+            )}" rx="2"/>
+          </clipPath>
           <rect width="${w}" height="${h}" fill="${canvasBg}"/>
           <rect width="${w}" height="${h}" fill="url(#${pfx}-grid)"/>
 
@@ -496,36 +640,35 @@
           <rect x="${mx0}" y="${baseY}" width="${monW}" height="${baseH}" fill="${escXml(
             cfg.wallColor
           )}" stroke="#334155" stroke-width="2"/>
-          <text x="${w / 2}" y="${baseY + baseH * 0.6}" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="12" letter-spacing="0.12em" fill="#F8FAFC">${escXml(
-            cfg.monAddress || '10720 N. STEMMONS FWY'
-          )}</text>
+          ${buildFittedSvgText({
+            text: addrStr,
+            x: w / 2,
+            y: baseY + baseH * 0.6,
+            fontSize: addrFontPx,
+            maxWidth: monW * 0.86,
+            fontFamily: 'ui-monospace, Consolas, monospace',
+            fontWeight: '700',
+            letterSpacing: '0.1em',
+            fill: '#F8FAFC',
+            stroke: '#0F172A',
+            strokeW: 1.4,
+            widthFactor: 0.64,
+            tracking: 'wide'
+          })}
 
           <!-- Fabricated Aluminum Monument Cabinet -->
-          <rect x="${mx0 + 8}" y="${cabY}" width="${monW - 16}" height="${cabH}" rx="2" fill="${escXml(
+          <rect x="${cabX}" y="${cabY}" width="${cabW}" height="${cabH}" rx="2" fill="${escXml(
             cfg.backerColor
           )}" stroke="${escXml(eng.trimColorHex)}" stroke-width="2.4"/>
 
-          <!-- Copy inside Monument -->
-          <text x="${w / 2}" y="${
-            cabY + (eng.line2Text ? cabH * 0.48 : cabH * 0.6)
-          }" text-anchor="middle" font-family="${eng.fontMeta.family}" font-weight="${
-            eng.fontMeta.weight
-          }" font-size="${l1Px}" fill="${escXml(cfg.faceColor)}" ${
-            isNight ? `filter="url(#${pfx}-face-glow)"` : ''
-          }>${escXml(eng.line1Text)}</text>
-          ${
-            eng.line2Text
-              ? `<text x="${w / 2}" y="${
-                  cabY + cabH * 0.78
-                }" text-anchor="middle" font-family="${eng.fontMeta.family}" font-weight="700" font-size="${l2Px}" fill="${escXml(
-                  cfg.faceColor
-                )}" ${isNight ? `filter="url(#${pfx}-face-glow)"` : ''}>${escXml(eng.line2Text)}</text>`
-              : ''
-          }
+          <!-- Clipped & Auto-Fitted Monument Graphics -->
+          <g clip-path="url(#${pfx}-mon-clip)">
+            ${monInnerSvg}
+          </g>
 
           ${buildDimLineSvg(mx0, cabY - 22, mx0 + monW, cabY - 22, formatFtIn(eng.overallWidthIn), dimCol)}
-          ${buildDimLineSvg(mx0 + monW + 34, cabY, mx0 + monW + 34, gradeY, formatFtIn(eng.overallHeightIn), dimCol)}
-          ${buildDimLineSvg(mx0 - 34, baseY, mx0 - 34, gradeY, `BASE ${formatFtIn(baseHIn)}`, clearCol)}
+          ${buildDimLineSvg(mx0 + monW + 36, cabY, mx0 + monW + 36, gradeY, formatFtIn(eng.overallHeightIn), dimCol)}
+          ${buildDimLineSvg(mx0 - 36, baseY, mx0 - 36, gradeY, `BASE ${formatFtIn(baseHIn)}`, clearCol)}
         </svg>
       `;
     }
@@ -552,15 +695,17 @@
     const sx0 = signCx - signPxW / 2;
     const sy0 = signCy - signPxH / 2;
 
-    const l1Px = Math.max(11, eng.l1H * pxPerIn * 0.88);
-    const l2Px = eng.line2Text ? Math.max(8, eng.l2H * pxPerIn * 0.88) : 0;
-    const gapPx = eng.line2Text ? Math.max(3, eng.lineGap * pxPerIn) : 0;
+    const hScale = Math.min(1, eng.horizontalScaleRatio || 1);
+    const l1Px = Math.max(9, eng.l1H * pxPerIn * 0.88 * Math.max(0.65, hScale));
+    const l2Px = eng.line2Text ? Math.max(7, eng.l2H * pxPerIn * 0.88 * Math.max(0.65, hScale)) : 0;
+    const gapPx = eng.line2Text ? Math.max(2.5, eng.lineGap * pxPerIn) : 0;
 
     // Halo vs Front-Lit vs Dual visual styling
     let letterFill = cfg.faceColor;
     let letterFilter = isNight ? '' : `filter="url(#${pfx}-day-depth)"`;
     if (cfg.system === 'halo') {
-      letterFill = isNight ? '#111827' : eng.returnColorHex;
+      // In daylight, painted front aluminum face shows faceColor; at night, opaque silhouette + bright rear LED halo corona
+      letterFill = isNight ? '#111827' : cfg.faceColor;
       if (isNight) letterFilter = `filter="url(#${pfx}-halo-glow)"`;
     } else if (cfg.system === 'dual') {
       letterFill = cfg.faceColor;
@@ -569,7 +714,11 @@
       letterFilter = `filter="url(#${pfx}-face-glow)"`;
     }
     const letterOutlineHex =
-      cfg.trimColor === 'MATCH' && !isNight ? eng.returnColorHex : eng.trimColorHex;
+      cfg.system === 'halo' && isNight
+        ? glowHex
+        : cfg.trimColor === 'MATCH' && !isNight
+        ? eng.returnColorHex
+        : eng.trimColorHex;
 
     // Backer / Cabinet / Raceway SVG layers
     let mountLayer = '';
@@ -597,21 +746,24 @@
       }
     }
 
-    // Logo + Typography Layout inside Sign Envelope
+    // Logo + Typography Layout strictly bounded inside Sign Envelope
     const padPx = eng.padIn * pxPerIn;
+    const innerSpanW = Math.max(18, signPxW - padPx * 2);
     let contentSvg = '';
-    const logoPxW = eng.logoW * pxPerIn;
-    const logoPxH = eng.logoH * pxPerIn;
+    const logoPxW = Math.min(innerSpanW * 0.48, eng.logoW * pxPerIn);
+    const logoPxH = Math.min(Math.max(14, signPxH - padPx * 2), eng.logoH * pxPerIn);
     const logoGapPx = eng.logoGap * pxPerIn;
 
     let textCenterX = signCx;
     let textTopY = sy0 + padPx;
+    let availTextW = innerSpanW;
 
     if (cfg.logoMode === 'left') {
       const lx = sx0 + padPx;
       const ly = signCy - logoPxH / 2;
       contentSvg += renderLogoElementSvg(cfg, lx, ly, logoPxW, logoPxH, letterFilter);
-      textCenterX = lx + logoPxW + logoGapPx + (signPxW - padPx * 2 - logoPxW - logoGapPx) / 2;
+      availTextW = Math.max(16, innerSpanW - logoPxW - logoGapPx);
+      textCenterX = lx + logoPxW + logoGapPx + availTextW / 2;
       const totalTextH = l1Px + (eng.line2Text ? gapPx + l2Px : 0);
       textTopY = signCy - totalTextH / 2;
     } else if (cfg.logoMode === 'above') {
@@ -624,44 +776,40 @@
       textTopY = signCy - totalTextH / 2;
     }
 
-    const letterSpacingEm = cfg.tracking === 'tight' ? '-0.02em' : cfg.tracking === 'wide' ? '0.12em' : '0.04em';
-
-    contentSvg += `
-      <text
-        x="${textCenterX}"
-        y="${textTopY + l1Px * 0.84}"
-        text-anchor="middle"
-        font-family="${eng.fontMeta.family}"
-        font-weight="${eng.fontMeta.weight}"
-        font-size="${l1Px}"
-        letter-spacing="${letterSpacingEm}"
-        paint-order="stroke fill"
-        stroke-linejoin="round"
-        fill="${escXml(letterFill)}"
-        stroke="${escXml(letterOutlineHex)}"
-        stroke-width="${cfg.system === 'dimensional' ? 0 : 2.1}"
-        ${letterFilter}
-      >${escXml(eng.line1Text)}</text>
-    `;
+    contentSvg += buildFittedSvgText({
+      text: eng.line1Text,
+      x: textCenterX,
+      y: textTopY + l1Px * 0.84,
+      fontSize: l1Px,
+      maxWidth: availTextW,
+      fontFamily: eng.fontMeta.family,
+      fontWeight: eng.fontMeta.weight,
+      letterSpacing: letterSpacingEm,
+      fill: letterFill,
+      stroke: letterOutlineHex,
+      strokeW: cfg.system === 'dimensional' ? 0 : 2.1,
+      filterAttr: letterFilter,
+      widthFactor: eng.fontMeta.widthFactor,
+      tracking: cfg.tracking
+    });
 
     if (eng.line2Text) {
-      contentSvg += `
-        <text
-          x="${textCenterX}"
-          y="${textTopY + l1Px + gapPx + l2Px * 0.84}"
-          text-anchor="middle"
-          font-family="${eng.fontMeta.family}"
-          font-weight="700"
-          font-size="${l2Px}"
-          letter-spacing="${letterSpacingEm}"
-          paint-order="stroke fill"
-          stroke-linejoin="round"
-          fill="${escXml(letterFill)}"
-          stroke="${escXml(letterOutlineHex)}"
-          stroke-width="${cfg.system === 'dimensional' ? 0 : 1.5}"
-          ${letterFilter}
-        >${escXml(eng.line2Text)}</text>
-      `;
+      contentSvg += buildFittedSvgText({
+        text: eng.line2Text,
+        x: textCenterX,
+        y: textTopY + l1Px + gapPx + l2Px * 0.84,
+        fontSize: l2Px,
+        maxWidth: availTextW,
+        fontFamily: eng.fontMeta.family,
+        fontWeight: '700',
+        letterSpacing: letterSpacingEm,
+        fill: letterFill,
+        stroke: letterOutlineHex,
+        strokeW: cfg.system === 'dimensional' ? 0 : 1.5,
+        filterAttr: letterFilter,
+        widthFactor: eng.fontMeta.widthFactor,
+        tracking: cfg.tracking
+      });
     }
 
     const overflowDanger =
@@ -781,23 +929,131 @@
   }
 
   /**
-   * Renders the 1:5 UL 48 / NEC Article 600 Side Wall Cross-Section Detail SVG (View B).
+   * Renders the 1:5 UL 48 / NEC Article 600 Side Cross-Section Detail SVG (View B)
+   * with dedicated architectural drawings for Ground Monuments, Push-Thru Cabinets,
+   * Reverse Halo, Front-Lit, Dual-Lit, and Dimensional letters.
    */
   function renderSideSectionSvg(cfg, eng, opts) {
     const options = opts || {};
     const w = options.width || 430;
     const h = options.height || 440;
-
-    const wallX = 250;
-    const wallThick = 48;
     const sub = eng.substrateSpec;
+
+    // 1. Dedicated Ground Monument & Concrete Pier Footing Section (1:5)
+    if (eng.isMonument) {
+      const isDbl = cfg.monFaces === 'double';
+      const cabLeft = 158;
+      const cabW = 114; // ~16" double-sided monument cabinet depth
+      const cabRight = cabLeft + cabW;
+      const cabTop = 90;
+      const cabH = 98;
+      const baseTop = cabTop + cabH;
+      const gradeY = 236;
+      const pierBottom = 286;
+      const postX = 205;
+      const postW = 20;
+
+      return `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%">
+          <rect width="${w}" height="${h}" fill="#F8FAFC"/>
+          <text x="16" y="24" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">
+            SECTION DETAIL B-B (1:5) — MONUMENT &amp; PIER FOOTING
+          </text>
+          <text x="16" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" fill="#475569">
+            ${isDbl ? 'Double-Sided' : 'Single-Sided'} .125 Aluminum Monument · Concrete Pier Foundation
+          </text>
+
+          <text x="${cabLeft - 10}" y="55" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#047857">FACE A</text>
+          <text x="${cabRight + 10}" y="55" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#047857">${
+            isDbl ? 'FACE B' : 'REAR PANEL'
+          }</text>
+
+          <!-- Below-Grade Concrete Pier Footing -->
+          <rect x="128" y="${gradeY}" width="174" height="${
+            pierBottom - gradeY
+          }" fill="#CBD5E1" stroke="#475569" stroke-width="1.4" stroke-dasharray="4 3"/>
+          <text x="215" y="${pierBottom - 8}" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.8" fill="#334155">36"-42" CONCRETE PIER FOOTING</text>
+
+          <!-- Finished Grade Line -->
+          <line x1="34" y1="${gradeY}" x2="${w - 34}" y2="${gradeY}" stroke="#334155" stroke-width="2.2"/>
+          <text x="38" y="${gradeY - 6}" font-family="ui-monospace, monospace" font-size="8" fill="#475569">GRADE 0'-0"</text>
+
+          <!-- Masonry / Stone Cladding Base -->
+          <rect x="${cabLeft - 10}" y="${baseTop}" width="${cabW + 20}" height="${
+            gradeY - baseTop
+          }" fill="${escXml(cfg.wallColor)}" stroke="#334155" stroke-width="1.6"/>
+
+          <!-- Fabricated .125 Aluminum Monument Cabinet -->
+          <rect x="${cabLeft}" y="${cabTop}" width="${cabW}" height="${cabH}" fill="#E2E8F0" stroke="#0F172A" stroke-width="2"/>
+          <!-- Face A Routed Acrylic Panel -->
+          <rect x="${cabLeft - 4}" y="${cabTop + 8}" width="6" height="${cabH - 16}" fill="${escXml(
+            cfg.faceColor
+          )}" stroke="#0F172A" stroke-width="1.1"/>
+          ${
+            isDbl
+              ? `<rect x="${cabRight - 2}" y="${cabTop + 8}" width="6" height="${cabH - 16}" fill="${escXml(
+                  cfg.faceColor
+                )}" stroke="#0F172A" stroke-width="1.1"/>`
+              : ''
+          }
+
+          <!-- Center 4"x4"x1/4" HSS Structural Steel Post + Baseplate & J-Bolts -->
+          <rect x="${postX}" y="${cabTop + 10}" width="${postW}" height="${
+            gradeY - (cabTop + 10)
+          }" fill="#64748B" stroke="#1E293B" stroke-width="1.5"/>
+          <rect x="${postX - 14}" y="${gradeY - 5}" width="${postW + 28}" height="5" fill="#1E293B"/>
+          <path d="M${postX - 8} ${gradeY} v26 q0 7 7 7 M${postX + postW + 8} ${gradeY} v26 q0 7 -7 7" fill="none" stroke="#1E293B" stroke-width="2"/>
+
+          <!-- Internal High-Output LED Light Bars on Center Post -->
+          <rect x="${postX - 9}" y="${cabTop + 26}" width="7" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+          <rect x="${postX - 9}" y="${cabTop + 60}" width="7" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+          ${
+            isDbl
+              ? `<rect x="${postX + postW + 2}" y="${cabTop + 26}" width="7" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+                 <rect x="${postX + postW + 2}" y="${cabTop + 60}" width="7" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>`
+              : ''
+          }
+
+          <!-- Waterproof UL Class 2 Driver & NEC 600.6 Service Disconnect Callout -->
+          <rect x="${cabRight + 24}" y="114" width="66" height="36" rx="3" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.2"/>
+          <line x1="${cabRight}" y1="132" x2="${cabRight + 24}" y2="132" stroke="#1E3A8A" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <text x="${cabRight + 57}" y="130" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="#FFFFFF">IP67 CLASS 2</text>
+          <text x="${cabRight + 57}" y="141" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" fill="#BFDBFE">INTERNAL PSU</text>
+
+          <rect x="${cabRight + 24}" y="162" width="66" height="34" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.2"/>
+          <text x="${cabRight + 57}" y="177" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="#991B1B">NEC 600.6</text>
+          <text x="${cabRight + 57}" y="188" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" fill="#991B1B">DISCONNECT</text>
+
+          ${buildDimLineSvg(cabLeft, cabTop - 22, cabRight, cabTop - 22, '16" CABINET', '#1E3A8A')}
+
+          <line x1="16" y1="302" x2="${w - 16}" y2="302" stroke="#CBD5E1" stroke-width="1"/>
+          <g font-family="ui-monospace, Consolas, monospace" font-size="8.5" fill="#1E293B">
+            <text x="16" y="322" font-weight="700">• STRUCTURE: 4"x4"x1/4" HSS Steel Center Post + 3/4" J-Bolts</text>
+            <text x="16" y="339">• CABINET: .125 Fab. Aluminum (${
+              isDbl ? 'Double-Sided' : 'Single-Sided'
+            } 16" Deep)</text>
+            <text x="16" y="356">• FOOTING: 36"-42" Poured Concrete Pier Foundation Below Grade</text>
+            <text x="16" y="373" fill="#0284C7">• BASE: ${formatFtIn(
+              cfg.monBaseHeightIn
+            )} Architectural Masonry Cladding w/ Weep Vents</text>
+            <text x="16" y="390" fill="#1E3A8A" font-weight="700">• ELEC: ${eng.estWatts}W (${
+              eng.class2Drivers60W
+            }x 60W IP67 Class 2) · ${eng.primaryAmps}A @ ${eng.voltage}V · NEC 600.6</text>
+          </g>
+        </svg>
+      `;
+    }
+
+    // 2 & 3. Wall-Mounted Sign Systems (Push-Thru Cabinet, Front-Lit, Reverse Halo, Dual-Lit, Dimensional)
+    const wallX = 256;
+    const wallThick = 46;
 
     let wallPattern = '';
     if (sub.hatchType === 'eifs') {
       wallPattern = `
-        <rect x="${wallX}" y="58" width="16" height="226" fill="#FDE68A" stroke="#92400E" stroke-width="1"/>
-        <rect x="${wallX + 16}" y="58" width="32" height="226" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
-        <text x="${wallX + 24}" y="295" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="#92400E">EIFS + STUDS</text>
+        <rect x="${wallX}" y="58" width="15" height="226" fill="#FDE68A" stroke="#92400E" stroke-width="1"/>
+        <rect x="${wallX + 15}" y="58" width="31" height="226" fill="#CBD5E1" stroke="#475569" stroke-width="1.2"/>
+        <text x="${wallX + 23}" y="295" text-anchor="middle" font-family="ui-monospace, monospace" font-size="8" font-weight="700" fill="#92400E">EIFS + STUDS</text>
       `;
     } else {
       wallPattern = `
@@ -807,29 +1063,31 @@
     }
 
     const retDepthIn = Math.max(0.5, Number(cfg.returnDepthIn) || 5);
-    const pxPerIn = 11.5; // Crisp 1:5 detail scale
-    const retPx = Math.min(92, Math.max(12, retDepthIn * pxPerIn));
+    const pxPerIn = 11.2;
+    const retPx = Math.min(90, Math.max(12, retDepthIn * pxPerIn));
     const letterTopY = 104;
-    const letterH = 144;
+    const letterH = 142;
     const letterBottomY = letterTopY + letterH;
 
     const standoffIn =
       cfg.system === 'halo' || cfg.system === 'dual'
         ? Math.max(1.5, Number(cfg.standoffIn) || 1.5)
+        : cfg.system === 'pushthru'
+        ? 0
         : Number(cfg.standoffIn) || 0;
     const standoffPx = standoffIn * pxPerIn;
 
     const rwPxD = eng.usesRaceway ? Math.max(44, eng.racewayD * pxPerIn) : 0;
-    const rwPxH = eng.usesRaceway ? Math.min(116, Math.max(60, eng.racewayH * pxPerIn)) : 0;
-    const backerPxD = eng.usesBacker ? 14 : 0;
+    const rwPxH = eng.usesRaceway ? Math.min(112, Math.max(58, eng.racewayH * pxPerIn)) : 0;
+    const backerPxD = eng.usesBacker && cfg.system !== 'pushthru' ? 13 : 0;
 
     const mountFaceX = wallX - backerPxD - rwPxD - standoffPx;
     const letterFrontX = mountFaceX - retPx;
 
     let mountSvg = '';
-    if (eng.usesBacker) {
+    if (backerPxD > 0) {
       mountSvg += `
-        <rect x="${wallX - backerPxD}" y="82" width="${backerPxD}" height="188" fill="${escXml(
+        <rect x="${wallX - backerPxD}" y="82" width="${backerPxD}" height="186" fill="${escXml(
           cfg.backerColor
         )}" stroke="#0F172A" stroke-width="1.3"/>
       `;
@@ -845,22 +1103,30 @@
           wallX - backerPxD
         }" y2="${rwTop}" stroke="#DC2626" stroke-width="2.4"/>
         <!-- Internal UL Class 2 LED Power Supply -->
-        <rect x="${wallX - backerPxD - rwPxD + 8}" y="${rwTop + 14}" width="${
-          rwPxD - 16
+        <rect x="${wallX - backerPxD - rwPxD + 7}" y="${rwTop + 14}" width="${
+          rwPxD - 14
         }" height="28" rx="2" fill="#1E3A8A" stroke="#93C5FD" stroke-width="1"/>
         <text x="${wallX - backerPxD - rwPxD / 2}" y="${
           rwTop + 31
-        }" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#FFFFFF">UL CLASS 2</text>
+        }" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="#FFFFFF">UL CLASS 2</text>
       `;
     }
     if (standoffPx > 0) {
+      // Halo light reflection cone behind letter + Aluminum Standoff Spacers
+      if (cfg.system === 'halo' || cfg.system === 'dual') {
+        mountSvg += `
+          <rect x="${mountFaceX}" y="${letterTopY + 6}" width="${standoffPx}" height="${
+            letterH - 12
+          }" fill="#FDE68A" opacity="0.38"/>
+        `;
+      }
       mountSvg += `
         <rect x="${mountFaceX}" y="${letterTopY + 22}" width="${standoffPx}" height="7" fill="#64748B" stroke="#334155"/>
         <rect x="${mountFaceX}" y="${letterBottomY - 29}" width="${standoffPx}" height="7" fill="#64748B" stroke="#334155"/>
       `;
     }
 
-    // Threaded 1/4"-20 Studs into Wall
+    // Threaded 1/4"-20 / 3/8" Studs into Wall
     mountSvg += `
       <line x1="${mountFaceX}" y1="${letterTopY + 25.5}" x2="${wallX + 34}" y2="${
         letterTopY + 25.5
@@ -870,70 +1136,146 @@
       }" stroke="#334155" stroke-width="2.2" stroke-dasharray="3 2"/>
     `;
 
-    // Remote Power Supply behind wall if Flush / Direct Mount & Illuminated
+    // Remote Power Supply behind wall if Flush / Standoff (Push-Thru houses driver inside cabinet)
     let rearElectricalSvg = '';
-    if (eng.isIlluminated && !eng.usesRaceway) {
+    if (eng.isIlluminated && !eng.usesRaceway && cfg.system !== 'pushthru') {
       rearElectricalSvg = `
-        <!-- Thru-Wall UL Conduit Sleeve & Remote Class 2 LED Driver -->
-        <line x1="${mountFaceX}" y1="176" x2="${wallX + 78}" y2="176" stroke="#DC2626" stroke-width="2"/>
-        <rect x="${wallX + 62}" y="152" width="54" height="46" rx="3" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.3"/>
-        <text x="${wallX + 89}" y="172" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#FFFFFF">REMOTE UL</text>
-        <text x="${wallX + 89}" y="184" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.2" fill="#BFDBFE">CLASS 2 PSU</text>
+        <line x1="${mountFaceX}" y1="176" x2="${wallX + 74}" y2="176" stroke="#DC2626" stroke-width="2"/>
+        <rect x="${wallX + 58}" y="152" width="54" height="46" rx="3" fill="#1E3A8A" stroke="#0F172A" stroke-width="1.3"/>
+        <text x="${wallX + 85}" y="172" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="#FFFFFF">REMOTE UL</text>
+        <text x="${wallX + 85}" y="184" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.1" fill="#BFDBFE">CLASS 2 PSU</text>
       `;
     }
 
-    // NEC 600.6 Disconnect Switch
     const disconnectSvg = eng.isIlluminated
       ? `
-        <rect x="${wallX + 62}" y="222" width="48" height="36" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.3"/>
-        <text x="${wallX + 86}" y="238" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.5" font-weight="700" fill="#991B1B">NEC 600.6</text>
-        <text x="${wallX + 86}" y="249" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" fill="#991B1B">DISCONNECT</text>
+        <rect x="${wallX + 58}" y="220" width="52" height="36" rx="2" fill="#FEF2F2" stroke="#991B1B" stroke-width="1.3"/>
+        <text x="${wallX + 84}" y="236" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7.4" font-weight="700" fill="#991B1B">NEC 600.6</text>
+        <text x="${wallX + 84}" y="247" text-anchor="middle" font-family="ui-monospace, monospace" font-size="7" fill="#991B1B">DISCONNECT</text>
       `
       : '';
 
-    // Letter Body + Acrylic Face + Trim Cap + Internal LED Modules + Weep Hole
-    const letterSectionSvg =
+    let letterSectionSvg = '';
+    if (cfg.system === 'dimensional') {
+      letterSectionSvg = `
+        <rect x="${letterFrontX}" y="${letterTopY}" width="${retPx}" height="${letterH}" fill="${escXml(
+          cfg.faceColor
+        )}" stroke="#0F172A" stroke-width="1.6"/>
+      `;
+    } else if (cfg.system === 'pushthru') {
+      // .125 CNC Routed Aluminum Cabinet w/ 1/2" Protruding Push-Thru Cast Acrylic Letters & Internal Class 2 PSU
+      letterSectionSvg = `
+        <rect x="${letterFrontX}" y="${letterTopY}" width="${retPx}" height="${letterH}" fill="${escXml(
+          cfg.backerColor
+        )}" stroke="#0F172A" stroke-width="2"/>
+        <rect x="${letterFrontX + 4}" y="${letterTopY + 4}" width="${Math.max(
+          8,
+          retPx - 8
+        )}" height="${letterH - 8}" fill="#E2E8F0"/>
+        <!-- Two 1/2" CNC Push-Thru Acrylic Letter Cross-Sections w/ Rear Retainer Flanges -->
+        <path d="M${letterFrontX - 11} ${letterTopY + 24} h16 v-6 h6 v36 h-6 v-6 h-16 z" fill="${escXml(
+          cfg.faceColor
+        )}" stroke="#0F172A" stroke-width="1.2"/>
+        <path d="M${letterFrontX - 11} ${letterTopY + 88} h16 v-6 h6 v36 h-6 v-6 h-16 z" fill="${escXml(
+          cfg.faceColor
+        )}" stroke="#0F172A" stroke-width="1.2"/>
+        <!-- Internal UL Class 2 Driver inside Cabinet -->
+        <rect x="${letterFrontX + 14}" y="${letterTopY + 10}" width="${Math.min(
+          42,
+          Math.max(24, retPx - 28)
+        )}" height="18" rx="2" fill="#1E3A8A"/>
+        <text x="${letterFrontX + 14 + Math.min(42, Math.max(24, retPx - 28)) / 2}" y="${
+          letterTopY + 22
+        }" text-anchor="middle" font-family="ui-monospace, monospace" font-size="6.8" font-weight="700" fill="#FFFFFF">CLASS 2</text>
+        <!-- Rear Cabinet LED Matrix -->
+        <rect x="${mountFaceX - 11}" y="${letterTopY + 34}" width="7" height="16" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+        <rect x="${mountFaceX - 11}" y="${letterTopY + 72}" width="7" height="16" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+        <rect x="${mountFaceX - 11}" y="${letterTopY + 106}" width="7" height="16" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+        <circle cx="${letterFrontX + retPx / 2}" cy="${letterBottomY}" r="3" fill="#0284C7"/>
+      `;
+    } else {
+      // Front-Lit, Reverse Halo, or Dual-Lit Channel Letter
+      const isHaloOnly = cfg.system === 'halo';
+      letterSectionSvg = `
+        <rect x="${letterFrontX}" y="${letterTopY}" width="${retPx}" height="${letterH}" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/>
+        <!-- Clear Lexan Back on Halo / Dual -->
+        ${
+          cfg.system === 'halo' || cfg.system === 'dual'
+            ? `<line x1="${mountFaceX}" y1="${letterTopY + 2}" x2="${mountFaceX}" y2="${
+                letterBottomY - 2
+              }" stroke="#38BDF8" stroke-width="3"/>`
+            : ''
+        }
+        <!-- Front Face (.063 Alum on Halo, 3/16" Cast Acrylic on Front/Dual) -->
+        <rect x="${letterFrontX - 5}" y="${letterTopY + 2}" width="6" height="${
+          letterH - 4
+        }" fill="${escXml(isHaloOnly ? eng.returnColorHex : cfg.faceColor)}" stroke="#0F172A" stroke-width="1.1"/>
+        ${
+          isHaloOnly
+            ? ''
+            : `<rect x="${letterFrontX - 7}" y="${letterTopY - 2}" width="13" height="6" fill="${escXml(
+                eng.trimColorHex
+              )}"/>
+               <rect x="${letterFrontX - 7}" y="${letterBottomY - 4}" width="13" height="6" fill="${escXml(
+                 eng.trimColorHex
+               )}"/>`
+        }
+        <!-- Internal UL LED Modules -->
+        <rect x="${isHaloOnly ? letterFrontX + 6 : mountFaceX - 11}" y="${
+          letterTopY + 24
+        }" width="8" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+        <rect x="${isHaloOnly ? letterFrontX + 6 : mountFaceX - 11}" y="${
+          letterTopY + 62
+        }" width="8" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+        <rect x="${isHaloOnly ? letterFrontX + 6 : mountFaceX - 11}" y="${
+          letterTopY + 100
+        }" width="8" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
+        <circle cx="${letterFrontX + retPx / 2}" cy="${letterBottomY}" r="3" fill="#0284C7"/>
+      `;
+    }
+
+    const topDimLabel =
       cfg.system === 'dimensional'
-        ? `
-          <rect x="${letterFrontX}" y="${letterTopY}" width="${retPx}" height="${letterH}" fill="${escXml(
-            cfg.faceColor
-          )}" stroke="#0F172A" stroke-width="1.6"/>
-        `
-        : `
-          <!-- Aluminum Return Body -->
-          <rect x="${letterFrontX}" y="${letterTopY}" width="${retPx}" height="${letterH}" fill="#E2E8F0" stroke="#0F172A" stroke-width="1.8"/>
-          <!-- 3/16" Acrylic Face (or Aluminum Halo Face) -->
-          <rect x="${letterFrontX - 5}" y="${letterTopY + 2}" width="6" height="${
-            letterH - 4
-          }" fill="${escXml(cfg.system === 'halo' ? eng.returnColorHex : cfg.faceColor)}" stroke="#0F172A" stroke-width="1.1"/>
-          <!-- Trim Cap Lip (Top & Bottom) -->
-          <rect x="${letterFrontX - 7}" y="${letterTopY - 2}" width="13" height="6" fill="${escXml(
-            eng.trimColorHex
-          )}"/>
-          <rect x="${letterFrontX - 7}" y="${letterBottomY - 4}" width="13" height="6" fill="${escXml(
-            eng.trimColorHex
-          )}"/>
-          <!-- Internal UL LED Modules -->
-          <rect x="${mountFaceX - 11}" y="${letterTopY + 24}" width="8" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
-          <rect x="${mountFaceX - 11}" y="${letterTopY + 63}" width="8" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
-          <rect x="${mountFaceX - 11}" y="${letterTopY + 102}" width="8" height="18" rx="1.5" fill="#F59E0B" stroke="#78350F"/>
-          <!-- 1/4" Moisture Weep Hole -->
-          <circle cx="${letterFrontX + retPx / 2}" cy="${letterBottomY}" r="3" fill="#0284C7"/>
-        `;
+        ? `${retDepthIn}" PLATE`
+        : cfg.system === 'pushthru'
+        ? `${retDepthIn}" CABINET`
+        : `${retDepthIn}" RETURN`;
+
+    // Bottom dimension is vertically separated by 186px from Top dimension so labels NEVER collide!
+    const bottomAuxDimSvg = eng.usesRaceway
+      ? buildDimLineSvg(
+          wallX - backerPxD - rwPxD,
+          letterBottomY + 22,
+          wallX - backerPxD,
+          letterBottomY + 22,
+          `${eng.racewayD}"x${eng.racewayH}" RW`,
+          '#047857'
+        )
+      : standoffIn > 0
+      ? buildDimLineSvg(
+          mountFaceX,
+          letterBottomY + 22,
+          wallX - backerPxD,
+          letterBottomY + 22,
+          `${standoffIn}" STANDOFF`,
+          '#047857'
+        )
+      : '';
 
     return `
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="100%" height="100%">
         <rect width="${w}" height="${h}" fill="#F8FAFC"/>
 
         <text x="16" y="24" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0F172A">
-          SECTION DETAIL B-B (1:5) — WALL &amp; UL ASSEMBLY
+          SECTION DETAIL B-B (1:5) — ${
+            cfg.system === 'pushthru' ? 'CNC PUSH-THRU CABINET' : 'WALL &amp; UL ASSEMBLY'
+          }
         </text>
         <text x="16" y="39" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="9.5" fill="#475569">
           ${escXml(eng.systemLabel)} · ${escXml(sub.label)}
         </text>
 
-        <!-- Exterior / Interior Labels -->
-        <text x="${wallX - 14}" y="54" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#047857">EXTERIOR</text>
+        <text x="${wallX - 12}" y="54" text-anchor="end" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#047857">EXTERIOR</text>
         <text x="${wallX + wallThick + 10}" y="54" font-family="ui-monospace, monospace" font-size="8.5" font-weight="700" fill="#64748B">INTERIOR / CAVITY</text>
 
         ${wallPattern}
@@ -942,37 +1284,18 @@
         ${disconnectSvg}
         ${letterSectionSvg}
 
-        <!-- Return Depth Dimension -->
+        <!-- Top Return/Cabinet Depth Dimension -->
         ${buildDimLineSvg(
           letterFrontX,
           letterTopY - 22,
           mountFaceX,
           letterTopY - 22,
-          `${retDepthIn}" RETURN`,
+          topDimLabel,
           '#1E3A8A'
         )}
 
-        ${
-          eng.usesRaceway
-            ? buildDimLineSvg(
-                wallX - backerPxD - rwPxD,
-                122,
-                wallX - backerPxD,
-                122,
-                `${eng.racewayD}"x${eng.racewayH}" RW`,
-                '#047857'
-              )
-            : standoffIn > 0
-            ? buildDimLineSvg(
-                mountFaceX,
-                letterTopY - 22,
-                wallX,
-                letterTopY - 22,
-                `${standoffIn}" GAP`,
-                '#047857'
-              )
-            : ''
-        }
+        <!-- Bottom Raceway or Halo Standoff Dimension (Zero Collision) -->
+        ${bottomAuxDimSvg}
 
         <line x1="16" y1="302" x2="${w - 16}" y2="302" stroke="#CBD5E1" stroke-width="1"/>
 
@@ -980,14 +1303,18 @@
         <g font-family="ui-monospace, Consolas, monospace" font-size="8.5" fill="#1E293B">
           <text x="16" y="322" font-weight="700">• FACE: ${
             cfg.system === 'dimensional'
-              ? `${retDepthIn}" Solid Dimensional`
+              ? `${retDepthIn}" Solid Cut Acrylic / Metal Profile`
               : cfg.system === 'halo'
-              ? '.063 Aluminum Opaque Face'
+              ? '.063 Aluminum Face + 3/16" Clear Lexan Halo Back'
+              : cfg.system === 'pushthru'
+              ? '.125 Routed Alum Face + 1/2" Push-Thru Cast Acrylic'
               : `3/16" Cast Acrylic + ${cfg.trimCapSize}" Trim Cap`
           }</text>
-          <text x="16" y="339">• RETURN: ${
+          <text x="16" y="339">• BODY: ${
             cfg.system === 'dimensional'
-              ? 'Flush/Stud Cut Profile'
+              ? 'Concealed Threaded Studs w/ Silicone Drilling Pattern'
+              : cfg.system === 'pushthru'
+              ? `.125 Welded Aluminum Cabinet (${retDepthIn}" Deep)`
               : `${cfg.aluminumGauge} Pre-Finished Aluminum (${retDepthIn}" Deep)`
           }</text>
           <text x="16" y="356">• ANCHOR: ${escXml(
@@ -1054,37 +1381,51 @@
       eng.overallHeightIn,
       true
     )} H (${eng.signAreaSqFt.toFixed(1)} sq. ft.)</text>
-    <text x="38" y="610">• Available Sign Band: ${formatFtIn(eng.fasciaW)} W × ${formatFtIn(
-      eng.fasciaH
-    )} H (${eng.widthRatioPct.toFixed(1)}% Span / ${eng.areaRatioPct.toFixed(1)}% Area)</text>
-    <text x="38" y="628">• Install Height (AFF): ${formatFtIn(eng.affIn)} Above Grade · Equipment: ${escXml(
-      eng.equipmentSpec
-    )}</text>
-    <text x="38" y="646">• Mounting &amp; Substrate: ${escXml(cfg.mounting.toUpperCase())} on ${escXml(
-      eng.substrateSpec.label
-    )}</text>
+    <text x="38" y="610">• ${
+      eng.isMonument
+        ? `Masonry Base &amp; Faces: ${formatFtIn(cfg.monBaseHeightIn)} Base · ${
+            cfg.monFaces === 'double' ? 'Double-Sided' : 'Single-Sided'
+          } Monument`
+        : `Available Sign Band: ${formatFtIn(eng.fasciaW)} W × ${formatFtIn(
+            eng.fasciaH
+          )} H (${eng.widthRatioPct.toFixed(1)}% Span / ${eng.areaRatioPct.toFixed(1)}% Area)`
+    }</text>
+    <text x="38" y="628">• ${
+      eng.isMonument
+        ? 'Foundation &amp; Rigging: Grade-Mounted (0\'-0") · Crane Boom + 36"-42" Concrete Pier'
+        : `Install Height (AFF): ${formatFtIn(eng.affIn)} Above Grade · ${escXml(
+            eng.equipmentSpec.split('(')[0].trim()
+          )}`
+    }</text>
+    <text x="38" y="646">• ${
+      eng.isMonument
+        ? `Base Address Plaque: "${escXml(cfg.monAddress || '10720 N. STEMMONS FWY')}"`
+        : `Mounting &amp; Substrate: ${escXml(cfg.mounting.toUpperCase())} on ${escXml(
+            eng.substrateSpec.label
+          )}`
+    }</text>
 
-    <text x="565" y="518" font-weight="700" font-size="12">2. FINISHES, ELECTRICAL &amp; UL 48 / NEC 600 COMPLIANCE</text>
-    <text x="565" y="538">• Face / Trim / Return: Face ${escXml(cfg.faceColor)} · Trim ${escXml(
+    <text x="635" y="518" font-weight="700" font-size="12">2. FINISHES, ELECTRICAL &amp; UL 48 / NEC 600 COMPLIANCE</text>
+    <text x="635" y="538">• Face / Trim / Return: Face ${escXml(cfg.faceColor)} · Trim ${escXml(
       cfg.trimCapSize
     )}" (${escXml(eng.trimColorHex)}) · Return ${escXml(cfg.returnDepthIn)}" (${escXml(
       eng.returnColorHex
     )})</text>
-    <text x="565" y="556">• Illumination: ${
+    <text x="635" y="556">• Illumination: ${
       eng.isIlluminated
         ? `${escXml(eng.kelvinSpec.label)} · ~${eng.estLedModules} Modules (${eng.estWatts}W)`
         : 'Non-Illuminated Dimensional'
     }</text>
-    <text x="565" y="574">• Power Supplies: ${
+    <text x="635" y="574">• Power Supplies: ${
       eng.isIlluminated
         ? `${eng.class2Drivers60W}x 60W UL Class 2 Drivers · ${eng.primaryAmps}A @ ${eng.voltage}V Dedicated 20A Circuit`
         : 'N/A'
     }</text>
-    <text x="565" y="592">• NEC Compliance: UL 48 &amp; NEC Art. 600 (600.5 Circuit, 600.6 Disconnect, 600.7 Bonding).</text>
-    <text x="565" y="610">• Client / Project Site: ${escXml(
+    <text x="635" y="592">• NEC Compliance: UL 48 &amp; NEC Art. 600 (600.5 Circuit, 600.6 Disconnect, 600.7 Bonding).</text>
+    <text x="635" y="610">• Client / Project Site: ${escXml(
       cfg.clientCompany || 'Prospective Client'
     )} — ${escXml(cfg.installAddress || tenant.defaultSampleAddress)}</text>
-    <text x="565" y="628">• Contact: ${escXml(cfg.clientName || 'N/A')} · ${escXml(
+    <text x="635" y="628">• Contact: ${escXml(cfg.clientName || 'N/A')} · ${escXml(
       cfg.clientEmail || 'N/A'
     )} · ${escXml(cfg.clientPhone || 'N/A')}</text>
   </g>

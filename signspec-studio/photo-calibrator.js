@@ -101,7 +101,8 @@
         pState.rulerA = { x: 560 / 1280, y: 650 / 800 };
         pState.rulerB = { x: 720 / 1280, y: 650 / 800 };
         pState.refInches = 72; // 6'-0" commercial double door
-        pState.signPos = { x: 0.5, y: 236 / 800 };
+        pState.signPos =
+          lastEng && lastEng.isMonument ? { x: 0.25, y: 0.71 } : { x: 0.5, y: 236 / 800 };
         render(lastCfg, lastEng);
         if (onStateChange) onStateChange(pState);
       };
@@ -201,80 +202,223 @@
       const sx0 = scx - signW / 2;
       const sy0 = scy - signH / 2;
 
-      // Backer Pan
-      if (lastEng.usesBacker || lastEng.isMonument) {
-        ctx.save();
-        ctx.shadowColor = 'rgba(0,0,0,0.42)';
-        ctx.shadowBlur = 10;
-        ctx.shadowOffsetY = 4;
-        ctx.fillStyle = lastCfg.backerColor;
-        ctx.fillRect(sx0, sy0, signW, signH);
-        ctx.restore();
-        ctx.strokeStyle = lastEng.trimColorHex;
-        ctx.lineWidth = 2;
-        ctx.strokeRect(sx0, sy0, signW, signH);
-      }
-
-      // Raceway
-      if (lastEng.usesRaceway) {
-        const rwh = Math.max(4, lastEng.racewayH * m.pxPerIn);
-        ctx.fillStyle = lastEng.racewayHex;
-        ctx.fillRect(sx0 + 3, scy - rwh / 2, Math.max(10, signW - 6), rwh);
-      }
-
-      // Typography & Logo at True Scale
-      const padPx = lastEng.padIn * m.pxPerIn;
-      const l1Px = Math.max(9, lastEng.l1H * m.pxPerIn * 0.88);
-      const l2Px = lastEng.line2Text ? Math.max(7, lastEng.l2H * m.pxPerIn * 0.88) : 0;
-      const gapPx = lastEng.line2Text ? Math.max(2, lastEng.lineGap * m.pxPerIn) : 0;
-
-      let textCenterX = scx;
-      let textTopY = scy - (l1Px + (lastEng.line2Text ? gapPx + l2Px : 0)) / 2;
-
-      if (lastCfg.logoMode === 'left') {
-        const lw = lastEng.logoW * m.pxPerIn;
-        const lh = lastEng.logoH * m.pxPerIn;
-        const lgap = lastEng.logoGap * m.pxPerIn;
-        const lx = sx0 + padPx;
-        const ly = scy - lh / 2;
+      function drawLogoBox(lx, ly, lw, lh) {
         if (pState.logoImg) {
           ctx.drawImage(pState.logoImg, lx, ly, lw, lh);
-        } else {
-          ctx.fillStyle = lastCfg.faceColor;
-          ctx.fillRect(lx, ly, lw, lh);
+          return;
         }
-        textCenterX = lx + lw + lgap + (signW - padPx * 2 - lw - lgap) / 2;
+        ctx.save();
+        ctx.fillStyle = lastCfg.faceColor;
+        ctx.fillRect(lx, ly, lw, lh);
+        ctx.fillStyle = lastCfg.faceColor === '#F8FAFC' ? '#0F172A' : '#FFFFFF';
+        ctx.beginPath();
+        ctx.moveTo(lx + lw * 0.25, ly + lh * 0.7);
+        ctx.lineTo(lx + lw * 0.5, ly + lh * 0.26);
+        ctx.lineTo(lx + lw * 0.75, ly + lh * 0.7);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
       }
 
-      ctx.save();
-      if (isNight && lastEng.isIlluminated) {
-        ctx.shadowColor =
-          lastCfg.system === 'halo' || lastCfg.faceColor === '#F8FAFC'
-            ? lastEng.kelvinSpec.glowHex
-            : lastCfg.faceColor;
-        ctx.shadowBlur = lastCfg.system === 'halo' ? 20 : 13;
-      } else {
+      if (lastEng.isMonument) {
+        const baseHIn = Math.min(
+          lastEng.overallHeightIn * 0.55,
+          Math.max(12, Number(lastCfg.monBaseHeightIn) || 24)
+        );
+        const baseH = (baseHIn / lastEng.overallHeightIn) * signH;
+        const cabH = Math.max(14, signH - baseH);
+        const cabX = sx0 + 3;
+        const cabW = Math.max(20, signW - 6);
+
+        ctx.save();
         ctx.shadowColor = 'rgba(0,0,0,0.45)';
-        ctx.shadowBlur = 4;
-        ctx.shadowOffsetY = 2;
-      }
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 4;
+        // Masonry Base
+        ctx.fillStyle = lastCfg.wallColor;
+        ctx.fillRect(sx0, sy0 + cabH, signW, baseH);
+        // Monument Aluminum Cabinet
+        ctx.fillStyle = lastCfg.backerColor;
+        ctx.fillRect(cabX, sy0, cabW, cabH);
+        ctx.restore();
 
-      ctx.fillStyle =
-        lastCfg.system === 'halo'
-          ? isNight
-            ? '#0F172A'
-            : lastEng.returnColorHex
-          : lastCfg.faceColor;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'alphabetic';
-      ctx.font = `${lastEng.fontMeta.weight} ${l1Px}px ${lastEng.fontMeta.family}`;
-      ctx.fillText(lastEng.line1Text, textCenterX, textTopY + l1Px * 0.84);
+        ctx.strokeStyle = lastEng.trimColorHex;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(cabX, sy0, cabW, cabH);
+        ctx.strokeStyle = '#334155';
+        ctx.strokeRect(sx0, sy0 + cabH, signW, baseH);
 
-      if (lastEng.line2Text) {
-        ctx.font = `700 ${l2Px}px ${lastEng.fontMeta.family}`;
-        ctx.fillText(lastEng.line2Text, textCenterX, textTopY + l1Px + gapPx + l2Px * 0.84);
+        // Masonry street address
+        const addrStr = (lastCfg.monAddress || '10720 N. STEMMONS FWY').trim();
+        ctx.save();
+        ctx.fillStyle = '#F8FAFC';
+        ctx.font = `700 ${Math.max(8, Math.min(13, baseH * 0.3))}px ui-monospace, Consolas, monospace`;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(addrStr, scx, sy0 + cabH + baseH * 0.52, signW * 0.88);
+        ctx.restore();
+
+        // Auto-fit copy + logo strictly inside Monument Cabinet
+        const padX = Math.max(8, cabW * 0.07);
+        const padY = Math.max(6, cabH * 0.13);
+        const availW = Math.max(16, cabW - padX * 2);
+        const availH = Math.max(12, cabH - padY * 2);
+
+        const rawL1 = lastEng.l1H * m.pxPerIn * 0.85;
+        const rawL2 = lastEng.line2Text ? lastEng.l2H * m.pxPerIn * 0.85 : 0;
+        const rawGap = lastEng.line2Text ? Math.max(2, lastEng.lineGap * m.pxPerIn * 0.7) : 0;
+
+        ctx.font = `${lastEng.fontMeta.weight} ${rawL1}px ${lastEng.fontMeta.family}`;
+        const rawW1 = ctx.measureText(lastEng.line1Text).width;
+        let rawW2 = 0;
+        if (lastEng.line2Text) {
+          ctx.font = `700 ${rawL2}px ${lastEng.fontMeta.family}`;
+          rawW2 = ctx.measureText(lastEng.line2Text).width;
+        }
+        const rawTextW = Math.max(rawW1, rawW2);
+        const rawTextH = rawL1 + (lastEng.line2Text ? rawGap + rawL2 : 0);
+
+        const hasLogo = lastCfg.logoMode !== 'none';
+        const rawLogoW = hasLogo ? (Number(lastCfg.logoWidthIn) || 24) * m.pxPerIn * 0.82 : 0;
+        const rawLogoH = hasLogo ? (Number(lastCfg.logoHeightIn) || 24) * m.pxPerIn * 0.82 : 0;
+        const rawLogoGap = hasLogo ? 6 * m.pxPerIn : 0;
+
+        const grpW =
+          lastCfg.logoMode === 'left'
+            ? rawLogoW + rawLogoGap + rawTextW
+            : Math.max(rawLogoW, rawTextW);
+        const grpH =
+          lastCfg.logoMode === 'above'
+            ? rawLogoH + rawLogoGap + rawTextH
+            : Math.max(rawLogoH, rawTextH);
+        const s = Math.min(1, availW / Math.max(1, grpW), availH / Math.max(1, grpH));
+
+        const l1Px = Math.max(7, rawL1 * s);
+        const l2Px = lastEng.line2Text ? Math.max(6, rawL2 * s) : 0;
+        const gapPx = rawGap * s;
+        const lw = rawLogoW * s;
+        const lh = rawLogoH * s;
+        const lgap = rawLogoGap * s;
+
+        const cabCy = sy0 + cabH / 2;
+        const totTH = l1Px + (lastEng.line2Text ? gapPx + l2Px : 0);
+        let tCx = scx;
+        let tTop = cabCy - totTH / 2;
+        let maxTW = availW;
+
+        if (lastCfg.logoMode === 'left') {
+          const fitTW = rawTextW * s;
+          const rowW = lw + lgap + fitTW;
+          const startX = cabX + (cabW - rowW) / 2;
+          drawLogoBox(startX, cabCy - lh / 2, lw, lh);
+          maxTW = Math.max(14, availW - lw - lgap);
+          tCx = startX + lw + lgap + fitTW / 2;
+        } else if (lastCfg.logoMode === 'above') {
+          const colH = lh + lgap + totTH;
+          const startY = cabCy - colH / 2;
+          drawLogoBox(scx - lw / 2, startY, lw, lh);
+          tTop = startY + lh + lgap;
+        }
+
+        ctx.save();
+        if (isNight && lastEng.isIlluminated) {
+          ctx.shadowColor =
+            lastCfg.faceColor === '#F8FAFC' ? lastEng.kelvinSpec.glowHex : lastCfg.faceColor;
+          ctx.shadowBlur = 13;
+        }
+        ctx.fillStyle = lastCfg.faceColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = `${lastEng.fontMeta.weight} ${l1Px}px ${lastEng.fontMeta.family}`;
+        ctx.fillText(lastEng.line1Text, tCx, tTop + l1Px * 0.84, maxTW);
+        if (lastEng.line2Text) {
+          ctx.font = `700 ${l2Px}px ${lastEng.fontMeta.family}`;
+          ctx.fillText(lastEng.line2Text, tCx, tTop + l1Px + gapPx + l2Px * 0.84, maxTW);
+        }
+        ctx.restore();
+      } else {
+        // Wall-Mounted Sign Overlay (Channel, Halo, Push-Thru, Backer, Dimensional)
+        if (lastEng.usesBacker) {
+          ctx.save();
+          ctx.shadowColor = 'rgba(0,0,0,0.42)';
+          ctx.shadowBlur = 10;
+          ctx.shadowOffsetY = 4;
+          ctx.fillStyle = lastCfg.backerColor;
+          ctx.fillRect(sx0, sy0, signW, signH);
+          ctx.restore();
+          ctx.strokeStyle = lastEng.trimColorHex;
+          ctx.lineWidth = 2;
+          ctx.strokeRect(sx0, sy0, signW, signH);
+        }
+
+        if (lastEng.usesRaceway) {
+          const rwh = Math.max(4, lastEng.racewayH * m.pxPerIn);
+          ctx.fillStyle = lastEng.racewayHex;
+          ctx.fillRect(sx0 + 3, scy - rwh / 2, Math.max(10, signW - 6), rwh);
+        }
+
+        const padPx = lastEng.padIn * m.pxPerIn;
+        const innerW = Math.max(16, signW - padPx * 2);
+        const hScale = Math.min(1, lastEng.horizontalScaleRatio || 1);
+        const l1Px = Math.max(8, lastEng.l1H * m.pxPerIn * 0.88 * Math.max(0.65, hScale));
+        const l2Px = lastEng.line2Text
+          ? Math.max(6.5, lastEng.l2H * m.pxPerIn * 0.88 * Math.max(0.65, hScale))
+          : 0;
+        const gapPx = lastEng.line2Text ? Math.max(2, lastEng.lineGap * m.pxPerIn) : 0;
+
+        let textCenterX = scx;
+        let textTopY = scy - (l1Px + (lastEng.line2Text ? gapPx + l2Px : 0)) / 2;
+        let maxTextW = innerW;
+
+        if (lastCfg.logoMode === 'left') {
+          const lw = Math.min(innerW * 0.46, lastEng.logoW * m.pxPerIn);
+          const lh = Math.min(Math.max(12, signH - padPx * 2), lastEng.logoH * m.pxPerIn);
+          const lgap = lastEng.logoGap * m.pxPerIn;
+          const lx = sx0 + padPx;
+          const ly = scy - lh / 2;
+          drawLogoBox(lx, ly, lw, lh);
+          maxTextW = Math.max(14, innerW - lw - lgap);
+          textCenterX = lx + lw + lgap + maxTextW / 2;
+        } else if (lastCfg.logoMode === 'above') {
+          const lw = Math.min(innerW * 0.7, lastEng.logoW * m.pxPerIn);
+          const lh = Math.min(Math.max(10, signH * 0.48), lastEng.logoH * m.pxPerIn);
+          const lgap = lastEng.logoGap * m.pxPerIn;
+          const ly = sy0 + padPx;
+          drawLogoBox(scx - lw / 2, ly, lw, lh);
+          textTopY = ly + lh + lgap;
+        }
+
+        ctx.save();
+        if (isNight && lastEng.isIlluminated) {
+          ctx.shadowColor =
+            lastCfg.system === 'halo' || lastCfg.faceColor === '#F8FAFC'
+              ? lastEng.kelvinSpec.glowHex
+              : lastCfg.faceColor;
+          ctx.shadowBlur = lastCfg.system === 'halo' ? 20 : 13;
+        } else {
+          ctx.shadowColor = 'rgba(0,0,0,0.45)';
+          ctx.shadowBlur = 4;
+          ctx.shadowOffsetY = 2;
+        }
+
+        ctx.fillStyle =
+          lastCfg.system === 'halo' && isNight ? '#111827' : lastCfg.faceColor;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
+        ctx.font = `${lastEng.fontMeta.weight} ${l1Px}px ${lastEng.fontMeta.family}`;
+        ctx.fillText(lastEng.line1Text, textCenterX, textTopY + l1Px * 0.84, maxTextW);
+
+        if (lastEng.line2Text) {
+          ctx.font = `700 ${l2Px}px ${lastEng.fontMeta.family}`;
+          ctx.fillText(
+            lastEng.line2Text,
+            textCenterX,
+            textTopY + l1Px + gapPx + l2Px * 0.84,
+            maxTextW
+          );
+        }
+        ctx.restore();
       }
-      ctx.restore();
 
       // Subtle Dimension Callout Tag above Sign
       ctx.save();
@@ -413,6 +557,14 @@
       },
       setShowRuler(flag) {
         pState.showRuler = Boolean(flag);
+        render(lastCfg, lastEng);
+      },
+      setDefaultAnchorForSystem(mode) {
+        if (mode === 'monument') {
+          pState.signPos = { x: 0.24, y: 0.72 };
+        } else {
+          pState.signPos = { x: 0.5, y: 236 / 800 };
+        }
         render(lastCfg, lastEng);
       },
       exportPngDataUrl,

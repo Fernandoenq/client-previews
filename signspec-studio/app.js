@@ -125,16 +125,33 @@
     const isMon = cfg.system === 'monument';
     const isNonLit = cfg.system === 'dimensional';
     const hasLogo = cfg.logoMode !== 'none';
-    const usesRw = !isMon && (cfg.mounting === 'raceway' || cfg.mounting === 'raceway_backer');
+    const usesRw = !isMon && cfg.system !== 'pushthru' && (cfg.mounting === 'raceway' || cfg.mounting === 'raceway_backer');
 
     document.getElementById('storefront-dims-block').hidden = isMon;
     document.getElementById('monument-dims-block').hidden = !isMon;
+    document.getElementById('width-mode-card').hidden = isMon;
+    document.getElementById('fascia-offset-card').hidden = isMon;
     document.getElementById('locked-width-card').hidden = cfg.widthMode !== 'locked' || isMon;
     document.getElementById('logo-upload-controls').style.display = hasLogo ? 'flex' : 'none';
     document.getElementById('inp-line2').disabled = !cfg.line2Enabled;
     document.getElementById('inp-l2-h').disabled = !cfg.line2Enabled;
     document.getElementById('ul-electrical-block').hidden = isNonLit;
     document.getElementById('raceway-dims-row').style.display = usesRw ? 'grid' : 'none';
+
+    const frontTitle = document.getElementById('front-card-title');
+    const sideTitle = document.getElementById('side-card-title');
+    if (frontTitle) {
+      frontTitle.textContent = isMon
+        ? 'VIEW A — SCALED GROUND MONUMENT ELEVATION'
+        : 'VIEW A — SCALED FRONT ARCHITECTURAL ELEVATION (DRAG SIGN TO POSITION)';
+    }
+    if (sideTitle) {
+      sideTitle.textContent = isMon
+        ? 'VIEW B — 1:5 MONUMENT & PIER FOOTING SECTION'
+        : cfg.system === 'pushthru'
+        ? 'VIEW B — 1:5 CNC PUSH-THRU CABINET SECTION'
+        : 'VIEW B — 1:5 WALL & UL 48 SECTION';
+    }
   }
 
   function updateAllViews() {
@@ -315,26 +332,62 @@
   // Wire Sign System Choices
   document.querySelectorAll('#system-choices .choice-btn').forEach(function (btn) {
     btn.addEventListener('click', function () {
+      const prevSys = cfg.system;
       const sys = btn.getAttribute('data-system');
       cfg.system = sys;
       document.querySelectorAll('#system-choices .choice-btn').forEach(function (b) {
         b.classList.toggle('is-active', b === btn);
       });
-      if (sys === 'halo' || sys === 'dual') {
+
+      if (sys === 'frontlit') {
+        cfg.standoffIn = 0;
+        document.getElementById('sel-standoff').value = '0';
+        if (cfg.returnDepthIn < 3) {
+          cfg.returnDepthIn = 5;
+          document.getElementById('sel-return-depth').value = '5';
+        }
+      } else if (sys === 'halo') {
         cfg.standoffIn = 1.5;
         document.getElementById('sel-standoff').value = '1.5';
-        if (sys === 'halo' && cfg.mounting === 'raceway') {
-          cfg.mounting = 'backer';
-          document.getElementById('sel-mounting').value = 'backer';
+        cfg.returnDepthIn = 3;
+        document.getElementById('sel-return-depth').value = '3';
+        if (cfg.mounting === 'raceway') {
+          const nextMount = cfg.rearAccess === 'sealed' ? 'backer' : 'flush';
+          cfg.mounting = nextMount;
+          document.getElementById('sel-mounting').value = nextMount;
+        }
+      } else if (sys === 'dual') {
+        cfg.standoffIn = 1.5;
+        document.getElementById('sel-standoff').value = '1.5';
+        cfg.returnDepthIn = 5;
+        document.getElementById('sel-return-depth').value = '5';
+        if (cfg.mounting === 'raceway') {
+          const nextMount = cfg.rearAccess === 'sealed' ? 'backer' : 'flush';
+          cfg.mounting = nextMount;
+          document.getElementById('sel-mounting').value = nextMount;
         }
       } else if (sys === 'dimensional') {
         cfg.returnDepthIn = 1;
+        document.getElementById('sel-return-depth').value = '1';
+        cfg.standoffIn = 0;
+        document.getElementById('sel-standoff').value = '0';
         cfg.mounting = 'flush';
         document.getElementById('sel-mounting').value = 'flush';
       } else if (sys === 'pushthru') {
-        cfg.returnDepthIn = 5;
-        document.getElementById('sel-return-depth').value = '5';
+        cfg.returnDepthIn = 6;
+        document.getElementById('sel-return-depth').value = '6';
+        cfg.standoffIn = 0;
+        document.getElementById('sel-standoff').value = '0';
+        cfg.mounting = 'backer';
+        document.getElementById('sel-mounting').value = 'backer';
       }
+
+      if (sys === 'monument' && prevSys !== 'monument') {
+        photoCalibrator.setDefaultAnchorForSystem('monument');
+      } else if (sys !== 'monument' && prevSys === 'monument') {
+        photoCalibrator.setDefaultAnchorForSystem('wall');
+      }
+
       updateAllViews();
     });
   });
