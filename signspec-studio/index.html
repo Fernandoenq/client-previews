@@ -180,6 +180,15 @@
               </div>
 
               <div class="spec-row">
+                <label class="spec-lbl" for="sel-logo-shape">Cabinet Shape</label>
+                <select id="sel-logo-shape" class="select-box">
+                  <option value="rect" selected>Square / Rectangular Box</option>
+                  <option value="circle">Circular / Oval Medallion</option>
+                  <option value="cutout">Contour Cutout Emblem</option>
+                </select>
+              </div>
+
+              <div class="spec-row">
                 <span class="spec-lbl">Logo Box (W × H)</span>
                 <div class="ft-in-pair">
                   <div class="unit-wrap">
@@ -378,105 +387,130 @@
 
           <!-- PANE 3: MOUNTING, RACEWAY, RETURN DEPTH & SUBSTRATE -->
           <section class="insp-pane" id="ipane-wall" hidden>
-            <h2 class="spec-section-head">
-              <span>Mounting &amp; Metal Fabrication</span>
-              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
-            </h2>
+            <div id="wall-mount-only-block">
+              <h2 class="spec-section-head">
+                <span>Mounting &amp; Metal Fabrication</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
 
-            <div class="spec-row">
-              <label class="spec-lbl" for="sel-mounting">Mounting Method</label>
-              <select id="sel-mounting" class="select-box">
-                <option value="raceway" selected>Aluminum Raceway Box</option>
-                <option value="flush">Flush Direct Stud (Remote)</option>
-                <option value="backer">ACM / Alum Backer Pan</option>
-                <option value="raceway_backer">Raceway on Backer Pan</option>
-              </select>
-            </div>
+              <div class="spec-row" id="row-mounting-method">
+                <label class="spec-lbl" for="sel-mounting">Mounting Method</label>
+                <select id="sel-mounting" class="select-box">
+                  <option value="raceway" selected>Aluminum Raceway Box</option>
+                  <option value="flush">Flush Direct Stud (Remote)</option>
+                  <option value="backer">ACM / Alum Backer Pan</option>
+                  <option value="raceway_backer">Raceway on Backer Pan</option>
+                </select>
+              </div>
 
-            <div class="spec-row">
-              <label class="spec-lbl" for="sel-return-depth">Return / Plate</label>
-              <select id="sel-return-depth" class="select-box">
-                <option value="0.5">0.5&quot; Cut Acrylic / Alum</option>
-                <option value="1">1.0&quot; Dimensional Plate</option>
-                <option value="2">2.0&quot; Formed Dimensional</option>
-                <option value="3">3.0&quot; Shallow UL Return</option>
-                <option value="4">4.0&quot; Medium UL Return</option>
-                <option value="5" selected>5.0&quot; Standard UL Return</option>
-                <option value="6">6.0&quot; Deep UL Return</option>
-                <option value="8">8.0&quot; Cabinet Depth</option>
-              </select>
-            </div>
+              <div class="spec-row" id="row-return-depth">
+                <label class="spec-lbl" for="sel-return-depth">Return / Plate</label>
+                <select id="sel-return-depth" class="select-box">
+                  <option value="0.5">0.5&quot; Cut Acrylic / Alum</option>
+                  <option value="1">1.0&quot; Dimensional Plate</option>
+                  <option value="2">2.0&quot; Formed Dimensional</option>
+                  <option value="3">3.0&quot; Shallow UL Return</option>
+                  <option value="4">4.0&quot; Medium UL Return</option>
+                  <option value="5" selected>5.0&quot; Standard UL Return</option>
+                  <option value="6">6.0&quot; Deep UL Return</option>
+                  <option value="8">8.0&quot; Cabinet Depth</option>
+                </select>
+              </div>
 
-            <div class="spec-row">
-              <label class="spec-lbl" for="sel-trim-size">Trim Cap &amp; Coil</label>
-              <select id="sel-trim-size" class="select-box">
-                <option value="1" selected>1&quot; Trim · .040 Alum</option>
-                <option value="0.75">3/4&quot; Trim · .040 Alum</option>
-                <option value="1.0_050">1&quot; Trim · .050 Heavy</option>
-              </select>
-            </div>
+              <div class="spec-row" id="row-trim-size">
+                <label class="spec-lbl" for="sel-trim-size">Trim Cap &amp; Coil</label>
+                <select id="sel-trim-size" class="select-box">
+                  <option value="1" selected>1&quot; Trim · .040 Alum</option>
+                  <option value="0.75">3/4&quot; Trim · .040 Alum</option>
+                  <option value="1.0_050">1&quot; Trim · .050 Heavy</option>
+                </select>
+              </div>
 
-            <div id="raceway-dims-row">
-              <div class="spec-row">
-                <span class="spec-lbl">Raceway (H × D)</span>
-                <div class="ft-in-pair">
-                  <div class="unit-wrap">
-                    <input type="number" id="inp-rw-h" class="unit-input" min="4" max="14" step="0.5" value="7" aria-label="Raceway height inches" />
-                    <span class="unit-suffix">H in</span>
-                  </div>
-                  <div class="unit-wrap">
-                    <input type="number" id="inp-rw-d" class="unit-input" min="3" max="10" step="0.5" value="5" aria-label="Raceway depth inches" />
-                    <span class="unit-suffix">D in</span>
+              <div id="raceway-dims-row">
+                <div class="spec-row">
+                  <span class="spec-lbl">Raceway (H × D)</span>
+                  <div class="ft-in-pair">
+                    <div class="unit-wrap">
+                      <input type="number" id="inp-rw-h" class="unit-input" min="4" max="14" step="0.5" value="7" aria-label="Raceway height inches" />
+                      <span class="unit-suffix">H in</span>
+                    </div>
+                    <div class="unit-wrap">
+                      <input type="number" id="inp-rw-d" class="unit-input" min="3" max="10" step="0.5" value="5" aria-label="Raceway depth inches" />
+                      <span class="unit-suffix">D in</span>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
 
-            <div class="spec-row">
-              <label class="spec-lbl" for="sel-standoff">Standoff Spacer</label>
-              <select id="sel-standoff" class="select-box">
-                <option value="0" selected>0&quot; Flush to Surface</option>
-                <option value="1">1.0&quot; Drainage Spacer</option>
-                <option value="1.5">1.5&quot; Halo Standoff</option>
-                <option value="2">2.0&quot; Wide Halo Gap</option>
-              </select>
-            </div>
+              <div class="spec-row" id="row-standoff">
+                <label class="spec-lbl" for="sel-standoff">Standoff Spacer</label>
+                <select id="sel-standoff" class="select-box">
+                  <option value="0" selected>0&quot; Flush to Surface</option>
+                  <option value="1">1.0&quot; Drainage Spacer</option>
+                  <option value="1.5">1.5&quot; Halo Standoff</option>
+                  <option value="2">2.0&quot; Wide Halo Gap</option>
+                </select>
+              </div>
 
-            <div class="spec-row">
-              <label class="spec-lbl" for="inp-backer-pad">Backer Margin</label>
-              <div class="unit-wrap">
-                <input type="number" id="inp-backer-pad" class="unit-input" min="2" max="24" step="0.5" value="6" />
-                <span class="unit-suffix">in</span>
+              <div class="spec-row" id="row-backer-pad">
+                <label class="spec-lbl" for="inp-backer-pad">Backer Margin</label>
+                <div class="unit-wrap">
+                  <input type="number" id="inp-backer-pad" class="unit-input" min="2" max="24" step="0.5" value="6" />
+                  <span class="unit-suffix">in</span>
+                </div>
+              </div>
+
+              <h2 class="spec-section-head">
+                <span>Wall Substrate &amp; Site Access</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-substrate">Wall Substrate</label>
+                <select id="sel-substrate" class="select-box">
+                  <option value="brick">Brick / CMU Masonry</option>
+                  <option value="eifs">EIFS / Foam Stucco</option>
+                  <option value="tiltwall">Tilt-Wall Concrete</option>
+                  <option value="metal">Ribbed Metal Panel</option>
+                  <option value="wood">Wood / Hardie Siding</option>
+                  <option value="drywall">Interior Drywall</option>
+                </select>
+              </div>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-rear-access">Rear Wall Access</label>
+                <select id="sel-rear-access" class="select-box">
+                  <option value="accessible">Accessible Attic / Drop Ceiling</option>
+                  <option value="sealed">Sealed Parapet / No Rear Access</option>
+                </select>
               </div>
             </div>
 
-            <h2 class="spec-section-head">
-              <span>Wall Substrate &amp; Site Access</span>
-              <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
-            </h2>
+            <div id="monument-mount-block" hidden>
+              <h2 class="spec-section-head">
+                <span>Monument Foundation &amp; Wind Spec</span>
+                <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.6" /></svg>
+              </h2>
 
-            <div class="spec-row">
-              <label class="spec-lbl" for="sel-substrate">Wall Substrate</label>
-              <select id="sel-substrate" class="select-box">
-                <option value="brick">Brick / CMU Masonry</option>
-                <option value="eifs">EIFS / Foam Stucco</option>
-                <option value="tiltwall">Tilt-Wall Concrete</option>
-                <option value="metal">Ribbed Metal Panel</option>
-                <option value="wood">Wood / Hardie Siding</option>
-                <option value="drywall">Interior Drywall</option>
-              </select>
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-mon-footing">Pier Foundation</label>
+                <select id="sel-mon-footing" class="select-box">
+                  <option value="pier" selected>36&quot;-42&quot; Poured Pier + J-Bolts</option>
+                  <option value="pad">Anchor Plate on Existing Pad</option>
+                </select>
+              </div>
+
+              <div class="spec-row">
+                <label class="spec-lbl" for="sel-mon-wind">ASCE 7 Wind Calc</label>
+                <select id="sel-mon-wind" class="select-box">
+                  <option value="standard" selected>115 mph Standard Commercial</option>
+                  <option value="stamped">PE Stamped Structural Calc</option>
+                </select>
+              </div>
             </div>
 
             <div class="spec-row">
-              <label class="spec-lbl" for="sel-rear-access">Rear Wall Access</label>
-              <select id="sel-rear-access" class="select-box">
-                <option value="accessible">Accessible Attic / Drop Ceiling</option>
-                <option value="sealed">Sealed Parapet / No Rear Access</option>
-              </select>
-            </div>
-
-            <div class="spec-row">
-              <label class="spec-lbl" for="sel-obstruction">Truck Ground</label>
+              <label class="spec-lbl" for="sel-obstruction">Crane / Truck</label>
               <select id="sel-obstruction" class="select-box">
                 <option value="clear">Clear Curbside / Parking</option>
                 <option value="setback_obstruction">Deep Canopy / Slope Setback</option>
@@ -492,11 +526,24 @@
             </h2>
 
             <div class="spec-row-stack">
-              <span class="spec-lbl">Acrylic / Front Face Pigment</span>
+              <span class="spec-lbl">Line 1 &amp; Primary Face Pigment</span>
               <div class="swatch-row" id="face-swatches"></div>
               <div style="display:flex;gap:6px;align-items:center;">
-                <input type="color" id="inp-face-custom" class="color-picker-cell" value="#F8FAFC" aria-label="Custom face color" />
+                <input type="color" id="inp-face-custom" class="color-picker-cell" value="#F8FAFC" aria-label="Custom Line 1 face color" />
                 <input type="text" id="inp-pms-note" class="input-text" placeholder="PMS / 3M Vinyl code (optional)" />
+              </div>
+            </div>
+
+            <div class="spec-row-stack" id="line2-color-section">
+              <div class="spec-lbl-bar">
+                <span class="spec-lbl">Line 2 Sub-Copy Pigment</span>
+                <label class="spec-check-lbl">
+                  <input type="checkbox" id="chk-l2-same-color" checked /> Match Line 1
+                </label>
+              </div>
+              <div id="l2-color-controls" style="display:flex;flex-direction:column;gap:6px;" hidden>
+                <div class="swatch-row" id="l2-swatches"></div>
+                <input type="color" id="inp-l2-custom" class="color-picker-cell" style="width:100%;" value="#F8FAFC" aria-label="Custom Line 2 face color" />
               </div>
             </div>
 
@@ -622,7 +669,7 @@
 
               <div class="spec-row-stack" style="gap:8px;">
                 <label class="spec-check-lbl">
-                  <input type="checkbox" id="chk-auto-download" checked /> Auto-download 11&quot;×17&quot; Vector .SVG Packet
+                  <input type="checkbox" id="chk-auto-download" checked /> Auto-download Complete Dossier (.HTML w/ CAD + Photo + Logo)
                 </label>
                 <p id="quote-form-msg" style="margin:0;font-size:0.75rem;font-weight:600;" hidden></p>
                 <button type="submit" class="btn btn-brand" style="height:36px;width:100%;">
@@ -632,7 +679,7 @@
 
                 <!-- MULTI-CHANNEL ZERO-FAIL DISPATCH PANEL -->
                 <div id="dispatch-panel" class="dispatch-panel" hidden>
-                  <div class="dispatch-title">Packet &amp; Live CAD Re-Open Link Ready — Choose Delivery Channel:</div>
+                  <div class="dispatch-title" id="dispatch-title-note">Packet &amp; Live CAD Re-Open Link Ready — Choose Delivery Channel:</div>
                   <a id="lnk-dispatch-gmail" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-brand" style="width:100%;text-decoration:none;">
                     Send via Gmail Web (1-Click)
                   </a>
@@ -646,9 +693,10 @@
                 </div>
 
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-                  <button type="button" class="btn" id="btn-copy-spec-text">Copy Spec Text</button>
-                  <button type="button" class="btn" id="btn-form-print-pdf">Save 11&quot;×17&quot; PDF</button>
+                  <button type="button" class="btn" id="btn-download-dossier">Save Dossier (.HTML)</button>
+                  <button type="button" class="btn" id="btn-form-print-pdf">Save 2-Sheet PDF</button>
                 </div>
+                <button type="button" class="btn" id="btn-copy-spec-text" style="width:100%;">Copy Text Takeoff + Live CAD Link</button>
               </div>
             </form>
           </section>
@@ -658,24 +706,32 @@
       <!-- RIGHT CONTINUOUS SWISS CONSTRUCTION STAGE -->
       <section class="cad-stage" id="cad-stage-root" data-grid="on" aria-label="Interactive Sign CAD Sheet">
         <!-- SLIM 36PX INLINE GATE & CONSTRUCTION CONTROLS -->
-        <div class="stage-toolbar">
-          <div class="inline-gate-wrap" id="warnings-container" aria-live="polite">
-            <span class="gate-indicator ok">UL / LEASE PASS</span>
-            <span class="gate-detail-text">Clearances, LED stroke width, UL Class 2 loading, and mounting access compliant.</span>
-          </div>
+        <div class="stage-toolbar-wrap">
+          <div class="stage-toolbar">
+            <div class="inline-gate-wrap" id="warnings-container" aria-live="polite">
+              <span class="gate-indicator ok">UL / LEASE PASS</span>
+              <span class="gate-detail-text">Clearances, LED stroke width, UL Class 2 loading, and mounting access compliant.</span>
+            </div>
 
-          <div class="stage-controls-cluster">
-            <button type="button" class="btn" id="btn-reset-spec" title="Reset configuration to default shop sample">
-              Reset
-            </button>
-            <button type="button" class="btn" id="btn-toggle-grid" aria-pressed="true" title="Toggle visible Swiss construction grid">
-              Grid: On
-            </button>
-            <div class="segmented-toggle" role="group" aria-label="Lighting Preview Mode">
-              <button type="button" class="btn btn-ink-active" id="btn-day-mode" aria-pressed="true">Daylight</button>
-              <button type="button" class="btn" id="btn-night-mode" aria-pressed="false">Night LED</button>
+            <div class="stage-controls-cluster">
+              <button type="button" class="btn" id="btn-toggle-budget" aria-pressed="true" title="Show or hide preliminary turnkey budget range">
+                Budget: On
+              </button>
+              <button type="button" class="btn" id="btn-reset-spec" title="Reset configuration to default shop sample">
+                Reset
+              </button>
+              <button type="button" class="btn" id="btn-toggle-grid" aria-pressed="true" title="Toggle visible Swiss construction grid">
+                Grid: On
+              </button>
+              <div class="segmented-toggle" role="group" aria-label="Lighting Preview Mode">
+                <button type="button" class="btn btn-ink-active" id="btn-day-mode" aria-pressed="true">Daylight</button>
+                <button type="button" class="btn" id="btn-night-mode" aria-pressed="false">Night LED</button>
+              </div>
             </div>
           </div>
+
+          <!-- EXPANDABLE FULL WARNINGS DRAWER (TOUCH & KEYBOARD ACCESSIBLE) -->
+          <div id="warnings-drawer" class="warnings-drawer" hidden></div>
         </div>
 
         <!-- VIEW 1 & 2: FLUSH TWO-PLATE DUAL CAD / FRONT ELEVATION -->
@@ -712,16 +768,26 @@
             </div>
 
             <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-              <span style="font-size:0.72rem;font-weight:700;text-transform:uppercase;">Ref A–B:</span>
-              <div class="unit-wrap" style="width:68px;height:28px;">
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;">Ref A–B:</span>
+              <div class="unit-wrap" style="width:74px;height:28px;">
                 <input type="number" id="inp-ref-ft" class="unit-input" min="1" max="100" value="6" aria-label="Reference feet" />
                 <span class="unit-suffix">ft</span>
               </div>
-              <div class="unit-wrap" style="width:68px;height:28px;">
+              <div class="unit-wrap" style="width:70px;height:28px;">
                 <input type="number" id="inp-ref-in" class="unit-input" min="0" max="11" value="0" aria-label="Reference inches" />
                 <span class="unit-suffix">in</span>
               </div>
-              <button type="button" class="btn" id="btn-export-photo-png">Export Proof (.PNG)</button>
+              <span style="font-size:11px;font-weight:700;text-transform:uppercase;margin-left:4px;">Angle:</span>
+              <div class="unit-wrap" style="width:84px;height:28px;">
+                <input type="number" id="inp-photo-tilt" class="unit-input" min="-35" max="35" step="1" value="0" aria-label="Wall tilt degrees" />
+                <span class="unit-suffix">deg</span>
+              </div>
+              <div class="unit-wrap" style="width:78px;height:28px;">
+                <input type="number" id="inp-photo-persp" class="unit-input" min="45" max="100" step="5" value="100" aria-label="Perspective foreshortening percent" />
+                <span class="unit-suffix">%</span>
+              </div>
+              <button type="button" class="btn" id="btn-photo-flat" title="Reset wall angle to 0 deg flat">0° Flat</button>
+              <button type="button" class="btn" id="btn-export-photo-png">Export (.PNG)</button>
             </div>
           </div>
 
@@ -730,20 +796,21 @@
           </div>
         </div>
 
-        <!-- VIEW 4: 11x17 LANDSCAPE SUBMITTAL SHEET PREVIEW -->
+        <!-- VIEW 4: 11x17 LANDSCAPE SUBMITTAL SHEET PREVIEW (2-SHEET PACKET: A-101 CAD + A-102 PHOTO) -->
         <div id="stage-submittal-view" class="submittal-workbench" hidden>
           <div class="submittal-bar">
             <div>
-              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.03em;">ANSI B (11&quot;×17&quot; Landscape) Pre-Submittal Sheet</strong>
-              <span style="font-size:0.73rem;color:var(--ink-muted);margin-left:8px;">Vector-ready for Illustrator, CorelDRAW, FlexiSIGN &amp; AutoCAD.</span>
+              <strong style="font-size:0.78rem;text-transform:uppercase;letter-spacing:0.03em;">ANSI B (11&quot;×17&quot;) 2-Sheet Submittal Packet (A-101 CAD + A-102 Photo Proof)</strong>
+              <span style="font-size:0.73rem;color:var(--ink-muted);margin-left:8px;">5-Layer Vector .SVG for Illustrator/AutoCAD + 2-Page PDF.</span>
             </div>
-            <div style="display:flex;gap:6px;">
-              <button type="button" class="btn" id="btn-sub-svg">Download Vector .SVG</button>
-              <button type="button" class="btn btn-brand" id="btn-sub-pdf">Print / Save PDF</button>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn" id="btn-sub-dossier">Download Dossier (.HTML)</button>
+              <button type="button" class="btn" id="btn-sub-svg">Download A-101 (.SVG)</button>
+              <button type="button" class="btn btn-brand" id="btn-sub-pdf">Print 2-Sheet PDF</button>
             </div>
           </div>
           <div class="submittal-scroll-pane">
-            <div id="submittal-sheet-holder"></div>
+            <div id="submittal-sheet-holder" class="submittal-sheets-stack"></div>
           </div>
         </div>
       </section>
@@ -783,6 +850,14 @@
         <strong class="tele-val" id="t-legibility">42ft Bucket · 220 ft</strong>
       </div>
 
+      <div class="tele-cell" id="tele-budget-cell">
+        <div class="tele-head-row">
+          <span class="tele-lbl">Est. Turnkey Range</span>
+          <span class="tele-sub">Prelim. Survey Est.</span>
+        </div>
+        <strong class="tele-val" id="t-budget">$4,650 – $5,850</strong>
+      </div>
+
       <div class="tele-cell tele-cell-gate" id="tele-gate-cell">
         <div class="tele-head-row">
           <span class="tele-lbl">Pre-Permit Gate</span>
@@ -820,9 +895,9 @@
     </div>
   </div>
 
-  <script src="tenants.js?v=4"></script>
-  <script src="cad-engine.js?v=4"></script>
-  <script src="photo-calibrator.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="tenants.js?v=5"></script>
+  <script src="cad-engine.js?v=5"></script>
+  <script src="photo-calibrator.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

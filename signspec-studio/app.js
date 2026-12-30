@@ -3,7 +3,11 @@
 
   const tenant = window.getActiveSignTenant();
   const Cad = window.SignSpecCad;
-  const DRAFT_KEY = `signspec_draft_v4_${tenant.slug}`;
+  const DRAFT_KEY = `signspec_draft_v5_${tenant.slug}`;
+  const IDB_NAME = 'SignSpecMediaDB';
+  const IDB_STORE = 'assets';
+  const IDB_LOGO_KEY = `logo_${tenant.slug}`;
+  const IDB_PHOTO_KEY = `photo_${tenant.slug}`;
 
   document.title = `${tenant.shopName} — SignSpec™ UL 48 CAD Elevation, Photo Scale & Submittal`;
 
@@ -27,11 +31,77 @@
     elSnipIframe.textContent = `<iframe src="https://${tenant.subdomainPreview}" style="width:100%;min-height:860px;border:0;" loading="lazy"></iframe>`;
   }
 
+  // ==========================================================================
+  // INDEXED-DB MEDIA PERSISTENCE (PRESERVES UPLOADED PHOTO & LOGO ON REFRESH)
+  // ==========================================================================
+
+  function openMediaDb() {
+    return new Promise(function (resolve) {
+      if (typeof indexedDB === 'undefined') {
+        resolve(null);
+        return;
+      }
+      try {
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = function (ev) {
+          const db = ev.target.result;
+          if (!db.objectStoreNames.contains(IDB_STORE)) {
+            db.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = function (ev) {
+          resolve(ev.target.result);
+        };
+        req.onerror = function () {
+          resolve(null);
+        };
+      } catch (_e) {
+        resolve(null);
+      }
+    });
+  }
+
+  function idbSetAsset(key, val) {
+    openMediaDb().then(function (db) {
+      if (!db) return;
+      try {
+        const tx = db.transaction(IDB_STORE, 'readwrite');
+        if (val) tx.objectStore(IDB_STORE).put(val, key);
+        else tx.objectStore(IDB_STORE).delete(key);
+      } catch (_e) {}
+    });
+  }
+
+  function idbGetAsset(key) {
+    return openMediaDb().then(function (db) {
+      if (!db) return '';
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = function () {
+            resolve(req.result || '');
+          };
+          req.onerror = function () {
+            resolve('');
+          };
+        } catch (_e) {
+          resolve('');
+        }
+      });
+    });
+  }
+
   function createDefaultConfig() {
+    const pricingEnabled =
+      !tenant.pricing || tenant.pricing.enabledByDefault !== false;
     return {
       viewMode: 'dual',
       inspectorTab: 'type',
       showGrid: true,
+      showBudget: pricingEnabled,
+      warningsExpanded: false,
+
       system: 'frontlit',
       line1: 'APEX MEDICAL',
       line2Enabled: true,
@@ -40,6 +110,7 @@
       fontId: 'sans_bold',
       tracking: 'normal',
       logoMode: 'left',
+      logoShape: 'rect',
       logoWidthIn: 28,
       logoHeightIn: 28,
       logoGapIn: 8,
@@ -62,6 +133,8 @@
       monBaseHeightIn: 24,
       monFaces: 'double',
       monAddress: '10720 N. STEMMONS FWY',
+      monFooting: 'pier',
+      monWind: 'standard',
 
       speedMph: 35,
       mounting: 'raceway',
@@ -77,6 +150,8 @@
       obstruction: 'clear',
 
       faceColor: '#F8FAFC',
+      line2SameColor: true,
+      line2Color: '#F8FAFC',
       pmsNote: '',
       returnColor: '#181B20',
       trimColor: '#181B20',
@@ -106,6 +181,9 @@
 
   const photoCanvas = document.getElementById('photo-calibrator-canvas');
   const photoCalibrator = window.createSignPhotoCalibrator(photoCanvas, function () {
+    if (cfg.viewMode === 'submittal') {
+      renderSubmittalSheetsDom();
+    }
     scheduleDraftSave();
   });
 
@@ -115,6 +193,7 @@
 
   const CODEC_MAP = [
     ['s', 'system'],
+    ['bg', 'showBudget'],
     ['l1', 'line1'],
     ['l2e', 'line2Enabled'],
     ['l2', 'line2'],
@@ -122,6 +201,7 @@
     ['fn', 'fontId'],
     ['tr', 'tracking'],
     ['lm', 'logoMode'],
+    ['ls', 'logoShape'],
     ['lw', 'logoWidthIn'],
     ['lh', 'logoHeightIn'],
     ['fw', 'fasciaWidthIn'],
@@ -139,6 +219,8 @@
     ['mb', 'monBaseHeightIn'],
     ['mf', 'monFaces'],
     ['ma', 'monAddress'],
+    ['mft', 'monFooting'],
+    ['mwn', 'monWind'],
     ['sp', 'speedMph'],
     ['mt', 'mounting'],
     ['rd', 'returnDepthIn'],
@@ -152,6 +234,8 @@
     ['ra', 'rearAccess'],
     ['ob', 'obstruction'],
     ['fc', 'faceColor'],
+    ['l2s', 'line2SameColor'],
+    ['l2c', 'line2Color'],
     ['pm', 'pmsNote'],
     ['rc', 'returnColor'],
     ['tm', 'trimColor'],
@@ -259,6 +343,7 @@
     document.getElementById('sel-font').value = cfg.fontId;
     document.getElementById('sel-tracking').value = cfg.tracking;
     document.getElementById('sel-logo-mode').value = cfg.logoMode;
+    document.getElementById('sel-logo-shape').value = cfg.logoShape || 'rect';
     document.getElementById('inp-logo-w').value = String(cfg.logoWidthIn);
     document.getElementById('inp-logo-h').value = String(cfg.logoHeightIn);
 
@@ -279,6 +364,8 @@
     document.getElementById('inp-mon-base').value = String(cfg.monBaseHeightIn);
     document.getElementById('sel-mon-faces').value = cfg.monFaces;
     document.getElementById('inp-mon-addr').value = cfg.monAddress;
+    document.getElementById('sel-mon-footing').value = cfg.monFooting || 'pier';
+    document.getElementById('sel-mon-wind').value = cfg.monWind || 'standard';
     document.getElementById('sel-speed').value = String(cfg.speedMph);
 
     document.getElementById('sel-mounting').value = cfg.mounting;
@@ -294,6 +381,8 @@
     document.getElementById('sel-obstruction').value = cfg.obstruction;
 
     document.getElementById('inp-face-custom').value = cfg.faceColor;
+    document.getElementById('chk-l2-same-color').checked = cfg.line2SameColor !== false;
+    document.getElementById('inp-l2-custom').value = cfg.line2Color || '#F8FAFC';
     document.getElementById('inp-pms-note').value = cfg.pmsNote;
     document.getElementById('sel-return-col').value = cfg.returnColor;
     document.getElementById('sel-trim-col').value = cfg.trimColor;
@@ -315,47 +404,101 @@
 
     const cal = photoCalibrator.getCalibrationSnapshot();
     setFtInPairDom('inp-ref-ft', 'inp-ref-in', cal.ri || 72);
+    document.getElementById('inp-photo-tilt').value = String(cal.td || 0);
+    document.getElementById('inp-photo-persp').value = String(cal.pp || 100);
   }
 
   function restoreInitialState() {
+    let loadedFromUrl = false;
     const hash = window.location.hash || '';
     if (hash.indexOf('#spec=') === 0) {
       try {
         const raw = fromBase64Url(hash.slice(6));
         if (applyCompactSnapshot(JSON.parse(raw))) {
           hydrateDomFromConfig();
-          return;
+          loadedFromUrl = true;
         }
       } catch (_e) {}
     }
-    try {
-      const saved = localStorage.getItem(DRAFT_KEY);
-      if (saved && applyCompactSnapshot(JSON.parse(saved))) {
-        hydrateDomFromConfig();
-      }
-    } catch (_e) {}
+
+    let savedSnap = null;
+    if (!loadedFromUrl) {
+      try {
+        const saved = localStorage.getItem(DRAFT_KEY);
+        if (saved) {
+          savedSnap = JSON.parse(saved);
+          if (applyCompactSnapshot(savedSnap)) {
+            hydrateDomFromConfig();
+          }
+        }
+      } catch (_e) {}
+    }
+
+    // Restore uploaded custom Logo & Building Photo from IndexedDB across F5 refreshes
+    if (!loadedFromUrl) {
+      idbGetAsset(IDB_LOGO_KEY).then(function (logoUrl) {
+        if (logoUrl) {
+          cfg.logoDataUrl = logoUrl;
+          photoCalibrator.syncLogoDataUrl(logoUrl);
+          updateAllViews();
+        }
+      });
+      idbGetAsset(IDB_PHOTO_KEY).then(function (photoUrl) {
+        if (photoUrl) {
+          photoCalibrator.restoreCustomPhotoDataUrl(photoUrl, savedSnap && savedSnap.cal);
+        }
+      });
+    }
   }
 
   const swatchContainer = document.getElementById('face-swatches');
+  const l2SwatchContainer = document.getElementById('l2-swatches');
+
   function renderSwatches() {
-    if (!swatchContainer) return;
-    swatchContainer.innerHTML = Cad.ACRYLIC_SWATCHES.map(function (sw) {
-      const active = cfg.faceColor.toUpperCase() === sw.hex.toUpperCase();
-      return `<button type="button" class="swatch-btn ${
-        active ? 'is-active' : ''
-      }" data-swatch-hex="${sw.hex}" data-swatch-name="${sw.name}" title="${
-        sw.name
-      }" aria-label="${sw.name}" style="background:${sw.hex};"></button>`;
-    }).join('');
+    if (swatchContainer) {
+      swatchContainer.innerHTML = Cad.ACRYLIC_SWATCHES.map(function (sw) {
+        const active = cfg.faceColor.toUpperCase() === sw.hex.toUpperCase();
+        return `<button type="button" class="swatch-btn ${
+          active ? 'is-active' : ''
+        }" data-swatch-hex="${sw.hex}" title="${sw.name}" aria-label="Line 1 ${
+          sw.name
+        }" style="background:${sw.hex};"></button>`;
+      }).join('');
+    }
+    if (l2SwatchContainer) {
+      l2SwatchContainer.innerHTML = Cad.ACRYLIC_SWATCHES.map(function (sw) {
+        const active = (cfg.line2Color || '').toUpperCase() === sw.hex.toUpperCase();
+        return `<button type="button" class="swatch-btn ${
+          active ? 'is-active' : ''
+        }" data-l2-swatch-hex="${sw.hex}" title="${sw.name}" aria-label="Line 2 ${
+          sw.name
+        }" style="background:${sw.hex};"></button>`;
+      }).join('');
+    }
   }
 
   function updateConditionalVisibility() {
     const isMon = cfg.system === 'monument';
     const isNonLit = cfg.system === 'dimensional';
+    const isPushThru = cfg.system === 'pushthru';
     const hasLogo = cfg.logoMode !== 'none';
+
+    // Filter Raceway options out when Non-Illuminated Dimensional Plate is selected
+    const mountSel = document.getElementById('sel-mounting');
+    Array.prototype.forEach.call(mountSel.options, function (opt) {
+      if (opt.value === 'raceway' || opt.value === 'raceway_backer') {
+        opt.disabled = isNonLit || isPushThru;
+      }
+    });
+    if ((isNonLit || isPushThru) && (cfg.mounting === 'raceway' || cfg.mounting === 'raceway_backer')) {
+      cfg.mounting = isPushThru ? 'backer' : 'flush';
+      mountSel.value = cfg.mounting;
+    }
+
     const usesRw =
       !isMon &&
-      cfg.system !== 'pushthru' &&
+      !isPushThru &&
+      !isNonLit &&
       (cfg.mounting === 'raceway' || cfg.mounting === 'raceway_backer');
 
     document.getElementById('storefront-dims-block').hidden = isMon;
@@ -363,11 +506,22 @@
     document.getElementById('width-mode-card').hidden = isMon;
     document.getElementById('fascia-offset-card').hidden = isMon;
     document.getElementById('locked-width-card').hidden = cfg.widthMode !== 'locked' || isMon;
+
+    // Context-aware Mount Tab (hides wall/trim fields when Monument, Dimensional, or Push-Thru active)
+    document.getElementById('wall-mount-only-block').hidden = isMon;
+    document.getElementById('monument-mount-block').hidden = !isMon;
+    document.getElementById('row-trim-size').hidden = isNonLit || isPushThru || cfg.system === 'halo';
+    document.getElementById('row-standoff').hidden = isPushThru;
+    document.getElementById('raceway-dims-row').hidden = !usesRw;
+    document.getElementById('row-backer-pad').hidden =
+      !isPushThru && cfg.mounting !== 'backer' && cfg.mounting !== 'raceway_backer';
+
     document.getElementById('logo-upload-controls').style.display = hasLogo ? 'flex' : 'none';
     document.getElementById('inp-line2').disabled = !cfg.line2Enabled;
     document.getElementById('inp-l2-h').disabled = !cfg.line2Enabled;
+    document.getElementById('line2-color-section').hidden = !cfg.line2Enabled;
+    document.getElementById('l2-color-controls').hidden = cfg.line2SameColor !== false;
     document.getElementById('ul-electrical-block').hidden = isNonLit;
-    document.getElementById('raceway-dims-row').hidden = !usesRw;
 
     const frontTitle = document.getElementById('front-card-title');
     const sideTitle = document.getElementById('side-card-title');
@@ -379,7 +533,7 @@
     if (sideTitle) {
       sideTitle.textContent = isMon
         ? 'VIEW B — 1:5 MONUMENT & PIER FOOTING SECTION'
-        : cfg.system === 'pushthru'
+        : isPushThru
         ? 'VIEW B — 1:5 CNC PUSH-THRU CABINET SECTION'
         : 'VIEW B — 1:5 WALL & UL 48 SECTION';
     }
@@ -391,6 +545,131 @@
     if (spec.indexOf('65ft') !== -1) return '65ft Sign Crane';
     if (spec.indexOf('42ft') !== -1) return '42ft Bucket';
     return 'Step Ladders';
+  }
+
+  function buildTwoSheetSubmittalHtml() {
+    const sheet1 = Cad.buildCompleteSubmittalSvg(cfg, latestEng, tenant);
+    const photoUrl = photoCalibrator.state && photoCalibrator.state.hasImage
+      ? photoCalibrator.exportPngDataUrl(true)
+      : '';
+    const sheet2 = Cad.buildPhotoSubmittalSheetSvg(
+      cfg,
+      latestEng,
+      tenant,
+      photoUrl,
+      photoCalibrator.getCalibrationSnapshot()
+    );
+    return {
+      sheet1,
+      sheet2,
+      combinedPreviewHtml: `<div class="submittal-sheet-frame">${sheet1}</div><div class="submittal-sheet-frame">${sheet2}</div>`,
+      combinedPrintHtml: `<div class="print-sheet-page">${sheet1}</div><div class="print-sheet-page">${sheet2}</div>`
+    };
+  }
+
+  function renderSubmittalSheetsDom() {
+    const sheets = buildTwoSheetSubmittalHtml();
+    if (cfg.viewMode === 'submittal') {
+      document.getElementById('submittal-sheet-holder').innerHTML = sheets.combinedPreviewHtml;
+    }
+    document.getElementById('print-only-submittal').innerHTML = sheets.combinedPrintHtml;
+  }
+
+  function updateTelemetryAndGateDom(e) {
+    const budget = Cad.solveBudgetEstimate(cfg, e, tenant);
+    const teleStrip = document.querySelector('.telemetry-strip');
+    const budgetCell = document.getElementById('tele-budget-cell');
+    const budgetBtn = document.getElementById('btn-toggle-budget');
+
+    if (budgetCell && teleStrip) {
+      budgetCell.hidden = !cfg.showBudget;
+      teleStrip.classList.toggle('no-budget', !cfg.showBudget);
+      document.getElementById('t-budget').textContent = budget.formattedRange;
+    }
+    if (budgetBtn) {
+      budgetBtn.textContent = cfg.showBudget ? 'Budget: On' : 'Budget: Off';
+      budgetBtn.setAttribute('aria-pressed', cfg.showBudget ? 'true' : 'false');
+    }
+
+    document.getElementById('t-area').textContent = `${Cad.formatFtIn(
+      e.overallWidthIn,
+      true
+    )} × ${Cad.formatFtIn(e.overallHeightIn, true)} · ${e.signAreaSqFt.toFixed(1)} SF`;
+
+    document.getElementById('t-ratio').textContent = e.isMonument
+      ? `${cfg.monFaces === 'double' ? 'Double' : 'Single'}-Sided Monument`
+      : `${e.widthRatioPct.toFixed(1)}% span · ${e.areaRatioPct.toFixed(1)}% area`;
+
+    document.getElementById('t-clearances').textContent = e.isMonument
+      ? `Base ${Cad.formatFtIn(cfg.monBaseHeightIn)}`
+      : `T ${Cad.formatInchesOnly(e.topClearanceIn)} · B ${Cad.formatInchesOnly(
+          e.bottomClearanceIn
+        )}`;
+    document.getElementById('t-side-clear').textContent = e.isMonument
+      ? cfg.monFooting === 'pad'
+        ? 'Existing Concrete Pad'
+        : '36"-42" Concrete Pier'
+      : `L ${Cad.formatFtIn(e.leftClearanceIn)} · R ${Cad.formatFtIn(e.rightClearanceIn)}`;
+
+    document.getElementById('t-elec').textContent = e.isIlluminated
+      ? `${e.estWatts}W · ${e.class2Drivers60W}× 60W Class 2`
+      : 'Non-Illuminated';
+    document.getElementById('t-amps').textContent = e.isIlluminated
+      ? `${e.primaryAmps}A @ ${e.voltage}V · 600.6 Disc.`
+      : 'No circuit required';
+
+    document.getElementById('t-legibility').textContent = `${shortRiggingLabel(
+      e.equipmentSpec
+    )} · ${e.optReadFt} ft`;
+    document.getElementById('t-stroke').textContent = `${e.effectiveStrokeIn.toFixed(2)}" stroke (${
+      e.effectiveStrokeIn >= 1.25 || !e.isIlluminated ? 'UL OK' : 'Narrow'
+    })`;
+
+    const warnBox = document.getElementById('warnings-container');
+    const drawer = document.getElementById('warnings-drawer');
+    const gateCell = document.getElementById('tele-gate-cell');
+    const gateVal = document.getElementById('t-gate-val');
+    gateCell.classList.remove('is-warn', 'is-danger');
+
+    if (e.warnings.length === 0) {
+      cfg.warningsExpanded = false;
+      drawer.hidden = true;
+      warnBox.innerHTML =
+        '<span class="gate-indicator ok">UL / LEASE PASS</span>' +
+        '<span class="gate-detail-text">Clearances, glyph stroke width, UL Class 2 loading, and wall access compliant.</span>';
+      gateVal.textContent = 'PASS · COMPLIANT';
+    } else {
+      const hasDanger = e.warnings.some(function (w) {
+        return w.level === 'danger';
+      });
+      const badgeCls = hasDanger ? 'danger' : 'warn';
+      const badgeTxt = hasDanger ? 'ACTION REQUIRED' : 'REVIEW NOTE';
+      const firstText = e.warnings[0].text;
+      const btnText = cfg.warningsExpanded
+        ? `Hide (${e.warnings.length}) ▴`
+        : `Details (${e.warnings.length}) ▾`;
+
+      warnBox.innerHTML =
+        `<span class="gate-indicator ${badgeCls}">${badgeTxt}</span>` +
+        `<span class="gate-detail-text">${firstText}</span>` +
+        `<button type="button" class="gate-expand-btn" id="btn-toggle-warnings" aria-expanded="${
+          cfg.warningsExpanded ? 'true' : 'false'
+        }">${btnText}</button>`;
+
+      drawer.innerHTML = e.warnings
+        .map(function (w) {
+          return `<div class="warnings-drawer-item ${w.level}"><strong>${
+            w.level === 'danger' ? 'CRITICAL:' : 'ADVISORY:'
+          }</strong> ${w.text}</div>`;
+        })
+        .join('');
+      drawer.hidden = !cfg.warningsExpanded;
+
+      gateCell.classList.add(hasDanger ? 'is-danger' : 'is-warn');
+      gateVal.textContent = hasDanger
+        ? `CHECK (${e.warnings.length}) · FIX SPEC`
+        : `REVIEW (${e.warnings.length}) · ADVISORY`;
+    }
   }
 
   function updateAllViews() {
@@ -409,68 +688,7 @@
       gridBtn.setAttribute('aria-pressed', cfg.showGrid ? 'true' : 'false');
     }
 
-    document.getElementById('t-area').textContent = `${Cad.formatFtIn(
-      e.overallWidthIn,
-      true
-    )} × ${Cad.formatFtIn(e.overallHeightIn, true)} · ${e.signAreaSqFt.toFixed(1)} SF`;
-
-    document.getElementById('t-ratio').textContent = e.isMonument
-      ? `${cfg.monFaces === 'double' ? 'Double' : 'Single'}-Sided Monument`
-      : `${e.widthRatioPct.toFixed(1)}% span · ${e.areaRatioPct.toFixed(1)}% area`;
-
-    document.getElementById('t-clearances').textContent = e.isMonument
-      ? `Base ${Cad.formatFtIn(cfg.monBaseHeightIn)}`
-      : `T ${Cad.formatInchesOnly(e.topClearanceIn)} · B ${Cad.formatInchesOnly(
-          e.bottomClearanceIn
-        )}`;
-    document.getElementById('t-side-clear').textContent = e.isMonument
-      ? '36"-42" Concrete Pier'
-      : `L ${Cad.formatFtIn(e.leftClearanceIn)} · R ${Cad.formatFtIn(e.rightClearanceIn)}`;
-
-    document.getElementById('t-elec').textContent = e.isIlluminated
-      ? `${e.estWatts}W · ${e.class2Drivers60W}× 60W Class 2`
-      : 'Non-Illuminated';
-    document.getElementById('t-amps').textContent = e.isIlluminated
-      ? `${e.primaryAmps}A @ ${e.voltage}V · 600.6 Disc.`
-      : 'No circuit required';
-
-    document.getElementById('t-legibility').textContent = `${shortRiggingLabel(
-      e.equipmentSpec
-    )} · ${e.optReadFt} ft`;
-    document.getElementById('t-stroke').textContent = `${e.effectiveStrokeIn.toFixed(2)}" stroke (${
-      e.effectiveStrokeIn >= 1.25 || !e.isIlluminated ? 'UL OK' : 'Narrow'
-    })`;
-
-    const warnBox = document.getElementById('warnings-container');
-    const gateCell = document.getElementById('tele-gate-cell');
-    const gateVal = document.getElementById('t-gate-val');
-    gateCell.classList.remove('is-warn', 'is-danger');
-
-    if (e.warnings.length === 0) {
-      warnBox.innerHTML =
-        '<span class="gate-indicator ok">UL / LEASE PASS</span>' +
-        '<span class="gate-detail-text">Clearances, LED stroke width, UL Class 2 loading, and wall access compliant.</span>';
-      gateVal.textContent = 'PASS · COMPLIANT';
-    } else {
-      const hasDanger = e.warnings.some(function (w) {
-        return w.level === 'danger';
-      });
-      const badgeCls = hasDanger ? 'danger' : 'warn';
-      const badgeTxt = hasDanger ? 'ACTION REQUIRED' : 'REVIEW NOTE';
-      const joined = e.warnings
-        .map(function (w) {
-          return w.text;
-        })
-        .join(' · ');
-      warnBox.innerHTML = `<span class="gate-indicator ${badgeCls}">${badgeTxt}</span><span class="gate-detail-text" title="${joined.replace(
-        /"/g,
-        '&quot;'
-      )}">${joined}</span>`;
-      gateCell.classList.add(hasDanger ? 'is-danger' : 'is-warn');
-      gateVal.textContent = hasDanger
-        ? `CHECK (${e.warnings.length}) · FIX SPEC`
-        : `REVIEW (${e.warnings.length}) · ADVISORY`;
-    }
+    updateTelemetryAndGateDom(e);
 
     const isNight = cfg.lightingView === 'night';
     document.getElementById('btn-day-mode').classList.toggle('btn-ink-active', !isNight);
@@ -487,6 +705,10 @@
     stagePhoto.hidden = cfg.viewMode !== 'photo';
     stageSub.hidden = cfg.viewMode !== 'submittal';
 
+    // Always keep offscreen photo calibrator synchronized for Sheet A-102 PDF/Dossier
+    photoCalibrator.setNightSimulation(isNight);
+    photoCalibrator.render(cfg, e);
+
     if (cfg.viewMode === 'dual' || cfg.viewMode === 'front') {
       sideCard.hidden = cfg.viewMode === 'front';
       stageCad.classList.toggle('single-front', cfg.viewMode === 'front');
@@ -498,70 +720,88 @@
           showGrid: cfg.showGrid
         });
       }
-      bindDirectSvgDrag();
-    } else if (cfg.viewMode === 'photo') {
-      photoCalibrator.setNightSimulation(isNight);
-      photoCalibrator.render(cfg, e);
-    } else if (cfg.viewMode === 'submittal') {
-      document.getElementById('submittal-sheet-holder').innerHTML = Cad.buildCompleteSubmittalSvg(
-        cfg,
-        e,
-        tenant
-      );
     }
 
-    document.getElementById('print-only-submittal').innerHTML = Cad.buildCompleteSubmittalSvg(
-      cfg,
-      e,
-      tenant
-    );
-
+    renderSubmittalSheetsDom();
     scheduleDraftSave();
   }
 
-  function bindDirectSvgDrag() {
+  // Delegated Toggle for Expandable Warnings Drawer
+  document.getElementById('warnings-container').addEventListener('click', function (ev) {
+    if (ev.target.closest('#btn-toggle-warnings') || latestEng.warnings.length > 0) {
+      if (latestEng.warnings.length === 0) return;
+      cfg.warningsExpanded = !cfg.warningsExpanded;
+      updateTelemetryAndGateDom(latestEng);
+    }
+  });
+
+  // ==========================================================================
+  // PERSISTENT 60FPS SVG DRAG-TO-POSITION ON VIEW A (NEVER DROPS POINTER CAPTURE!)
+  // ==========================================================================
+
+  (function initPersistentViewADrag() {
     const holder = document.getElementById('front-svg-holder');
-    const dragGroup = holder.querySelector('#cad-draggable-sign');
-    const svgEl = holder.querySelector('svg');
-    if (!dragGroup || !svgEl || latestEng.isMonument) return;
+    const drag = {
+      active: false,
+      pointerId: null,
+      startClientX: 0,
+      startClientY: 0,
+      startOffX: 0,
+      startOffY: 0,
+      pxPerIn: 1,
+      svgUnitsPerScreenPx: 1
+    };
 
-    let dragging = false;
-    let startClientX = 0;
-    let startClientY = 0;
-    let startOffX = 0;
-    let startOffY = 0;
+    holder.addEventListener('pointerdown', function (ev) {
+      if (drag.active || latestEng.isMonument) return;
+      const signGrp = ev.target.closest('#cad-draggable-sign');
+      const svgEl = holder.querySelector('svg');
+      if (!signGrp || !svgEl) return;
 
-    dragGroup.addEventListener('pointerdown', function (ev) {
-      if (dragging) return;
-      dragging = true;
-      startClientX = ev.clientX;
-      startClientY = ev.clientY;
-      startOffX = cfg.offsetXIn;
-      startOffY = cfg.offsetYIn;
-      dragGroup.setPointerCapture(ev.pointerId);
+      const rect = svgEl.getBoundingClientRect();
+      drag.active = true;
+      drag.pointerId = ev.pointerId;
+      drag.startClientX = ev.clientX;
+      drag.startClientY = ev.clientY;
+      drag.startOffX = cfg.offsetXIn;
+      drag.startOffY = cfg.offsetYIn;
+      drag.pxPerIn = parseFloat(signGrp.getAttribute('data-px-per-in') || '1') || 1;
+      drag.svgUnitsPerScreenPx = 760 / Math.max(1, rect.width);
+
+      // Capture on the permanent outer holder so innerHTML updates never lose pointer capture!
+      holder.setPointerCapture(ev.pointerId);
+      ev.preventDefault();
     });
 
-    dragGroup.addEventListener('pointermove', function (ev) {
-      if (!dragging) return;
-      const rect = svgEl.getBoundingClientRect();
-      const svgUnitsPerScreenPx = 760 / Math.max(1, rect.width);
-      const pxPerIn = parseFloat(dragGroup.getAttribute('data-px-per-in') || '1') || 1;
+    holder.addEventListener('pointermove', function (ev) {
+      if (!drag.active || ev.pointerId !== drag.pointerId) return;
+      const dxIn = ((ev.clientX - drag.startClientX) * drag.svgUnitsPerScreenPx) / drag.pxPerIn;
+      const dyIn = ((ev.clientY - drag.startClientY) * drag.svgUnitsPerScreenPx) / drag.pxPerIn;
 
-      const dxIn = ((ev.clientX - startClientX) * svgUnitsPerScreenPx) / pxPerIn;
-      const dyIn = ((ev.clientY - startClientY) * svgUnitsPerScreenPx) / pxPerIn;
+      const nextX = Math.round((drag.startOffX + dxIn) * 2) / 2;
+      const nextY = Math.round((drag.startOffY + dyIn) * 2) / 2;
+      if (nextX === cfg.offsetXIn && nextY === cfg.offsetYIn) return;
 
-      cfg.offsetXIn = Math.round((startOffX + dxIn) * 2) / 2;
-      cfg.offsetYIn = Math.round((startOffY + dyIn) * 2) / 2;
-
+      cfg.offsetXIn = nextX;
+      cfg.offsetYIn = nextY;
       document.getElementById('inp-offset-x').value = String(cfg.offsetXIn);
       document.getElementById('inp-offset-y').value = String(cfg.offsetYIn);
-      updateAllViews();
+
+      latestEng = Cad.solveSignEngineering(cfg);
+      holder.innerHTML = Cad.renderFrontElevationSvg(cfg, latestEng, { showGrid: cfg.showGrid });
+      updateTelemetryAndGateDom(latestEng);
     });
 
-    dragGroup.addEventListener('pointerup', function () {
-      dragging = false;
-    });
-  }
+    function endDrag(ev) {
+      if (!drag.active || (ev && ev.pointerId !== drag.pointerId)) return;
+      drag.active = false;
+      drag.pointerId = null;
+      updateAllViews();
+    }
+
+    holder.addEventListener('pointerup', endDrag);
+    holder.addEventListener('pointercancel', endDrag);
+  })();
 
   function readFtInPair(ftId, inId) {
     const ft = parseFloat(document.getElementById(ftId).value || '0') || 0;
@@ -671,6 +911,18 @@
     });
   }
 
+  if (l2SwatchContainer) {
+    l2SwatchContainer.addEventListener('click', function (ev) {
+      const btn = ev.target.closest('[data-l2-swatch-hex]');
+      if (!btn) return;
+      cfg.line2Color = btn.getAttribute('data-l2-swatch-hex');
+      cfg.line2SameColor = false;
+      document.getElementById('chk-l2-same-color').checked = false;
+      document.getElementById('inp-l2-custom').value = cfg.line2Color;
+      updateAllViews();
+    });
+  }
+
   function bindInputs() {
     const syncAll = function () {
       cfg.line1 = document.getElementById('inp-line1').value;
@@ -680,6 +932,7 @@
       cfg.fontId = document.getElementById('sel-font').value;
       cfg.tracking = document.getElementById('sel-tracking').value;
       cfg.logoMode = document.getElementById('sel-logo-mode').value;
+      cfg.logoShape = document.getElementById('sel-logo-shape').value;
       cfg.logoWidthIn = parseFloat(document.getElementById('inp-logo-w').value) || 28;
       cfg.logoHeightIn = parseFloat(document.getElementById('inp-logo-h').value) || 28;
 
@@ -700,6 +953,8 @@
       cfg.monBaseHeightIn = parseFloat(document.getElementById('inp-mon-base').value) || 24;
       cfg.monFaces = document.getElementById('sel-mon-faces').value;
       cfg.monAddress = document.getElementById('inp-mon-addr').value;
+      cfg.monFooting = document.getElementById('sel-mon-footing').value;
+      cfg.monWind = document.getElementById('sel-mon-wind').value;
       cfg.speedMph = parseInt(document.getElementById('sel-speed').value, 10) || 35;
 
       cfg.mounting = document.getElementById('sel-mounting').value;
@@ -720,6 +975,7 @@
       cfg.rearAccess = document.getElementById('sel-rear-access').value;
       cfg.obstruction = document.getElementById('sel-obstruction').value;
 
+      cfg.line2SameColor = document.getElementById('chk-l2-same-color').checked;
       cfg.pmsNote = document.getElementById('inp-pms-note').value;
       cfg.returnColor = document.getElementById('sel-return-col').value;
       cfg.trimColor = document.getElementById('sel-trim-col').value;
@@ -754,6 +1010,13 @@
       cfg.faceColor = ev.target.value;
       updateAllViews();
     });
+
+    document.getElementById('inp-l2-custom').addEventListener('input', function (ev) {
+      cfg.line2Color = ev.target.value;
+      cfg.line2SameColor = false;
+      document.getElementById('chk-l2-same-color').checked = false;
+      updateAllViews();
+    });
   }
 
   // Shareable Permalink Button
@@ -774,13 +1037,22 @@
     });
   }
 
-  // Reset Button
+  // Budget Toggle Button
+  document.getElementById('btn-toggle-budget').addEventListener('click', function () {
+    cfg.showBudget = !cfg.showBudget;
+    updateAllViews();
+  });
+
+  // Reset Button (Clears localStorage + IndexedDB + URL Hash)
   document.getElementById('btn-reset-spec').addEventListener('click', function () {
     Object.assign(cfg, createDefaultConfig());
     try {
       localStorage.removeItem(DRAFT_KEY);
       window.history.replaceState(null, '', window.location.href.split('#')[0]);
     } catch (_e) {}
+    idbSetAsset(IDB_LOGO_KEY, '');
+    idbSetAsset(IDB_PHOTO_KEY, '');
+    photoCalibrator.syncLogoDataUrl('');
     photoCalibrator.loadSampleArchitecturalFacade();
     hydrateDomFromConfig();
     document.getElementById('dispatch-panel').hidden = true;
@@ -793,12 +1065,14 @@
     updateAllViews();
   });
 
+  // Logo Upload (Persisted in IndexedDB!)
   document.getElementById('inp-logo-file').addEventListener('change', function (ev) {
     const file = ev.target.files && ev.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function (e) {
       cfg.logoDataUrl = String(e.target.result);
+      idbSetAsset(IDB_LOGO_KEY, cfg.logoDataUrl);
       photoCalibrator.syncLogoDataUrl(cfg.logoDataUrl);
       updateAllViews();
     };
@@ -807,6 +1081,7 @@
 
   document.getElementById('btn-clear-logo').addEventListener('click', function () {
     cfg.logoDataUrl = '';
+    idbSetAsset(IDB_LOGO_KEY, '');
     photoCalibrator.syncLogoDataUrl('');
     updateAllViews();
   });
@@ -828,26 +1103,52 @@
     updateAllViews();
   });
 
+  // Building Photo Upload (Persisted in IndexedDB!) & Perspective Controls
   document.getElementById('inp-building-photo').addEventListener('change', function (ev) {
     const file = ev.target.files && ev.target.files[0];
-    if (file) photoCalibrator.loadUserPhotoFile(file);
+    if (file) {
+      photoCalibrator.loadUserPhotoFile(file, function (normJpegUrl) {
+        idbSetAsset(IDB_PHOTO_KEY, normJpegUrl);
+        renderSubmittalSheetsDom();
+      });
+    }
   });
   document.getElementById('btn-load-sample-photo').addEventListener('click', function () {
+    idbSetAsset(IDB_PHOTO_KEY, '');
+    document.getElementById('inp-photo-tilt').value = '0';
+    document.getElementById('inp-photo-persp').value = '100';
     photoCalibrator.loadSampleArchitecturalFacade();
   });
   document.getElementById('chk-show-ruler').addEventListener('change', function (ev) {
     photoCalibrator.setShowRuler(ev.target.checked);
   });
+
   function syncRefRuler() {
     const refIn = readFtInPair('inp-ref-ft', 'inp-ref-in');
     photoCalibrator.setRefInches(Math.max(6, refIn));
+    renderSubmittalSheetsDom();
     scheduleDraftSave();
   }
   document.getElementById('inp-ref-ft').addEventListener('input', syncRefRuler);
   document.getElementById('inp-ref-in').addEventListener('input', syncRefRuler);
 
+  function syncPhotoPerspective() {
+    const tilt = parseFloat(document.getElementById('inp-photo-tilt').value || '0') || 0;
+    const persp = parseFloat(document.getElementById('inp-photo-persp').value || '100') || 100;
+    photoCalibrator.setPerspective(tilt, persp);
+    renderSubmittalSheetsDom();
+    scheduleDraftSave();
+  }
+  document.getElementById('inp-photo-tilt').addEventListener('input', syncPhotoPerspective);
+  document.getElementById('inp-photo-persp').addEventListener('input', syncPhotoPerspective);
+  document.getElementById('btn-photo-flat').addEventListener('click', function () {
+    document.getElementById('inp-photo-tilt').value = '0';
+    document.getElementById('inp-photo-persp').value = '100';
+    syncPhotoPerspective();
+  });
+
   function downloadPhotoProofPng() {
-    const dataUrl = photoCalibrator.exportPngDataUrl();
+    const dataUrl = photoCalibrator.exportPngDataUrl(false);
     const a = document.createElement('a');
     a.href = dataUrl;
     a.download = `${tenant.slug}-photo-scale-proof.png`;
@@ -864,7 +1165,35 @@
     const a = document.createElement('a');
     const slug = (latestEng.line1Text || 'sign').toLowerCase().replace(/[^a-z0-9]+/g, '-');
     a.href = url;
-    a.download = `${tenant.slug}-submittal-${slug}.svg`;
+    a.download = `${tenant.slug}-sheet-A101-${slug}.svg`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(function () {
+      URL.revokeObjectURL(url);
+    }, 1500);
+  }
+
+  // Self-Contained 2-Sheet Submittal Dossier (.HTML bundling CAD + Photo + Logo!)
+  function downloadCompleteDossierHtml() {
+    const shareUrl = buildShareableProjectUrl();
+    const sheets = buildTwoSheetSubmittalHtml();
+    const htmlContent = Cad.buildStandaloneDossierHtml(
+      cfg,
+      latestEng,
+      tenant,
+      sheets.sheet1,
+      sheets.sheet2,
+      shareUrl
+    );
+    const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const slug = (cfg.clientCompany || latestEng.line1Text || 'sign')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-');
+    a.href = url;
+    a.download = `${tenant.slug}-submittal-dossier-${slug}.html`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
@@ -875,6 +1204,8 @@
 
   document.getElementById('btn-download-cad-svg').addEventListener('click', downloadSubmittalSvg);
   document.getElementById('btn-sub-svg').addEventListener('click', downloadSubmittalSvg);
+  document.getElementById('btn-download-dossier').addEventListener('click', downloadCompleteDossierHtml);
+  document.getElementById('btn-sub-dossier').addEventListener('click', downloadCompleteDossierHtml);
 
   function triggerPrintPdf() {
     updateAllViews();
@@ -906,7 +1237,11 @@
 
   function buildEstimatorPacketText(shareUrl, compactForUrl) {
     const e = latestEng;
+    const budget = Cad.solveBudgetEstimate(cfg, e, tenant);
     const liveUrl = shareUrl || buildShareableProjectUrl();
+    const hasCustomFiles =
+      Boolean(cfg.logoDataUrl) ||
+      Boolean(photoCalibrator.state && photoCalibrator.state.isCustomUserPhoto);
 
     if (compactForUrl) {
       return [
@@ -917,15 +1252,15 @@
         `CLIENT: ${cfg.clientName || 'N/A'} (${cfg.clientCompany || 'N/A'}) | ${cfg.clientEmail || 'N/A'} | ${cfg.clientPhone || 'N/A'}`,
         `SITE: ${cfg.installAddress || 'N/A'} (${cfg.criteriaStatus})`,
         `SYSTEM: ${e.systemLabel}`,
-        `COPY: "${e.line1Text}" (${Cad.formatInchesOnly(e.l1H)})${
-          e.line2Text ? ` / "${e.line2Text}" (${Cad.formatInchesOnly(e.l2H)})` : ''
+        `COPY: "${e.line1Text}" (${Cad.formatInchesOnly(e.l1H)}, ${e.line1ColorHex})${
+          e.line2Text ? ` / "${e.line2Text}" (${Cad.formatInchesOnly(e.l2H)}, ${e.line2ColorHex})` : ''
         }`,
         `ENVELOPE: ${Cad.formatFtIn(e.overallWidthIn, true)} W x ${Cad.formatFtIn(
           e.overallHeightIn,
           true
         )} H (${e.signAreaSqFt.toFixed(1)} SF)`,
         e.isMonument
-          ? `MONUMENT: Base ${Cad.formatFtIn(cfg.monBaseHeightIn)} | ${cfg.monFaces} | ${cfg.monAddress}`
+          ? `MONUMENT: Base ${Cad.formatFtIn(cfg.monBaseHeightIn)} | ${cfg.monFaces} | ${cfg.monFooting} | ${cfg.monAddress}`
           : `FASCIA: ${Cad.formatFtIn(e.fasciaW)}x${Cad.formatFtIn(e.fasciaH)} | AFF ${Cad.formatFtIn(
               e.affIn
             )} (${shortRiggingLabel(e.equipmentSpec)}) | ${cfg.mounting.toUpperCase()} on ${
@@ -934,6 +1269,8 @@
         e.isIlluminated
           ? `UL 48 ELEC: ${e.kelvinSpec.label} | ${e.estWatts}W (${e.class2Drivers60W}x 60W Class 2) | ${e.primaryAmps}A @ ${e.voltage}V`
           : `ELEC: Non-Illuminated (${cfg.returnDepthIn}" Plate)`,
+        cfg.showBudget ? `PRELIM. BUDGET RANGE: ${budget.formattedRange}` : '',
+        hasCustomFiles ? `ATTACHED: Complete Submittal Dossier (.HTML w/ Custom Photo & Logo)` : '',
         cfg.notes ? `NOTES: ${cfg.notes}` : ''
       ]
         .filter(Boolean)
@@ -951,22 +1288,27 @@
       `• Email / Phone: ${cfg.clientEmail || 'N/A'} | ${cfg.clientPhone || 'N/A'}`,
       `• Install Site Address: ${cfg.installAddress || 'N/A'}`,
       `• Permit / Landlord Criteria: ${cfg.criteriaStatus}`,
+      cfg.showBudget ? `• Preliminary Turnkey Budget Range: ${budget.formattedRange}` : '',
       ``,
       `2. EXACT DIMENSIONS & PLACEMENT`,
       `• Construction System: ${e.systemLabel}`,
-      `• Line 1 Copy: "${e.line1Text}" — ${Cad.formatInchesOnly(e.l1H)} Letter Height (${e.fontMeta.label})`,
-      `• Line 2 Copy: ${e.line2Text ? `"${e.line2Text}" — ${Cad.formatInchesOnly(e.l2H)} Height` : 'None'}`,
+      `• Line 1 Copy: "${e.line1Text}" — ${Cad.formatInchesOnly(e.l1H)} H (${e.fontMeta.label}, Face ${e.line1ColorHex})`,
+      `• Line 2 Copy: ${
+        e.line2Text
+          ? `"${e.line2Text}" — ${Cad.formatInchesOnly(e.l2H)} H (Face ${e.line2ColorHex})`
+          : 'None'
+      }`,
       `• Brand Logo Box: ${
         cfg.logoMode === 'none'
           ? 'None'
-          : `${cfg.logoMode.toUpperCase()} (${cfg.logoWidthIn}" W x ${cfg.logoHeightIn}" H)`
+          : `${cfg.logoMode.toUpperCase()} (${cfg.logoShape || 'rect'}, ${cfg.logoWidthIn}" W x ${cfg.logoHeightIn}" H)`
       }`,
       `• Overall Sign Envelope: ${Cad.formatFtIn(e.overallWidthIn, true)} W x ${Cad.formatFtIn(
         e.overallHeightIn,
         true
       )} H (${e.signAreaSqFt.toFixed(1)} sq. ft.)`,
       e.isMonument
-        ? `• Monument Base: ${Cad.formatFtIn(cfg.monBaseHeightIn)} H | Faces: ${cfg.monFaces.toUpperCase()} | Plaque: ${cfg.monAddress}`
+        ? `• Monument Structure: Base ${Cad.formatFtIn(cfg.monBaseHeightIn)} | Faces: ${cfg.monFaces.toUpperCase()} | Footing: ${cfg.monFooting} | Wind: ${cfg.monWind} | Plaque: ${cfg.monAddress}`
         : `• Available Sign Band: ${Cad.formatFtIn(e.fasciaW)} W x ${Cad.formatFtIn(
             e.fasciaH
           )} H (${e.widthRatioPct.toFixed(1)}% Span) | Clearances T:${Cad.formatInchesOnly(
@@ -975,18 +1317,20 @@
             e.leftClearanceIn
           )} R:${Cad.formatFtIn(e.rightClearanceIn)}`,
       ``,
-      `3. WALL SUBSTRATE, MOUNTING & RIGGING`,
+      `3. SUBSTRATE, MOUNTING & RIGGING`,
       `• Install Elevation (AFF): ${Cad.formatFtIn(e.affIn)} Above Grade -> ${e.equipmentSpec}`,
-      `• Mounting Method: ${cfg.mounting.toUpperCase()}${
-        e.usesRaceway ? ` (${e.racewayH}" H x ${e.racewayD}" D Raceway)` : ''
-      } | Return Depth: ${cfg.returnDepthIn}" (${cfg.aluminumGauge} Alum) | Trim: ${cfg.trimCapSize}"`,
-      `• Wall Substrate: ${e.substrateSpec.label} (${e.substrateSpec.anchorNote})`,
-      `• Rear Wall Access: ${cfg.rearAccess} | Ground Access: ${cfg.obstruction}`,
+      e.isMonument
+        ? `• Ground Access: ${cfg.obstruction}`
+        : `• Mounting Method: ${cfg.mounting.toUpperCase()}${
+            e.usesRaceway ? ` (${e.racewayH}" H x ${e.racewayD}" D Raceway)` : ''
+          } | Return/Plate: ${cfg.returnDepthIn}" | Substrate: ${e.substrateSpec.label}`,
       ``,
       `4. COLORS & UL 48 / NEC 600 ELECTRICAL`,
-      `• Face Color: ${cfg.faceColor}${cfg.pmsNote ? ` (${cfg.pmsNote})` : ''} | Return: ${
-        e.returnColorHex
-      } | Trim: ${e.trimColorHex}`,
+      `• Finishes: L1 ${e.line1ColorHex}${
+        e.line2Text ? ` | L2 ${e.line2ColorHex}` : ''
+      }${cfg.pmsNote ? ` (${cfg.pmsNote})` : ''} | Return: ${e.returnColorHex} | Trim: ${
+        e.trimColorHex
+      }`,
       e.isIlluminated
         ? `• LED & Power Load: ${e.kelvinSpec.label} | ~${e.estWatts}W (${e.class2Drivers60W}x 60W UL Class 2 Drivers) | ${e.primaryAmps}A @ ${e.voltage}V | ${cfg.powerStatus}`
         : `• Illumination: Non-Illuminated Dimensional`,
@@ -1021,6 +1365,7 @@
     ev.preventDefault();
     const msg = document.getElementById('quote-form-msg');
     const dispatchPanel = document.getElementById('dispatch-panel');
+    const dispatchNote = document.getElementById('dispatch-title-note');
 
     if (!cfg.clientName || !cfg.clientEmail || !cfg.installAddress) {
       msg.hidden = false;
@@ -1041,7 +1386,6 @@
     const compactBody = buildEstimatorPacketText(shareUrl, true);
     const fullBody = buildEstimatorPacketText(shareUrl, false);
 
-    // Populate zero-fail multi-channel web & native compose links
     const encTo = encodeURIComponent(tenant.estimatorEmail);
     const encSub = encodeURIComponent(subj);
     const encCompact = encodeURIComponent(compactBody);
@@ -1056,19 +1400,21 @@
       'lnk-dispatch-mailto'
     ).href = `mailto:${tenant.estimatorEmail}?subject=${encSub}&body=${encCompact}`;
 
-    if (document.getElementById('chk-auto-download').checked) {
-      downloadSubmittalSvg();
-      if (photoCalibrator.state && photoCalibrator.state.isCustomUserPhoto) {
-        setTimeout(downloadPhotoProofPng, 350);
-      }
+    const autoDl = document.getElementById('chk-auto-download').checked;
+    if (autoDl) {
+      downloadCompleteDossierHtml();
     }
 
-    // Optional Direct HTTPS Webhook POST when configured for live production domain
+    const hasCustomMedia =
+      Boolean(cfg.logoDataUrl) ||
+      Boolean(photoCalibrator.state && photoCalibrator.state.isCustomUserPhoto);
+
     if (tenant.intakeEndpoint) {
       try {
         msg.hidden = false;
         msg.style.color = 'var(--crouwel)';
-        msg.textContent = 'Transmitting submittal packet to estimating server...';
+        msg.textContent = 'Transmitting complete packet (CAD + Photo + Logo) to estimating server...';
+        const sheets = buildTwoSheetSubmittalHtml();
         const res = await fetch(tenant.intakeEndpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -1076,6 +1422,7 @@
             shop: tenant.slug,
             subject: subj,
             liveCadUrl: shareUrl,
+            budgetEstimate: Cad.solveBudgetEstimate(cfg, latestEng, tenant),
             client: {
               name: cfg.clientName,
               company: cfg.clientCompany,
@@ -1084,23 +1431,33 @@
               address: cfg.installAddress
             },
             summaryText: fullBody,
-            submittalSvg: Cad.buildCompleteSubmittalSvg(cfg, latestEng, tenant)
+            submittalA101Svg: sheets.sheet1,
+            photoProofPng: photoCalibrator.exportPngDataUrl(true),
+            clientLogoDataUrl: cfg.logoDataUrl || ''
           })
         });
         if (res.ok) {
           msg.style.color = 'var(--ok-ink)';
-          msg.textContent = `Submittal delivered directly to ${tenant.shopName} (${tenant.estimatorEmail})!`;
+          msg.textContent = `Complete packet (CAD + Photo + Logo) delivered directly to ${tenant.shopName}!`;
           dispatchPanel.hidden = false;
           return;
         }
       } catch (_err) {}
     }
 
+    if (dispatchNote) {
+      dispatchNote.textContent =
+        hasCustomMedia && autoDl
+          ? 'Dossier (.HTML w/ your Photo + Logo + 2 CAD Sheets) downloaded! Attach that 1 file in your email channel below:'
+          : 'Live CAD Re-Open Link & 2-Sheet Dossier ready — send via your email channel below:';
+    }
+
     dispatchPanel.hidden = false;
     msg.hidden = false;
     msg.style.color = 'var(--ok-ink)';
-    msg.textContent =
-      '11"×17" Vector .SVG & Live CAD Re-Open Link prepared — click your email channel below to send.';
+    msg.textContent = autoDl
+      ? '2-Sheet Submittal Dossier (.HTML) downloaded & Live CAD Link generated.'
+      : 'Live CAD Re-Open Link & Submittal Packet ready.';
   });
 
   bindInputs();

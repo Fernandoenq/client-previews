@@ -136,6 +136,109 @@
     return `${n % 1 === 0 ? n.toFixed(0) : n.toFixed(1)}"`;
   }
 
+  let _measureCtx = null;
+  function getGlyphMeasureCtx() {
+    if (_measureCtx) return _measureCtx;
+    if (typeof document !== 'undefined' && document.createElement) {
+      const c = document.createElement('canvas');
+      _measureCtx = c.getContext('2d');
+    }
+    return _measureCtx;
+  }
+
+  const FALLBACK_GLYPH_RATIOS = {
+    I: 0.34, J: 0.48, L: 0.58, T: 0.62, F: 0.58, E: 0.62, '1': 0.44, '!': 0.32, '.': 0.28,
+    ',': 0.28, ':': 0.3, ';': 0.3, "'": 0.24, '-': 0.38, '/': 0.42, ' ': 0.34,
+    M: 0.94, W: 1.02, '@': 1.0, '%': 0.92, '&': 0.84, O: 0.78, Q: 0.78, G: 0.76, D: 0.75
+  };
+
+  /**
+   * Measures true per-glyph physical text span in inches for a given cap height,
+   * distinguishing narrow glyphs ('I', '1') from wide glyphs ('W', 'M').
+   */
+  function measureTrueTextWidthIn(text, capHeightIn, fontMeta, trackingMult) {
+    const str = String(text || '');
+    if (!str) return 0;
+    const mctx = getGlyphMeasureCtx();
+    if (mctx) {
+      mctx.font = `${fontMeta.weight} 100px ${fontMeta.family}`;
+      // Calibrated cap-height unit divisor (86px) maps screen font advance to real commercial channel-letter proportions
+      const advPx = mctx.measureText(str).width;
+      const extraTrackPx = Math.max(0, str.length - 1) * 100 * (trackingMult === 1.14 ? 0.1 : trackingMult === 0.91 ? -0.02 : 0.035);
+      const totalCapUnits = (advPx + extraTrackPx) / 86;
+      return Math.max(capHeightIn * 0.6, totalCapUnits * capHeightIn);
+    }
+    let units = 0;
+    for (let i = 0; i < str.length; i++) {
+      const ch = str[i].toUpperCase();
+      units += FALLBACK_GLYPH_RATIOS[ch] || fontMeta.widthFactor || 0.68;
+    }
+    return Math.max(capHeightIn * 0.6, units * capHeightIn * trackingMult);
+  }
+
+  /**
+   * Estimates preliminary turnkey commercial sign budget range (USD) for qualified buyer filtering.
+   */
+  function solveBudgetEstimate(cfg, eng, tenant) {
+    const pCfg = (tenant && tenant.pricing) || {};
+    const spread = Number(pCfg.spreadPct) || 0.12;
+    const permitUsd = Number(pCfg.permitAllowanceUsd) || 450;
+
+    let fabUsd = 0;
+    const char1 = eng.line1Text.replace(/\s+/g, '').length;
+    const char2 = eng.line2Text ? eng.line2Text.replace(/\s+/g, '').length : 0;
+
+    if (eng.isMonument) {
+      const faceMult = cfg.monFaces === 'double' ? 1.32 : 1.0;
+      fabUsd = 2600 + eng.signAreaSqFt * 115 * faceMult + Number(cfg.monBaseHeightIn || 24) * 38;
+    } else if (cfg.system === 'pushthru') {
+      fabUsd = 1450 + eng.signAreaSqFt * 96;
+    } else if (cfg.system === 'dimensional') {
+      const depthMult = Math.max(0.75, Number(cfg.returnDepthIn || 1) * 0.55 + 0.45);
+      fabUsd = 420 + (char1 * eng.l1H * 4.8 + char2 * eng.l2H * 4.2) * depthMult;
+    } else {
+      const sysRate = cfg.system === 'dual' ? 12.8 : cfg.system === 'halo' ? 10.6 : 8.9;
+      fabUsd = 680 + char1 * eng.l1H * sysRate + char2 * eng.l2H * (sysRate * 0.86);
+    }
+
+    if (eng.hasLogo && !eng.isMonument) {
+      const logoSqFt = (eng.logoW * eng.logoH) / 144;
+      fabUsd += cfg.system === 'dimensional' ? 240 + logoSqFt * 55 : 480 + logoSqFt * 92;
+    }
+
+    let mountUsd = 0;
+    if (eng.usesRaceway) {
+      mountUsd += (eng.overallWidthIn / 12) * 46;
+    }
+    if (eng.usesBacker && cfg.system !== 'pushthru') {
+      mountUsd += eng.signAreaSqFt * 26;
+    }
+
+    const elecUsd = eng.isIlluminated ? eng.class2Drivers60W * 135 + 180 : 0;
+
+    let riggingUsd = 420;
+    if (eng.isMonument) {
+      riggingUsd = cfg.monFooting === 'pad' ? 1150 : 1850;
+    } else if (eng.equipmentSpec.indexOf('85ft') !== -1) {
+      riggingUsd = 2400;
+    } else if (eng.equipmentSpec.indexOf('65ft') !== -1) {
+      riggingUsd = 1650;
+    } else if (eng.equipmentSpec.indexOf('42ft') !== -1) {
+      riggingUsd = 780;
+    }
+
+    const midUsd = fabUsd + mountUsd + elecUsd + riggingUsd + permitUsd;
+    const lowUsd = Math.round((midUsd * (1 - spread)) / 50) * 50;
+    const highUsd = Math.round((midUsd * (1 + spread)) / 50) * 50;
+
+    return {
+      lowUsd,
+      highUsd,
+      formattedRange: `$${lowUsd.toLocaleString('en-US')} – $${highUsd.toLocaleString('en-US')}`,
+      note: 'Preliminary turnkey range (fabrication, UL 48 electrical, standard rigging & permit allowance)'
+    };
+  }
+
   function solveSignEngineering(cfg) {
     const isIlluminated = cfg.system !== 'dimensional';
     const isMonument = cfg.system === 'monument';
@@ -151,9 +254,9 @@
     const l2H = cfg.line2Enabled ? Math.max(3, Number(cfg.line2HeightIn) || 10) : 0;
     const lineGap = cfg.line2Enabled ? Math.max(1, Number(cfg.lineGapIn) || 5) : 0;
 
-    const l1AutoW = Math.max(l1H * 1.4, line1Text.length * l1H * fontMeta.widthFactor * trackingMult);
+    const l1AutoW = measureTrueTextWidthIn(line1Text, l1H, fontMeta, trackingMult);
     const l2AutoW = cfg.line2Enabled
-      ? Math.max(l2H * 1.4, line2Text.length * l2H * fontMeta.widthFactor * trackingMult)
+      ? measureTrueTextWidthIn(line2Text, l2H, fontMeta, trackingMult)
       : 0;
 
     const hasLogo = cfg.logoMode !== 'none';
@@ -332,10 +435,13 @@
       });
     }
 
+    const line1ColorHex = cfg.faceColor || '#F8FAFC';
+    const line2ColorHex =
+      cfg.line2SameColor !== false ? line1ColorHex : cfg.line2Color || '#F8FAFC';
     const returnColorHex =
-      cfg.returnColor === 'MATCH' ? cfg.faceColor : cfg.returnColor || '#181B20';
+      cfg.returnColor === 'MATCH' ? line1ColorHex : cfg.returnColor || '#181B20';
     const trimColorHex =
-      cfg.trimColor === 'MATCH' ? cfg.faceColor : cfg.trimColor || '#181B20';
+      cfg.trimColor === 'MATCH' ? line1ColorHex : cfg.trimColor || '#181B20';
     const racewayHex = cfg.racewayMatchWall ? cfg.wallColor : cfg.racewayColor || '#334155';
 
     return {
@@ -347,8 +453,12 @@
       l1H,
       l2H,
       lineGap,
+      l1AutoW,
+      l2AutoW,
       l1W: l1AutoW * horizontalScaleRatio,
       l2W: l2AutoW * horizontalScaleRatio,
+      line1ColorHex,
+      line2ColorHex,
       hasLogo,
       logoW: logoW * Math.min(1, horizontalScaleRatio),
       logoH,
@@ -430,9 +540,16 @@
   function buildFittedSvgText(params) {
     const text = String(params.text || '');
     if (!text) return '';
-    const trackMult =
-      params.tracking === 'wide' ? 1.2 : params.tracking === 'tight' ? 0.96 : 1.08;
-    const estW = text.length * params.fontSize * (params.widthFactor || 0.68) * trackMult;
+    let estW = 0;
+    const mctx = getGlyphMeasureCtx();
+    if (mctx && params.fontFamily) {
+      mctx.font = `${params.fontWeight || '700'} ${params.fontSize}px ${params.fontFamily}`;
+      estW = mctx.measureText(text).width * 1.05;
+    } else {
+      const trackMult =
+        params.tracking === 'wide' ? 1.2 : params.tracking === 'tight' ? 0.96 : 1.08;
+      estW = text.length * params.fontSize * (params.widthFactor || 0.68) * trackMult;
+    }
     const safeMaxW = Math.max(16, params.maxWidth || 9999);
     const clampAttr =
       estW > safeMaxW * 0.97
@@ -487,7 +604,12 @@
         </filter>
         <filter id="${pfx}-face-glow" x="-25%" y="-25%" width="150%" height="150%">
           <feDropShadow dx="0" dy="0" stdDeviation="4.5" flood-color="${
-            cfg.faceColor === '#F8FAFC' ? glowHex : cfg.faceColor
+            eng.line1ColorHex === '#F8FAFC' ? glowHex : eng.line1ColorHex
+          }" flood-opacity="0.88"/>
+        </filter>
+        <filter id="${pfx}-face-glow-l2" x="-25%" y="-25%" width="150%" height="150%">
+          <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="${
+            eng.line2ColorHex === '#F8FAFC' ? glowHex : eng.line2ColorHex
           }" flood-opacity="0.88"/>
         </filter>
         <filter id="${pfx}-day-depth" x="-15%" y="-15%" width="135%" height="140%">
@@ -523,9 +645,9 @@
       const rawL2 = eng.line2Text ? eng.l2H * pxPerIn * 0.85 : 0;
       const rawGap = eng.line2Text ? Math.max(3, eng.lineGap * pxPerIn * 0.72) : 0;
 
-      const rawL1W = eng.line1Text.length * rawL1 * eng.fontMeta.widthFactor * trackMult;
+      const rawL1W = (eng.l1AutoW / Math.max(1, eng.l1H)) * rawL1;
       const rawL2W = eng.line2Text
-        ? eng.line2Text.length * rawL2 * eng.fontMeta.widthFactor * trackMult
+        ? (eng.l2AutoW / Math.max(1, eng.l2H)) * rawL2
         : 0;
       const rawTextW = Math.max(rawL1W, rawL2W);
       const rawTextH = rawL1 + (eng.line2Text ? rawGap + rawL2 : 0);
@@ -598,6 +720,7 @@
       });
 
       if (eng.line2Text) {
+        const monFilterL2 = isNight ? `filter="url(#${pfx}-face-glow-l2)"` : '';
         monInnerSvg += buildFittedSvgText({
           text: eng.line2Text,
           x: textCx,
@@ -607,10 +730,10 @@
           fontFamily: eng.fontMeta.family,
           fontWeight: '700',
           letterSpacing: letterSpacingEm,
-          fill: cfg.faceColor,
+          fill: eng.line2ColorHex,
           stroke: monOutline,
           strokeW: monStrokeW > 0 ? 0.8 : 0,
-          filterAttr: monFilter,
+          filterAttr: monFilterL2,
           widthFactor: eng.fontMeta.widthFactor,
           tracking: cfg.tracking
         });
@@ -702,18 +825,26 @@
     const l2Px = eng.line2Text ? Math.max(7, eng.l2H * pxPerIn * 0.88 * Math.max(0.65, hScale)) : 0;
     const gapPx = eng.line2Text ? Math.max(2.5, eng.lineGap * pxPerIn) : 0;
 
-    // Halo vs Front-Lit vs Dual visual styling
-    let letterFill = cfg.faceColor;
+    // Halo vs Front-Lit vs Dual visual styling (Independent Line 1 & Line 2 Face Colors)
+    let letterFill = eng.line1ColorHex;
+    let letter2Fill = eng.line2ColorHex;
     let letterFilter = isNight ? '' : `filter="url(#${pfx}-day-depth)"`;
+    let letter2Filter = letterFilter;
     if (cfg.system === 'halo') {
-      // In daylight, painted front aluminum face shows faceColor; at night, opaque silhouette + bright rear LED halo corona
-      letterFill = isNight ? '#111827' : cfg.faceColor;
-      if (isNight) letterFilter = `filter="url(#${pfx}-halo-glow)"`;
+      letterFill = isNight ? '#111827' : eng.line1ColorHex;
+      letter2Fill = isNight ? '#111827' : eng.line2ColorHex;
+      if (isNight) {
+        letterFilter = `filter="url(#${pfx}-halo-glow)"`;
+        letter2Filter = letterFilter;
+      }
     } else if (cfg.system === 'dual') {
-      letterFill = cfg.faceColor;
-      if (isNight) letterFilter = `filter="url(#${pfx}-halo-glow)"`;
+      if (isNight) {
+        letterFilter = `filter="url(#${pfx}-halo-glow)"`;
+        letter2Filter = letterFilter;
+      }
     } else if (isNight) {
       letterFilter = `filter="url(#${pfx}-face-glow)"`;
+      letter2Filter = `filter="url(#${pfx}-face-glow-l2)"`;
     }
     const letterOutlineHex =
       cfg.system === 'halo' && isNight
@@ -805,10 +936,10 @@
         fontFamily: eng.fontMeta.family,
         fontWeight: '700',
         letterSpacing: letterSpacingEm,
-        fill: letterFill,
+        fill: letter2Fill,
         stroke: letterOutlineHex,
         strokeW: cfg.system === 'dimensional' ? 0 : 1.5,
-        filterAttr: letterFilter,
+        filterAttr: letter2Filter,
         widthFactor: eng.fontMeta.widthFactor,
         tracking: cfg.tracking
       });
@@ -916,16 +1047,36 @@
         cfg.logoDataUrl
       )}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid contain" ${filterAttr}/>`;
     }
+    const shape = cfg.logoShape || 'rect';
+    const boxStroke = escXml(cfg.trimColor === 'MATCH' ? cfg.faceColor : cfg.trimColor);
+    const triFill = cfg.faceColor === '#F8FAFC' ? '#0F172A' : '#FFFFFF';
+    if (shape === 'circle') {
+      return `
+        <g ${filterAttr}>
+          <ellipse cx="${x + w / 2}" cy="${y + h / 2}" rx="${w / 2}" ry="${h / 2}" fill="${escXml(
+            cfg.faceColor
+          )}" stroke="${boxStroke}" stroke-width="1.3"/>
+          <path d="M ${x + w * 0.28} ${y + h * 0.68} L ${x + w * 0.5} ${y + h * 0.25} L ${
+            x + w * 0.72
+          } ${y + h * 0.68} Z" fill="${triFill}" opacity="0.88"/>
+        </g>`;
+    }
+    if (shape === 'cutout') {
+      return `
+        <g ${filterAttr}>
+          <path d="M ${x + w * 0.14} ${y + h * 0.84} L ${x + w * 0.5} ${y + h * 0.14} L ${
+            x + w * 0.86
+          } ${y + h * 0.84} Z" fill="${escXml(cfg.faceColor)}" stroke="${boxStroke}" stroke-width="1.5"/>
+        </g>`;
+    }
     return `
       <g ${filterAttr}>
-        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${escXml(
+        <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${escXml(
           cfg.faceColor
-        )}" stroke="${escXml(cfg.trimColor === 'MATCH' ? cfg.faceColor : cfg.trimColor)}" stroke-width="1.3"/>
+        )}" stroke="${boxStroke}" stroke-width="1.3"/>
         <path d="M ${x + w * 0.25} ${y + h * 0.68} L ${x + w * 0.5} ${y + h * 0.26} L ${
           x + w * 0.75
-        } ${y + h * 0.68} Z" fill="${
-          cfg.faceColor === '#F8FAFC' ? '#0F172A' : '#FFFFFF'
-        }" opacity="0.85"/>
+        } ${y + h * 0.68} Z" fill="${triFill}" opacity="0.85"/>
       </g>
     `;
   }
@@ -1418,11 +1569,13 @@
     }</text>
 
     <text x="635" y="518" font-weight="700" font-size="12">2. FINISHES, ELECTRICAL &amp; UL 48 / NEC 600 COMPLIANCE</text>
-    <text x="635" y="538">• Face / Trim / Return: Face ${escXml(cfg.faceColor)} · Trim ${escXml(
-      cfg.trimCapSize
-    )}" (${escXml(eng.trimColorHex)}) · Return ${escXml(cfg.returnDepthIn)}" (${escXml(
-      eng.returnColorHex
-    )})</text>
+    <text x="635" y="538">• Face / Trim / Return: L1 ${escXml(eng.line1ColorHex)}${
+      eng.line2Text && eng.line2ColorHex !== eng.line1ColorHex
+        ? ` · L2 ${escXml(eng.line2ColorHex)}`
+        : ''
+    } · Trim ${escXml(cfg.trimCapSize)}" (${escXml(eng.trimColorHex)}) · Return ${escXml(
+      cfg.returnDepthIn
+    )}" (${escXml(eng.returnColorHex)})</text>
     <text x="635" y="556">• Illumination: ${
       eng.isIlluminated
         ? `${escXml(eng.kelvinSpec.label)} · ~${eng.estLedModules} Modules (${eng.estWatts}W)`
@@ -1440,6 +1593,13 @@
     <text x="635" y="628">• Contact: ${escXml(cfg.clientName || 'N/A')} · ${escXml(
       cfg.clientEmail || 'N/A'
     )} · ${escXml(cfg.clientPhone || 'N/A')}</text>
+    ${
+      cfg.showBudget !== false
+        ? `<text x="635" y="646" font-weight="700" fill="#0057FF">• Preliminary Turnkey Budget Range: ${escXml(
+            solveBudgetEstimate(cfg, eng, tenant).formattedRange
+          )} (Subject to Site Survey)</text>`
+        : ''
+    }
   </g>
 
   <!-- Official Engineering Title Block (Bottom Right) -->
@@ -1464,6 +1624,115 @@
 </svg>`;
   }
 
+  /**
+   * Builds Sheet 2 (ANSI B 11"x17" Landscape) embedding the Calibrated Storefront Photo Scale Proof
+   * so PDF prints and standalone submittal packets include BOTH 2D CAD (A-101) and Photo Proof (A-102).
+   */
+  function buildPhotoSubmittalSheetSvg(cfg, eng, tenant, photoDataUrl, calSnap) {
+    const dateStr = new Date().toISOString().slice(0, 10);
+    const refIn = (calSnap && calSnap.ri) || 72;
+    const tilt = (calSnap && calSnap.td) || 0;
+    const persp = (calSnap && calSnap.pp) || 100;
+    const budget = solveBudgetEstimate(cfg, eng, tenant);
+
+    return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 820" width="1260" height="820">
+  <title>${escXml(tenant.shopName)} — Sheet A-102 Storefront Photo Scale Proof</title>
+  <g id="LAYER_A102_BORDER">
+    <rect width="1260" height="820" fill="#FFFFFF"/>
+    <rect x="18" y="18" width="1224" height="784" fill="none" stroke="#111111" stroke-width="2.5"/>
+    <rect x="24" y="24" width="1212" height="772" fill="none" stroke="#111111" stroke-width="0.9"/>
+  </g>
+
+  <g id="LAYER_A102_PHOTO_PROOF">
+    <rect x="38" y="38" width="1184" height="546" fill="#0B0F17" stroke="#111111" stroke-width="1.2"/>
+    ${
+      photoDataUrl
+        ? `<image href="${escXml(photoDataUrl)}" x="38" y="38" width="1184" height="546" preserveAspectRatio="xMidYMid contain"/>`
+        : ''
+    }
+  </g>
+
+  <g id="LAYER_A102_CALIBRATION_NOTES" font-family="Arial, 'Helvetica Neue', sans-serif" font-size="11.5" fill="#111111">
+    <line x1="24" y1="600" x2="1236" y2="600" stroke="#111111" stroke-width="1.6"/>
+    <text x="38" y="624" font-weight="700" font-size="12">STOREFRONT PHOTO CALIBRATION &amp; SCALE VERIFICATION</text>
+    <text x="38" y="644">• 2-Point Known Reference (A–B): ${formatFtIn(refIn)} · Perspective Plane: ${
+      tilt > 0 ? '+' : ''
+    }${tilt}° Tilt / ${persp}% Foreshortening · Mode: ${
+      cfg.lightingView === 'night' ? 'Night UL LED Simulation' : 'Daylight Architectural Proof'
+    }</text>
+    <text x="38" y="662">• Scaled Sign Envelope: ${formatFtIn(eng.overallWidthIn, true)} W × ${formatFtIn(
+      eng.overallHeightIn,
+      true
+    )} H (${eng.signAreaSqFt.toFixed(1)} sq. ft.) · ${escXml(eng.systemLabel)}${
+      cfg.showBudget !== false ? ` · Est. Budget: ${escXml(budget.formattedRange)}` : ''
+    }</text>
+  </g>
+
+  <g id="LAYER_A102_TITLE_BLOCK" font-family="Arial, 'Helvetica Neue', sans-serif" fill="#111111">
+    <line x1="24" y1="678" x2="1236" y2="678" stroke="#111111" stroke-width="1.8"/>
+    <text x="38" y="706" font-weight="800" font-size="17">${escXml(tenant.shopName.toUpperCase())}</text>
+    <text x="38" y="725" font-size="11.5" fill="#334155">${escXml(tenant.address)} · ${escXml(
+      tenant.phone
+    )} · ${escXml(tenant.estimatorEmail)}</text>
+    <text x="38" y="744" font-size="11" font-weight="700" fill="#0057FF">${escXml(
+      tenant.licenseBadge
+    )}</text>
+    <text x="38" y="764" font-size="10" fill="#475569">CLIENT SITE: ${escXml(
+      cfg.clientCompany || eng.line1Text
+    )} — ${escXml(cfg.installAddress || tenant.defaultSampleAddress)}</text>
+
+    <line x1="920" y1="678" x2="920" y2="796" stroke="#111111" stroke-width="1.4"/>
+    <text x="936" y="704" font-family="'Courier New', Consolas, monospace" font-size="11" font-weight="700">SHEET: A-102 PHOTO PROOF</text>
+    <text x="936" y="726" font-family="'Courier New', Consolas, monospace" font-size="11">DATE: ${dateStr}</text>
+    <text x="936" y="748" font-family="'Courier New', Consolas, monospace" font-size="11">CALIBRATED TO REF A-B</text>
+    <text x="936" y="770" font-family="'Courier New', Consolas, monospace" font-size="10.5" fill="#475569">SHEET 2 OF 2</text>
+  </g>
+</svg>`;
+  }
+
+  /**
+   * Bundles Sheet A-101 (Layered Vector CAD) + Sheet A-102 (Embedded Building Photo & Client Logo)
+   * into one self-contained HTML Submittal Dossier file (<company>-submittal-dossier.html) so
+   * uploaded photos and logos travel cleanly in one file even without a server database.
+   */
+  function buildStandaloneDossierHtml(cfg, eng, tenant, sheet1Svg, sheet2Svg, liveUrl) {
+    const budget = solveBudgetEstimate(cfg, eng, tenant);
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<title>${escXml(tenant.shopName)} — Sign Submittal Dossier (${escXml(eng.line1Text)})</title>
+<style>
+  body { margin: 0; padding: 24px; background: #F5F7FA; color: #111; font-family: Arial, sans-serif; }
+  .bar { max-width: 1180px; margin: 0 auto 18px; padding: 14px 18px; background: #FFF; border: 1.5px solid #111; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .btn { padding: 8px 14px; background: #0057FF; color: #FFF; text-decoration: none; font-weight: 700; font-size: 12px; border: 1px solid #0057FF; cursor: pointer; }
+  .sheet { max-width: 1180px; margin: 0 auto 24px; background: #FFF; border: 1.5px solid #111; }
+  .sheet svg { width: 100%; height: auto; display: block; }
+  @media print { @page { size: 17in 11in; margin: 0.2in; } body { padding: 0; background: #FFF; } .bar { display: none; } .sheet { border: 0; margin: 0; max-width: none; page-break-after: always; } .sheet:last-child { page-break-after: auto; } }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div>
+      <strong>${escXml(tenant.shopName.toUpperCase())} — COMPLETE SIGN SUBMITTAL DOSSIER (SHEETS A-101 &amp; A-102)</strong>
+      <div style="font-size:12px;color:#475569;margin-top:3px;">Client: ${escXml(
+        cfg.clientName || 'N/A'
+      )} (${escXml(cfg.clientCompany || eng.line1Text)}) · ${escXml(
+        cfg.installAddress || 'Site Survey Pending'
+      )}${cfg.showBudget !== false ? ` · Est. Range: ${escXml(budget.formattedRange)}` : ''}</div>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <a class="btn" href="${escXml(liveUrl)}" target="_blank" rel="noopener">Re-Open Interactive CAD</a>
+      <button class="btn" style="background:#111;border-color:#111;" onclick="window.print()">Print 11"×17" PDF (2 Sheets)</button>
+    </div>
+  </div>
+  <div class="sheet">${sheet1Svg.replace(/^<\?xml[^>]*>\s*/i, '')}</div>
+  <div class="sheet">${sheet2Svg.replace(/^<\?xml[^>]*>\s*/i, '')}</div>
+</body>
+</html>`;
+  }
+
   global.SignSpecCad = {
     ACRYLIC_SWATCHES,
     METAL_FINISHES,
@@ -1473,9 +1742,13 @@
     SYSTEM_LABELS,
     formatFtIn,
     formatInchesOnly,
+    measureTrueTextWidthIn,
+    solveBudgetEstimate,
     solveSignEngineering,
     renderFrontElevationSvg,
     renderSideSectionSvg,
-    buildCompleteSubmittalSvg
+    buildCompleteSubmittalSvg,
+    buildPhotoSubmittalSheetSvg,
+    buildStandaloneDossierHtml
   };
 })(window);

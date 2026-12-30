@@ -1,8 +1,3 @@
-/* ==========================================================================
-   SignSpec Studio — Storefront Photo Scale Calibrator & Night LED Proofing
-   100% Client-Side HTML5 Canvas + Pointer Events (Desktop Mouse & Mobile Touch)
-   ========================================================================== */
-
 (function (global) {
   'use strict';
 
@@ -12,12 +7,15 @@
     const pState = {
       hasImage: false,
       isCustomUserPhoto: false,
+      customDataUrl: '',
       img: null,
       rulerA: { x: 0.438, y: 0.785 },
       rulerB: { x: 0.562, y: 0.785 },
       refInches: 72,
       showRuler: true,
       signPos: { x: 0.5, y: 0.332 },
+      tiltDeg: 0,
+      perspectivePct: 100,
       nightSimulation: false,
       logoImg: null,
       draggingTarget: null
@@ -47,9 +45,12 @@
       pState.img = sampleImg;
       pState.hasImage = true;
       pState.isCustomUserPhoto = false;
+      pState.customDataUrl = '';
       pState.rulerA = { x: 0.438, y: 0.785 };
       pState.rulerB = { x: 0.562, y: 0.785 };
       pState.refInches = 72;
+      pState.tiltDeg = 0;
+      pState.perspectivePct = 100;
       pState.signPos =
         lastEng && lastEng.isMonument ? { x: 0.25, y: 0.74 } : { x: 0.5, y: 0.332 };
       if (pendingSnapshot) {
@@ -77,13 +78,13 @@
       sampleImg.src = photoUrl;
     }
 
-    function loadUserPhotoFile(file) {
+    function loadUserPhotoFile(file, onNormalizedDataUrl) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
         const rawIm = new Image();
         rawIm.onload = function () {
-          const maxDim = 1920;
+          const maxDim = 1600;
           let tw = rawIm.width;
           let th = rawIm.height;
           if (tw > maxDim || th > maxDim) {
@@ -95,23 +96,42 @@
           normCanvas.width = tw;
           normCanvas.height = th;
           normCanvas.getContext('2d').drawImage(rawIm, 0, 0, tw, th);
+          const jpegUrl = normCanvas.toDataURL('image/jpeg', 0.85);
 
           const cleanIm = new Image();
           cleanIm.onload = function () {
             pState.img = cleanIm;
             pState.hasImage = true;
             pState.isCustomUserPhoto = true;
+            pState.customDataUrl = jpegUrl;
             pState.signPos = lastEng && lastEng.isMonument ? { x: 0.25, y: 0.74 } : { x: 0.5, y: 0.33 };
             pState.rulerA = { x: 0.42, y: 0.78 };
             pState.rulerB = { x: 0.58, y: 0.78 };
+            pState.tiltDeg = 0;
+            pState.perspectivePct = 100;
             render(lastCfg, lastEng);
+            if (onNormalizedDataUrl) onNormalizedDataUrl(jpegUrl);
             if (onStateChange) onStateChange(pState);
           };
-          cleanIm.src = normCanvas.toDataURL('image/jpeg', 0.88);
+          cleanIm.src = jpegUrl;
         };
         rawIm.src = String(ev.target.result);
       };
       reader.readAsDataURL(file);
+    }
+
+    function restoreCustomPhotoDataUrl(dataUrl, snap) {
+      if (!dataUrl) return;
+      const im = new Image();
+      im.onload = function () {
+        pState.img = im;
+        pState.hasImage = true;
+        pState.isCustomUserPhoto = true;
+        pState.customDataUrl = dataUrl;
+        if (snap) applyCalibrationSnapshot(snap);
+        render(lastCfg, lastEng);
+      };
+      im.src = dataUrl;
     }
 
     function getCalibrationSnapshot() {
@@ -119,7 +139,9 @@
         ra: [Math.round(pState.rulerA.x * 1000) / 1000, Math.round(pState.rulerA.y * 1000) / 1000],
         rb: [Math.round(pState.rulerB.x * 1000) / 1000, Math.round(pState.rulerB.y * 1000) / 1000],
         ri: pState.refInches,
-        sp: [Math.round(pState.signPos.x * 1000) / 1000, Math.round(pState.signPos.y * 1000) / 1000]
+        sp: [Math.round(pState.signPos.x * 1000) / 1000, Math.round(pState.signPos.y * 1000) / 1000],
+        td: pState.tiltDeg || 0,
+        pp: pState.perspectivePct || 100
       };
     }
 
@@ -139,6 +161,12 @@
       }
       if (Array.isArray(snap.sp) && snap.sp.length === 2) {
         pState.signPos = { x: Number(snap.sp[0]) || 0.5, y: Number(snap.sp[1]) || 0.332 };
+      }
+      if (typeof snap.td === 'number') {
+        pState.tiltDeg = Math.max(-35, Math.min(35, snap.td));
+      }
+      if (typeof snap.pp === 'number') {
+        pState.perspectivePct = Math.max(45, Math.min(100, snap.pp));
       }
       render(lastCfg, lastEng);
     }
@@ -181,7 +209,7 @@
       const bx = drawX + pState.rulerB.x * drawW;
       const by = drawY + pState.rulerB.y * drawH;
       const distPx = Math.max(12, Math.hypot(bx - ax, by - ay));
-      const pxPerIn = distPx / Math.max(6, Number(pState.refInches) || 36);
+      const pxPerIn = distPx / Math.max(6, Number(pState.refInches) || 72);
 
       return { cw, ch, drawX, drawY, drawW, drawH, ax, ay, bx, by, distPx, pxPerIn };
     }
@@ -198,7 +226,7 @@
 
       const m = computeCanvasMetrics();
       ctx.clearRect(0, 0, m.cw, m.ch);
-      ctx.fillStyle = '#0F172A';
+      ctx.fillStyle = '#0B0F17';
       ctx.fillRect(0, 0, m.cw, m.ch);
 
       ctx.drawImage(pState.img, m.drawX, m.drawY, m.drawW, m.drawH);
@@ -209,13 +237,15 @@
         ctx.fillRect(m.drawX, m.drawY, m.drawW, m.drawH);
       }
 
-      // Draw Scaled Sign Overlay
       const signW = lastEng.overallWidthIn * m.pxPerIn;
       const signH = lastEng.overallHeightIn * m.pxPerIn;
       const scx = m.drawX + pState.signPos.x * m.drawW;
       const scy = m.drawY + pState.signPos.y * m.drawH;
-      const sx0 = scx - signW / 2;
-      const sy0 = scy - signH / 2;
+
+      const line1Col = lastCfg.faceColor || '#F8FAFC';
+      const line2Col =
+        lastCfg.line2SameColor !== false ? line1Col : lastCfg.line2Color || '#F8FAFC';
+      const logoShape = lastCfg.logoShape || 'rect';
 
       function drawLogoBox(lx, ly, lw, lh) {
         if (pState.logoImg) {
@@ -223,17 +253,39 @@
           return;
         }
         ctx.save();
-        ctx.fillStyle = lastCfg.faceColor;
-        ctx.fillRect(lx, ly, lw, lh);
-        ctx.fillStyle = lastCfg.faceColor === '#F8FAFC' ? '#0F172A' : '#FFFFFF';
+        if (logoShape === 'circle') {
+          ctx.fillStyle = line1Col;
+          ctx.beginPath();
+          ctx.ellipse(lx + lw / 2, ly + lh / 2, lw / 2, lh / 2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (logoShape !== 'cutout') {
+          ctx.fillStyle = line1Col;
+          ctx.fillRect(lx, ly, lw, lh);
+        }
+        ctx.fillStyle =
+          logoShape === 'cutout'
+            ? line1Col
+            : line1Col.toUpperCase() === '#F8FAFC'
+            ? '#0F172A'
+            : '#FFFFFF';
         ctx.beginPath();
-        ctx.moveTo(lx + lw * 0.25, ly + lh * 0.7);
-        ctx.lineTo(lx + lw * 0.5, ly + lh * 0.26);
-        ctx.lineTo(lx + lw * 0.75, ly + lh * 0.7);
+        ctx.moveTo(lx + lw * 0.22, ly + lh * 0.72);
+        ctx.lineTo(lx + lw * 0.5, ly + lh * 0.22);
+        ctx.lineTo(lx + lw * 0.78, ly + lh * 0.72);
         ctx.closePath();
         ctx.fill();
         ctx.restore();
       }
+
+      // Apply Oblique Wall Perspective Shear + Foreshortening Transform around (scx, scy)
+      const pScale = Math.max(0.45, Math.min(1, (Number(pState.perspectivePct) || 100) / 100));
+      const tiltRad = ((Number(pState.tiltDeg) || 0) * Math.PI) / 180;
+      const sx0 = -signW / 2;
+      const sy0 = -signH / 2;
+
+      ctx.save();
+      ctx.translate(scx, scy);
+      ctx.transform(pScale, Math.tan(tiltRad) * pScale, 0, 1, 0, 0);
 
       if (lastEng.isMonument) {
         const baseHIn = Math.min(
@@ -249,10 +301,8 @@
         ctx.shadowColor = 'rgba(0,0,0,0.45)';
         ctx.shadowBlur = 12;
         ctx.shadowOffsetY = 4;
-        // Masonry Base
         ctx.fillStyle = lastCfg.wallColor;
         ctx.fillRect(sx0, sy0 + cabH, signW, baseH);
-        // Monument Aluminum Cabinet
         ctx.fillStyle = lastCfg.backerColor;
         ctx.fillRect(cabX, sy0, cabW, cabH);
         ctx.restore();
@@ -263,17 +313,15 @@
         ctx.strokeStyle = '#334155';
         ctx.strokeRect(sx0, sy0 + cabH, signW, baseH);
 
-        // Masonry street address
         const addrStr = (lastCfg.monAddress || '10720 N. STEMMONS FWY').trim();
         ctx.save();
         ctx.fillStyle = '#F8FAFC';
         ctx.font = `700 ${Math.max(8, Math.min(13, baseH * 0.3))}px ui-monospace, Consolas, monospace`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText(addrStr, scx, sy0 + cabH + baseH * 0.52, signW * 0.88);
+        ctx.fillText(addrStr, 0, sy0 + cabH + baseH * 0.52, signW * 0.88);
         ctx.restore();
 
-        // Auto-fit copy + logo strictly inside Monument Cabinet
         const padX = Math.max(8, cabW * 0.07);
         const padY = Math.max(6, cabH * 0.13);
         const availW = Math.max(16, cabW - padX * 2);
@@ -317,7 +365,7 @@
 
         const cabCy = sy0 + cabH / 2;
         const totTH = l1Px + (lastEng.line2Text ? gapPx + l2Px : 0);
-        let tCx = scx;
+        let tCx = 0;
         let tTop = cabCy - totTH / 2;
         let maxTW = availW;
 
@@ -331,28 +379,32 @@
         } else if (lastCfg.logoMode === 'above') {
           const colH = lh + lgap + totTH;
           const startY = cabCy - colH / 2;
-          drawLogoBox(scx - lw / 2, startY, lw, lh);
+          drawLogoBox(-lw / 2, startY, lw, lh);
           tTop = startY + lh + lgap;
         }
 
         ctx.save();
-        if (isNight && lastEng.isIlluminated) {
-          ctx.shadowColor =
-            lastCfg.faceColor === '#F8FAFC' ? lastEng.kelvinSpec.glowHex : lastCfg.faceColor;
-          ctx.shadowBlur = 13;
-        }
-        ctx.fillStyle = lastCfg.faceColor;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'alphabetic';
+        if (isNight && lastEng.isIlluminated) {
+          ctx.shadowColor = line1Col === '#F8FAFC' ? lastEng.kelvinSpec.glowHex : line1Col;
+          ctx.shadowBlur = 13;
+        }
+        ctx.fillStyle = line1Col;
         ctx.font = `${lastEng.fontMeta.weight} ${l1Px}px ${lastEng.fontMeta.family}`;
         ctx.fillText(lastEng.line1Text, tCx, tTop + l1Px * 0.84, maxTW);
+
         if (lastEng.line2Text) {
+          if (isNight && lastEng.isIlluminated) {
+            ctx.shadowColor = line2Col === '#F8FAFC' ? lastEng.kelvinSpec.glowHex : line2Col;
+            ctx.shadowBlur = 11;
+          }
+          ctx.fillStyle = line2Col;
           ctx.font = `700 ${l2Px}px ${lastEng.fontMeta.family}`;
           ctx.fillText(lastEng.line2Text, tCx, tTop + l1Px + gapPx + l2Px * 0.84, maxTW);
         }
         ctx.restore();
       } else {
-        // Wall-Mounted Sign Overlay (Channel, Halo, Push-Thru, Backer, Dimensional)
         if (lastEng.usesBacker) {
           ctx.save();
           ctx.shadowColor = 'rgba(0,0,0,0.42)';
@@ -369,7 +421,7 @@
         if (lastEng.usesRaceway) {
           const rwh = Math.max(4, lastEng.racewayH * m.pxPerIn);
           ctx.fillStyle = lastEng.racewayHex;
-          ctx.fillRect(sx0 + 3, scy - rwh / 2, Math.max(10, signW - 6), rwh);
+          ctx.fillRect(sx0 + 3, -rwh / 2, Math.max(10, signW - 6), rwh);
         }
 
         const padPx = lastEng.padIn * m.pxPerIn;
@@ -381,8 +433,8 @@
           : 0;
         const gapPx = lastEng.line2Text ? Math.max(2, lastEng.lineGap * m.pxPerIn) : 0;
 
-        let textCenterX = scx;
-        let textTopY = scy - (l1Px + (lastEng.line2Text ? gapPx + l2Px : 0)) / 2;
+        let textCenterX = 0;
+        let textTopY = -(l1Px + (lastEng.line2Text ? gapPx + l2Px : 0)) / 2;
         let maxTextW = innerW;
 
         if (lastCfg.logoMode === 'left') {
@@ -390,7 +442,7 @@
           const lh = Math.min(Math.max(12, signH - padPx * 2), lastEng.logoH * m.pxPerIn);
           const lgap = lastEng.logoGap * m.pxPerIn;
           const lx = sx0 + padPx;
-          const ly = scy - lh / 2;
+          const ly = -lh / 2;
           drawLogoBox(lx, ly, lw, lh);
           maxTextW = Math.max(14, innerW - lw - lgap);
           textCenterX = lx + lw + lgap + maxTextW / 2;
@@ -399,16 +451,18 @@
           const lh = Math.min(Math.max(10, signH * 0.48), lastEng.logoH * m.pxPerIn);
           const lgap = lastEng.logoGap * m.pxPerIn;
           const ly = sy0 + padPx;
-          drawLogoBox(scx - lw / 2, ly, lw, lh);
+          drawLogoBox(-lw / 2, ly, lw, lh);
           textTopY = ly + lh + lgap;
         }
 
         ctx.save();
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'alphabetic';
         if (isNight && lastEng.isIlluminated) {
           ctx.shadowColor =
-            lastCfg.system === 'halo' || lastCfg.faceColor === '#F8FAFC'
+            lastCfg.system === 'halo' || line1Col === '#F8FAFC'
               ? lastEng.kelvinSpec.glowHex
-              : lastCfg.faceColor;
+              : line1Col;
           ctx.shadowBlur = lastCfg.system === 'halo' ? 20 : 13;
         } else {
           ctx.shadowColor = 'rgba(0,0,0,0.45)';
@@ -416,14 +470,19 @@
           ctx.shadowOffsetY = 2;
         }
 
-        ctx.fillStyle =
-          lastCfg.system === 'halo' && isNight ? '#111827' : lastCfg.faceColor;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'alphabetic';
+        ctx.fillStyle = lastCfg.system === 'halo' && isNight ? '#111827' : line1Col;
         ctx.font = `${lastEng.fontMeta.weight} ${l1Px}px ${lastEng.fontMeta.family}`;
         ctx.fillText(lastEng.line1Text, textCenterX, textTopY + l1Px * 0.84, maxTextW);
 
         if (lastEng.line2Text) {
+          if (isNight && lastEng.isIlluminated) {
+            ctx.shadowColor =
+              lastCfg.system === 'halo' || line2Col === '#F8FAFC'
+                ? lastEng.kelvinSpec.glowHex
+                : line2Col;
+            ctx.shadowBlur = lastCfg.system === 'halo' ? 18 : 11;
+          }
+          ctx.fillStyle = lastCfg.system === 'halo' && isNight ? '#111827' : line2Col;
           ctx.font = `700 ${l2Px}px ${lastEng.fontMeta.family}`;
           ctx.fillText(
             lastEng.line2Text,
@@ -435,28 +494,35 @@
         ctx.restore();
       }
 
-      // Subtle Dimension Callout Tag above Sign
-      ctx.save();
-      ctx.strokeStyle = 'rgba(56, 189, 248, 0.85)';
+      // Dashed Sign Envelope inside the same perspective plane
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.88)';
       ctx.setLineDash([5, 4]);
-      ctx.lineWidth = 1.4;
+      ctx.lineWidth = 1.5;
       ctx.strokeRect(sx0, sy0, signW, signH);
       ctx.setLineDash([]);
+      ctx.restore();
 
+      // Upright Dimension Tag above Sign
+      ctx.save();
       const dimTag = `${global.SignSpecCad.formatFtIn(
         lastEng.overallWidthIn,
         true
-      )} × ${global.SignSpecCad.formatFtIn(lastEng.overallHeightIn, true)}`;
+      )} × ${global.SignSpecCad.formatFtIn(lastEng.overallHeightIn, true)}${
+        pState.tiltDeg !== 0 || pState.perspectivePct !== 100
+          ? ` (${pState.tiltDeg > 0 ? '+' : ''}${pState.tiltDeg}° · ${pState.perspectivePct}%)`
+          : ''
+      }`;
       ctx.font = '600 11px ui-monospace, Consolas, monospace';
       const tw = ctx.measureText(dimTag).width + 14;
-      ctx.fillStyle = 'rgba(15, 23, 42, 0.9)';
-      ctx.fillRect(scx - tw / 2, Math.max(8, sy0 - 24), tw, 19);
-      ctx.fillStyle = '#7DD3FC';
+      const tagTopY = Math.max(8, scy - signH / 2 - 26);
+      ctx.fillStyle = '#111111';
+      ctx.fillRect(scx - tw / 2, tagTopY, tw, 19);
+      ctx.fillStyle = '#FFFFFF';
       ctx.textAlign = 'center';
-      ctx.fillText(dimTag, scx, Math.max(21, sy0 - 11));
+      ctx.fillText(dimTag, scx, tagTopY + 13);
       ctx.restore();
 
-      // Draw 2-Point Reference Calibration Ruler (A --- B)
+      // 2-Point Reference Calibration Ruler (A --- B)
       if (pState.showRuler) {
         ctx.save();
         ctx.strokeStyle = '#22D3EE';
@@ -466,12 +532,11 @@
         ctx.lineTo(m.bx, m.by);
         ctx.stroke();
 
-        // Endpoints A and B
         [
           { x: m.ax, y: m.ay, lbl: 'A' },
           { x: m.bx, y: m.by, lbl: 'B' }
-        ].forEach((pt) => {
-          ctx.fillStyle = '#0891B2';
+        ].forEach(function (pt) {
+          ctx.fillStyle = '#0057FF';
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, 9, 0, Math.PI * 2);
           ctx.fill();
@@ -485,13 +550,12 @@
           ctx.fillText(pt.lbl, pt.x, pt.y);
         });
 
-        // Ruler Reference Label
         const rmx = (m.ax + m.bx) / 2;
         const rmy = (m.ay + m.by) / 2;
         const refText = `REF: ${global.SignSpecCad.formatFtIn(pState.refInches)}`;
         ctx.font = '700 11px ui-monospace, Consolas, monospace';
         const rtw = ctx.measureText(refText).width + 14;
-        ctx.fillStyle = '#083344';
+        ctx.fillStyle = '#111111';
         ctx.fillRect(rmx - rtw / 2, rmy - 26, rtw, 19);
         ctx.strokeStyle = '#22D3EE';
         ctx.lineWidth = 1;
@@ -550,9 +614,9 @@
       pState.draggingTarget = null;
     });
 
-    function exportPngDataUrl() {
+    function exportPngDataUrl(keepRulerVisible) {
       const prevRuler = pState.showRuler;
-      pState.showRuler = false;
+      pState.showRuler = Boolean(keepRulerVisible);
       render(lastCfg, lastEng);
       const url = canvasEl.toDataURL('image/png');
       pState.showRuler = prevRuler;
@@ -564,9 +628,18 @@
       state: pState,
       loadSampleArchitecturalFacade,
       loadUserPhotoFile,
+      restoreCustomPhotoDataUrl,
+      getCustomPhotoDataUrl() {
+        return pState.isCustomUserPhoto ? pState.customDataUrl : '';
+      },
       syncLogoDataUrl,
       setRefInches(inches) {
-        pState.refInches = Math.max(6, Number(inches) || 36);
+        pState.refInches = Math.max(6, Number(inches) || 72);
+        render(lastCfg, lastEng);
+      },
+      setPerspective(tiltDeg, perspectivePct) {
+        pState.tiltDeg = Math.max(-35, Math.min(35, Number(tiltDeg) || 0));
+        pState.perspectivePct = Math.max(45, Math.min(100, Number(perspectivePct) || 100));
         render(lastCfg, lastEng);
       },
       setNightSimulation(flag) {
