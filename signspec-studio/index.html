@@ -48,10 +48,13 @@
       </div>
 
       <div class="topbar-cta-group">
-        <button type="button" class="cell-btn" id="btn-open-integration" title="Connect or embed into your existing website">
-          Domain Embed
+        <button type="button" class="cell-btn" id="btn-copy-project-link" title="Copy shareable URL that reopens this exact sign configuration">
+          Copy Link
         </button>
-        <button type="button" class="cell-btn" id="btn-download-cad-svg" title="Download Illustrator / CorelDRAW / AutoCAD vector .SVG">
+        <button type="button" class="cell-btn" id="btn-open-integration" title="Connect or embed into your existing website">
+          Embed
+        </button>
+        <button type="button" class="cell-btn" id="btn-download-cad-svg" title="Download layered Illustrator / CorelDRAW / AutoCAD vector .SVG">
           Export .SVG
         </button>
         <button type="button" class="cell-btn" id="btn-print-submittal" title="Print or Save 11x17 Landscape PDF Submittal Sheet">
@@ -618,11 +621,30 @@
               </div>
 
               <div class="spec-row-stack" style="gap:8px;">
-                <p id="quote-form-msg" style="margin:0;font-size:0.74rem;font-weight:600;" hidden></p>
+                <label class="spec-check-lbl">
+                  <input type="checkbox" id="chk-auto-download" checked /> Auto-download 11&quot;×17&quot; Vector .SVG Packet
+                </label>
+                <p id="quote-form-msg" style="margin:0;font-size:0.75rem;font-weight:600;" hidden></p>
                 <button type="submit" class="btn btn-brand" style="height:36px;width:100%;">
-                  <span>Send Complete Spec Packet</span>
+                  <span>Prepare &amp; Dispatch Submittal Packet</span>
                   <svg class="crouwel-slash" viewBox="0 0 12 12" aria-hidden="true"><line x1="2" y1="10" x2="10" y2="2" stroke="currentColor" stroke-width="1.8" /></svg>
                 </button>
+
+                <!-- MULTI-CHANNEL ZERO-FAIL DISPATCH PANEL -->
+                <div id="dispatch-panel" class="dispatch-panel" hidden>
+                  <div class="dispatch-title">Packet &amp; Live CAD Re-Open Link Ready — Choose Delivery Channel:</div>
+                  <a id="lnk-dispatch-gmail" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-brand" style="width:100%;text-decoration:none;">
+                    Send via Gmail Web (1-Click)
+                  </a>
+                  <a id="lnk-dispatch-outlook" href="#" target="_blank" rel="noopener noreferrer" class="btn" style="width:100%;text-decoration:none;">
+                    Send via Outlook / Microsoft 365
+                  </a>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                    <a id="lnk-dispatch-mailto" href="#" class="btn" style="text-decoration:none;">Default Mail App</a>
+                    <button type="button" class="btn" id="btn-copy-full-packet">Copy Packet + Link</button>
+                  </div>
+                </div>
+
                 <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
                   <button type="button" class="btn" id="btn-copy-spec-text">Copy Spec Text</button>
                   <button type="button" class="btn" id="btn-form-print-pdf">Save 11&quot;×17&quot; PDF</button>
@@ -643,6 +665,9 @@
           </div>
 
           <div class="stage-controls-cluster">
+            <button type="button" class="btn" id="btn-reset-spec" title="Reset configuration to default shop sample">
+              Reset
+            </button>
             <button type="button" class="btn" id="btn-toggle-grid" aria-pressed="true" title="Toggle visible Swiss construction grid">
               Grid: On
             </button>
@@ -795,9 +820,9 @@
     </div>
   </div>
 
-  <script src="tenants.js?v=3"></script>
-  <script src="cad-engine.js?v=3"></script>
-  <script src="photo-calibrator.js?v=3"></script>
-  <script src="app.js?v=3"></script>
+  <script src="tenants.js?v=4"></script>
+  <script src="cad-engine.js?v=4"></script>
+  <script src="photo-calibrator.js?v=4"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>

@@ -11,121 +11,136 @@
 
     const pState = {
       hasImage: false,
+      isCustomUserPhoto: false,
       img: null,
-      // Normalized 0..1 coordinates for Reference Ruler endpoints A & B
-      rulerA: { x: 0.34, y: 0.78 },
-      rulerB: { x: 0.46, y: 0.78 },
-      refInches: 36, // Default 3'-0" standard commercial entry door width
+      rulerA: { x: 0.438, y: 0.785 },
+      rulerB: { x: 0.562, y: 0.785 },
+      refInches: 72,
       showRuler: true,
-      // Normalized 0..1 center of the Sign Overlay on the building photo
-      signPos: { x: 0.5, y: 0.32 },
+      signPos: { x: 0.5, y: 0.332 },
       nightSimulation: false,
       logoImg: null,
-      draggingTarget: null // 'A' | 'B' | 'SIGN' | null
+      draggingTarget: null
     };
 
     let lastCfg = null;
     let lastEng = null;
+    let pendingSnapshot = null;
 
-    function loadSampleArchitecturalFacade() {
-      // Crisp procedural brick/limestone commercial storefront photo stand-in (zero CORS issues for PNG export!)
+    function buildProceduralFallbackCanvas() {
       const off = document.createElement('canvas');
       off.width = 1280;
-      off.height = 800;
+      off.height = 720;
       const octx = off.getContext('2d');
-
-      // Sky gradient
-      const sky = octx.createLinearGradient(0, 0, 0, 220);
-      sky.addColorStop(0, '#93C5FD');
-      sky.addColorStop(1, '#DBEAFE');
-      octx.fillStyle = sky;
-      octx.fillRect(0, 0, 1280, 220);
-
-      // Building main masonry/stucco volume
-      octx.fillStyle = '#D6D1C7';
-      octx.fillRect(110, 110, 1060, 580);
-
-      // Metal parapet cap
-      octx.fillStyle = '#334155';
-      octx.fillRect(102, 96, 1076, 18);
-
-      // Sign Band Architectural Reveal (EIFS / Smooth Limestone Band)
-      octx.fillStyle = '#E7E3DA';
-      octx.fillRect(145, 148, 990, 175);
-      octx.strokeStyle = '#ACA598';
-      octx.lineWidth = 3;
-      octx.strokeRect(145, 148, 990, 175);
-
-      // Awning / Structural Steel Canopy Trim Line
+      octx.fillStyle = '#BFD7EA';
+      octx.fillRect(0, 0, 1280, 200);
+      octx.fillStyle = '#DDD6C8';
+      octx.fillRect(110, 100, 1060, 520);
       octx.fillStyle = '#1E293B';
-      octx.fillRect(138, 342, 1004, 16);
-
-      // Brick pilasters left, middle, right
-      octx.fillStyle = '#8C4A3C';
-      octx.fillRect(110, 358, 95, 332);
-      octx.fillRect(1075, 358, 95, 332);
-
-      // Storefront Aluminum Glazing Left & Right Bays
-      octx.fillStyle = '#1E293B';
-      octx.fillRect(205, 358, 330, 270);
-      octx.fillRect(745, 358, 330, 270);
-      octx.fillStyle = '#384B63';
-      octx.fillRect(217, 370, 148, 246);
-      octx.fillRect(375, 370, 148, 246);
-      octx.fillRect(757, 370, 148, 246);
-      octx.fillRect(915, 370, 148, 246);
-
-      // Center Commercial Double Glass Entry Door (6'-0" wide = 72", single leaf = 36")
-      // Placed x = 565..715 (150 px = 72" -> 1 leaf 565..640 = 75 px = 36"!)
-      octx.fillStyle = '#0F172A';
-      octx.fillRect(560, 395, 160, 295);
-      octx.fillStyle = '#475E7A';
-      octx.fillRect(568, 405, 68, 278);
-      octx.fillRect(644, 405, 68, 278);
-      // Push bars
+      octx.fillRect(160, 360, 960, 260);
       octx.fillStyle = '#CBD5E1';
-      octx.fillRect(622, 540, 10, 34);
-      octx.fillRect(648, 540, 10, 34);
+      octx.fillRect(0, 620, 1280, 100);
+      return off.toDataURL('image/png');
+    }
 
-      // Concrete Sidewalk & Parking Curb
-      octx.fillStyle = '#CBD5E1';
-      octx.fillRect(0, 690, 1280, 52);
-      octx.fillStyle = '#475569';
-      octx.fillRect(0, 742, 1280, 58);
+    function applyLoadedSampleImage(sampleImg) {
+      pState.img = sampleImg;
+      pState.hasImage = true;
+      pState.isCustomUserPhoto = false;
+      pState.rulerA = { x: 0.438, y: 0.785 };
+      pState.rulerB = { x: 0.562, y: 0.785 };
+      pState.refInches = 72;
+      pState.signPos =
+        lastEng && lastEng.isMonument ? { x: 0.25, y: 0.74 } : { x: 0.5, y: 0.332 };
+      if (pendingSnapshot) {
+        applyCalibrationSnapshot(pendingSnapshot);
+        pendingSnapshot = null;
+      }
+      render(lastCfg, lastEng);
+      if (onStateChange) onStateChange(pState);
+    }
 
+    function loadSampleArchitecturalFacade() {
+      const tenant = global.getActiveSignTenant ? global.getActiveSignTenant() : null;
+      const photoUrl = (tenant && tenant.defaultSamplePhoto) || 'assets/sample-storefront.jpg';
       const sampleImg = new Image();
       sampleImg.onload = function () {
-        pState.img = sampleImg;
-        pState.hasImage = true;
-        // Pre-align calibration ruler A-B right across the 6'-0" (72") double entry door!
-        pState.rulerA = { x: 560 / 1280, y: 650 / 800 };
-        pState.rulerB = { x: 720 / 1280, y: 650 / 800 };
-        pState.refInches = 72; // 6'-0" commercial double door
-        pState.signPos =
-          lastEng && lastEng.isMonument ? { x: 0.25, y: 0.71 } : { x: 0.5, y: 236 / 800 };
-        render(lastCfg, lastEng);
-        if (onStateChange) onStateChange(pState);
+        applyLoadedSampleImage(sampleImg);
       };
-      sampleImg.src = off.toDataURL('image/png');
+      sampleImg.onerror = function () {
+        const fb = new Image();
+        fb.onload = function () {
+          applyLoadedSampleImage(fb);
+        };
+        fb.src = buildProceduralFallbackCanvas();
+      };
+      sampleImg.src = photoUrl;
     }
 
     function loadUserPhotoFile(file) {
       if (!file) return;
       const reader = new FileReader();
       reader.onload = function (ev) {
-        const im = new Image();
-        im.onload = function () {
-          pState.img = im;
-          pState.hasImage = true;
-          pState.signPos = { x: 0.5, y: 0.32 };
-          pState.rulerA = { x: 0.38, y: 0.76 };
-          pState.rulerB = { x: 0.54, y: 0.76 };
-          render(lastCfg, lastEng);
-          if (onStateChange) onStateChange(pState);
+        const rawIm = new Image();
+        rawIm.onload = function () {
+          const maxDim = 1920;
+          let tw = rawIm.width;
+          let th = rawIm.height;
+          if (tw > maxDim || th > maxDim) {
+            const ratio = Math.min(maxDim / tw, maxDim / th);
+            tw = Math.round(tw * ratio);
+            th = Math.round(th * ratio);
+          }
+          const normCanvas = document.createElement('canvas');
+          normCanvas.width = tw;
+          normCanvas.height = th;
+          normCanvas.getContext('2d').drawImage(rawIm, 0, 0, tw, th);
+
+          const cleanIm = new Image();
+          cleanIm.onload = function () {
+            pState.img = cleanIm;
+            pState.hasImage = true;
+            pState.isCustomUserPhoto = true;
+            pState.signPos = lastEng && lastEng.isMonument ? { x: 0.25, y: 0.74 } : { x: 0.5, y: 0.33 };
+            pState.rulerA = { x: 0.42, y: 0.78 };
+            pState.rulerB = { x: 0.58, y: 0.78 };
+            render(lastCfg, lastEng);
+            if (onStateChange) onStateChange(pState);
+          };
+          cleanIm.src = normCanvas.toDataURL('image/jpeg', 0.88);
         };
-        im.src = String(ev.target.result);
+        rawIm.src = String(ev.target.result);
       };
       reader.readAsDataURL(file);
+    }
+
+    function getCalibrationSnapshot() {
+      return {
+        ra: [Math.round(pState.rulerA.x * 1000) / 1000, Math.round(pState.rulerA.y * 1000) / 1000],
+        rb: [Math.round(pState.rulerB.x * 1000) / 1000, Math.round(pState.rulerB.y * 1000) / 1000],
+        ri: pState.refInches,
+        sp: [Math.round(pState.signPos.x * 1000) / 1000, Math.round(pState.signPos.y * 1000) / 1000]
+      };
+    }
+
+    function applyCalibrationSnapshot(snap) {
+      if (!snap) return;
+      if (!pState.hasImage) {
+        pendingSnapshot = snap;
+      }
+      if (Array.isArray(snap.ra) && snap.ra.length === 2) {
+        pState.rulerA = { x: Number(snap.ra[0]) || 0.438, y: Number(snap.ra[1]) || 0.785 };
+      }
+      if (Array.isArray(snap.rb) && snap.rb.length === 2) {
+        pState.rulerB = { x: Number(snap.rb[0]) || 0.562, y: Number(snap.rb[1]) || 0.785 };
+      }
+      if (snap.ri) {
+        pState.refInches = Math.max(6, Number(snap.ri) || 72);
+      }
+      if (Array.isArray(snap.sp) && snap.sp.length === 2) {
+        pState.signPos = { x: Number(snap.sp[0]) || 0.5, y: Number(snap.sp[1]) || 0.332 };
+      }
+      render(lastCfg, lastEng);
     }
 
     function syncLogoDataUrl(dataUrl) {
@@ -529,6 +544,9 @@
     });
 
     canvasEl.addEventListener('pointerup', function () {
+      if (pState.draggingTarget && onStateChange) {
+        onStateChange(pState);
+      }
       pState.draggingTarget = null;
     });
 
@@ -561,12 +579,14 @@
       },
       setDefaultAnchorForSystem(mode) {
         if (mode === 'monument') {
-          pState.signPos = { x: 0.24, y: 0.72 };
+          pState.signPos = { x: 0.25, y: 0.74 };
         } else {
-          pState.signPos = { x: 0.5, y: 236 / 800 };
+          pState.signPos = { x: 0.5, y: 0.332 };
         }
         render(lastCfg, lastEng);
       },
+      getCalibrationSnapshot,
+      applyCalibrationSnapshot,
       exportPngDataUrl,
       render
     };

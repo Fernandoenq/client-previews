@@ -3,8 +3,9 @@
 
   const tenant = window.getActiveSignTenant();
   const Cad = window.SignSpecCad;
+  const DRAFT_KEY = `signspec_draft_v4_${tenant.slug}`;
 
-  document.title = `${tenant.shopName} — SignSpec™ UL 48 CAD Elevation, Photo Scale & Quote Module`;
+  document.title = `${tenant.shopName} — SignSpec™ UL 48 CAD Elevation, Photo Scale & Submittal`;
 
   const elLogoSlot = document.getElementById('tenant-logo-slot');
   const elShopName = document.getElementById('tenant-shop-name');
@@ -26,81 +27,314 @@
     elSnipIframe.textContent = `<iframe src="https://${tenant.subdomainPreview}" style="width:100%;min-height:860px;border:0;" loading="lazy"></iframe>`;
   }
 
-  const cfg = {
-    viewMode: 'dual',
-    inspectorTab: 'type',
-    showGrid: true,
-    system: 'frontlit',
-    line1: 'APEX MEDICAL',
-    line2Enabled: true,
-    line2: 'URGENT CARE & IMAGING',
-    uppercaseOnly: true,
-    fontId: 'sans_bold',
-    tracking: 'normal',
-    logoMode: 'left',
-    logoWidthIn: 28,
-    logoHeightIn: 28,
-    logoGapIn: 8,
-    logoDataUrl: '',
+  function createDefaultConfig() {
+    return {
+      viewMode: 'dual',
+      inspectorTab: 'type',
+      showGrid: true,
+      system: 'frontlit',
+      line1: 'APEX MEDICAL',
+      line2Enabled: true,
+      line2: 'URGENT CARE & IMAGING',
+      uppercaseOnly: true,
+      fontId: 'sans_bold',
+      tracking: 'normal',
+      logoMode: 'left',
+      logoWidthIn: 28,
+      logoHeightIn: 28,
+      logoGapIn: 8,
+      logoDataUrl: '',
 
-    fasciaWidthIn: 36 * 12,
-    fasciaHeightIn: 6 * 12 + 6,
-    affHeightIn: 14 * 12 + 6,
+      fasciaWidthIn: 36 * 12,
+      fasciaHeightIn: 6 * 12 + 6,
+      affHeightIn: 14 * 12 + 6,
 
-    line1HeightIn: 22,
-    line2HeightIn: 9.5,
-    lineGapIn: 4.5,
-    widthMode: 'auto',
-    lockedWidthIn: 18 * 12,
-    offsetXIn: 0,
-    offsetYIn: 0,
+      line1HeightIn: 22,
+      line2HeightIn: 9.5,
+      lineGapIn: 4.5,
+      widthMode: 'auto',
+      lockedWidthIn: 18 * 12,
+      offsetXIn: 0,
+      offsetYIn: 0,
 
-    monWidthIn: 96,
-    monTotalHeightIn: 72,
-    monBaseHeightIn: 24,
-    monFaces: 'double',
-    monAddress: '10720 N. STEMMONS FWY',
+      monWidthIn: 96,
+      monTotalHeightIn: 72,
+      monBaseHeightIn: 24,
+      monFaces: 'double',
+      monAddress: '10720 N. STEMMONS FWY',
 
-    speedMph: 35,
-    mounting: 'raceway',
-    returnDepthIn: 5,
-    trimCapSize: '1',
-    aluminumGauge: '.040',
-    racewayHeightIn: 7,
-    racewayDepthIn: 5,
-    standoffIn: 0,
-    backerMarginIn: 6,
-    substrate: 'brick',
-    rearAccess: 'accessible',
-    obstruction: 'clear',
+      speedMph: 35,
+      mounting: 'raceway',
+      returnDepthIn: 5,
+      trimCapSize: '1',
+      aluminumGauge: '.040',
+      racewayHeightIn: 7,
+      racewayDepthIn: 5,
+      standoffIn: 0,
+      backerMarginIn: 6,
+      substrate: 'brick',
+      rearAccess: 'accessible',
+      obstruction: 'clear',
 
-    faceColor: '#F8FAFC',
-    pmsNote: '',
-    returnColor: '#181B20',
-    trimColor: '#181B20',
-    wallColor: '#ACA495',
-    backerColor: '#1E293B',
-    racewayColor: '#1E293B',
-    racewayMatchWall: true,
+      faceColor: '#F8FAFC',
+      pmsNote: '',
+      returnColor: '#181B20',
+      trimColor: '#181B20',
+      wallColor: '#ACA495',
+      backerColor: '#1E293B',
+      racewayColor: '#1E293B',
+      racewayMatchWall: true,
 
-    lightingView: 'day',
-    ledKelvin: '6500K',
-    primaryVoltage: 120,
-    powerStatus: 'Existing J-Box & dedicated circuit ready at sign wall',
+      lightingView: 'day',
+      ledKelvin: '6500K',
+      primaryVoltage: 120,
+      powerStatus: 'Existing J-Box & dedicated circuit ready at sign wall',
 
-    clientName: '',
-    clientCompany: '',
-    clientEmail: '',
-    clientPhone: '',
-    installAddress: '',
-    criteriaStatus: 'Need full municipal sign permit & engineering submittal',
-    notes: ''
-  };
+      clientName: '',
+      clientCompany: '',
+      clientEmail: '',
+      clientPhone: '',
+      installAddress: '',
+      criteriaStatus: 'Need full municipal sign permit & engineering submittal',
+      notes: ''
+    };
+  }
 
+  const cfg = createDefaultConfig();
   let latestEng = Cad.solveSignEngineering(cfg);
+  let draftTimer = null;
 
   const photoCanvas = document.getElementById('photo-calibrator-canvas');
-  const photoCalibrator = window.createSignPhotoCalibrator(photoCanvas);
+  const photoCalibrator = window.createSignPhotoCalibrator(photoCanvas, function () {
+    scheduleDraftSave();
+  });
+
+  // ==========================================================================
+  // COMPACT URL-SAFE PROJECT PERMALINK (#spec=...) & LOCALSTORAGE AUTO-SAVE
+  // ==========================================================================
+
+  const CODEC_MAP = [
+    ['s', 'system'],
+    ['l1', 'line1'],
+    ['l2e', 'line2Enabled'],
+    ['l2', 'line2'],
+    ['uc', 'uppercaseOnly'],
+    ['fn', 'fontId'],
+    ['tr', 'tracking'],
+    ['lm', 'logoMode'],
+    ['lw', 'logoWidthIn'],
+    ['lh', 'logoHeightIn'],
+    ['fw', 'fasciaWidthIn'],
+    ['fh', 'fasciaHeightIn'],
+    ['af', 'affHeightIn'],
+    ['h1', 'line1HeightIn'],
+    ['h2', 'line2HeightIn'],
+    ['lg', 'lineGapIn'],
+    ['wm', 'widthMode'],
+    ['kw', 'lockedWidthIn'],
+    ['ox', 'offsetXIn'],
+    ['oy', 'offsetYIn'],
+    ['mw', 'monWidthIn'],
+    ['mh', 'monTotalHeightIn'],
+    ['mb', 'monBaseHeightIn'],
+    ['mf', 'monFaces'],
+    ['ma', 'monAddress'],
+    ['sp', 'speedMph'],
+    ['mt', 'mounting'],
+    ['rd', 'returnDepthIn'],
+    ['tc', 'trimCapSize'],
+    ['ag', 'aluminumGauge'],
+    ['rh', 'racewayHeightIn'],
+    ['rw', 'racewayDepthIn'],
+    ['so', 'standoffIn'],
+    ['bp', 'backerMarginIn'],
+    ['sb', 'substrate'],
+    ['ra', 'rearAccess'],
+    ['ob', 'obstruction'],
+    ['fc', 'faceColor'],
+    ['pm', 'pmsNote'],
+    ['rc', 'returnColor'],
+    ['tm', 'trimColor'],
+    ['wc', 'wallColor'],
+    ['bc', 'backerColor'],
+    ['rm', 'racewayMatchWall'],
+    ['lv', 'lightingView'],
+    ['kv', 'ledKelvin'],
+    ['pv', 'primaryVoltage'],
+    ['ps', 'powerStatus'],
+    ['cn', 'clientName'],
+    ['cc', 'clientCompany'],
+    ['ce', 'clientEmail'],
+    ['cp', 'clientPhone'],
+    ['ia', 'installAddress'],
+    ['cs', 'criteriaStatus'],
+    ['nt', 'notes']
+  ];
+
+  function toBase64Url(str) {
+    const utf8Bytes = encodeURIComponent(str).replace(/%([0-9A-F]{2})/g, function (_, p1) {
+      return String.fromCharCode(parseInt(p1, 16));
+    });
+    return btoa(utf8Bytes).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function fromBase64Url(b64u) {
+    let b64 = String(b64u || '').replace(/-/g, '+').replace(/_/g, '/');
+    while (b64.length % 4) b64 += '=';
+    const bin = atob(b64);
+    const pct = Array.prototype.map
+      .call(bin, function (ch) {
+        return '%' + ('00' + ch.charCodeAt(0).toString(16)).slice(-2);
+      })
+      .join('');
+    return decodeURIComponent(pct);
+  }
+
+  function buildCompactSnapshot(includeDefaults) {
+    const def = createDefaultConfig();
+    const out = {};
+    CODEC_MAP.forEach(function (pair) {
+      const shortKey = pair[0];
+      const fullKey = pair[1];
+      if (includeDefaults || cfg[fullKey] !== def[fullKey]) {
+        out[shortKey] = cfg[fullKey];
+      }
+    });
+    out.cal = photoCalibrator.getCalibrationSnapshot();
+    return out;
+  }
+
+  function applyCompactSnapshot(obj) {
+    if (!obj || typeof obj !== 'object') return false;
+    const def = createDefaultConfig();
+    Object.assign(cfg, def);
+    CODEC_MAP.forEach(function (pair) {
+      const shortKey = pair[0];
+      const fullKey = pair[1];
+      if (Object.prototype.hasOwnProperty.call(obj, shortKey)) {
+        cfg[fullKey] = obj[shortKey];
+      }
+    });
+    cfg.racewayColor = cfg.backerColor;
+    if (obj.cal) {
+      photoCalibrator.applyCalibrationSnapshot(obj.cal);
+    }
+    return true;
+  }
+
+  function buildShareableProjectUrl() {
+    const token = toBase64Url(JSON.stringify(buildCompactSnapshot(false)));
+    const base = window.location.href.split('#')[0];
+    return `${base}#spec=${token}`;
+  }
+
+  function scheduleDraftSave() {
+    if (draftTimer) clearTimeout(draftTimer);
+    draftTimer = setTimeout(function () {
+      try {
+        localStorage.setItem(DRAFT_KEY, JSON.stringify(buildCompactSnapshot(true)));
+      } catch (_e) {}
+    }, 220);
+  }
+
+  function setFtInPairDom(ftId, inId, totalInches) {
+    const total = Math.max(0, Number(totalInches) || 0);
+    const ft = Math.floor(total / 12);
+    const rem = Math.round((total - ft * 12) * 10) / 10;
+    const ftEl = document.getElementById(ftId);
+    const inEl = document.getElementById(inId);
+    if (ftEl) ftEl.value = String(ft);
+    if (inEl) inEl.value = String(rem);
+  }
+
+  function hydrateDomFromConfig() {
+    document.querySelectorAll('#system-choices .choice-btn').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-system') === cfg.system);
+    });
+
+    document.getElementById('inp-line1').value = cfg.line1;
+    document.getElementById('chk-uppercase').checked = Boolean(cfg.uppercaseOnly);
+    document.getElementById('chk-line2').checked = Boolean(cfg.line2Enabled);
+    document.getElementById('inp-line2').value = cfg.line2;
+    document.getElementById('sel-font').value = cfg.fontId;
+    document.getElementById('sel-tracking').value = cfg.tracking;
+    document.getElementById('sel-logo-mode').value = cfg.logoMode;
+    document.getElementById('inp-logo-w').value = String(cfg.logoWidthIn);
+    document.getElementById('inp-logo-h').value = String(cfg.logoHeightIn);
+
+    setFtInPairDom('inp-fascia-w-ft', 'inp-fascia-w-in', cfg.fasciaWidthIn);
+    setFtInPairDom('inp-fascia-h-ft', 'inp-fascia-h-in', cfg.fasciaHeightIn);
+    setFtInPairDom('inp-aff-ft', 'inp-aff-in', cfg.affHeightIn);
+
+    document.getElementById('inp-l1-h').value = String(cfg.line1HeightIn);
+    document.getElementById('inp-l2-h').value = String(cfg.line2HeightIn);
+    document.getElementById('inp-line-gap').value = String(cfg.lineGapIn);
+    document.getElementById('sel-width-mode').value = cfg.widthMode;
+    setFtInPairDom('inp-lock-w-ft', 'inp-lock-w-in', cfg.lockedWidthIn);
+    document.getElementById('inp-offset-x').value = String(cfg.offsetXIn);
+    document.getElementById('inp-offset-y').value = String(cfg.offsetYIn);
+
+    document.getElementById('inp-mon-w').value = String(cfg.monWidthIn);
+    document.getElementById('inp-mon-h').value = String(cfg.monTotalHeightIn);
+    document.getElementById('inp-mon-base').value = String(cfg.monBaseHeightIn);
+    document.getElementById('sel-mon-faces').value = cfg.monFaces;
+    document.getElementById('inp-mon-addr').value = cfg.monAddress;
+    document.getElementById('sel-speed').value = String(cfg.speedMph);
+
+    document.getElementById('sel-mounting').value = cfg.mounting;
+    document.getElementById('sel-return-depth').value = String(cfg.returnDepthIn);
+    document.getElementById('sel-trim-size').value =
+      cfg.aluminumGauge === '.050' ? '1.0_050' : String(cfg.trimCapSize);
+    document.getElementById('inp-rw-h').value = String(cfg.racewayHeightIn);
+    document.getElementById('inp-rw-d').value = String(cfg.racewayDepthIn);
+    document.getElementById('sel-standoff').value = String(cfg.standoffIn);
+    document.getElementById('inp-backer-pad').value = String(cfg.backerMarginIn);
+    document.getElementById('sel-substrate').value = cfg.substrate;
+    document.getElementById('sel-rear-access').value = cfg.rearAccess;
+    document.getElementById('sel-obstruction').value = cfg.obstruction;
+
+    document.getElementById('inp-face-custom').value = cfg.faceColor;
+    document.getElementById('inp-pms-note').value = cfg.pmsNote;
+    document.getElementById('sel-return-col').value = cfg.returnColor;
+    document.getElementById('sel-trim-col').value = cfg.trimColor;
+    document.getElementById('inp-wall-col').value = cfg.wallColor;
+    document.getElementById('inp-backer-col').value = cfg.backerColor;
+    document.getElementById('chk-rw-match').checked = Boolean(cfg.racewayMatchWall);
+
+    document.getElementById('sel-kelvin').value = cfg.ledKelvin;
+    document.getElementById('sel-voltage').value = String(cfg.primaryVoltage);
+    document.getElementById('sel-power-status').value = cfg.powerStatus;
+
+    document.getElementById('q-name').value = cfg.clientName;
+    document.getElementById('q-company').value = cfg.clientCompany;
+    document.getElementById('q-email').value = cfg.clientEmail;
+    document.getElementById('q-phone').value = cfg.clientPhone;
+    document.getElementById('q-addr').value = cfg.installAddress;
+    document.getElementById('q-criteria').value = cfg.criteriaStatus;
+    document.getElementById('q-notes').value = cfg.notes;
+
+    const cal = photoCalibrator.getCalibrationSnapshot();
+    setFtInPairDom('inp-ref-ft', 'inp-ref-in', cal.ri || 72);
+  }
+
+  function restoreInitialState() {
+    const hash = window.location.hash || '';
+    if (hash.indexOf('#spec=') === 0) {
+      try {
+        const raw = fromBase64Url(hash.slice(6));
+        if (applyCompactSnapshot(JSON.parse(raw))) {
+          hydrateDomFromConfig();
+          return;
+        }
+      } catch (_e) {}
+    }
+    try {
+      const saved = localStorage.getItem(DRAFT_KEY);
+      if (saved && applyCompactSnapshot(JSON.parse(saved))) {
+        hydrateDomFromConfig();
+      }
+    } catch (_e) {}
+  }
 
   const swatchContainer = document.getElementById('face-swatches');
   function renderSwatches() {
@@ -175,7 +409,6 @@
       gridBtn.setAttribute('aria-pressed', cfg.showGrid ? 'true' : 'false');
     }
 
-    // Bottom 5-Cell Swiss Telemetry Strip
     document.getElementById('t-area').textContent = `${Cad.formatFtIn(
       e.overallWidthIn,
       true
@@ -208,7 +441,6 @@
       e.effectiveStrokeIn >= 1.25 || !e.isIlluminated ? 'UL OK' : 'Narrow'
     })`;
 
-    // Inline Stage Compliance Bar & Bottom Gate Cell (Zero Layout Shift!)
     const warnBox = document.getElementById('warnings-container');
     const gateCell = document.getElementById('tele-gate-cell');
     const gateVal = document.getElementById('t-gate-val');
@@ -240,14 +472,12 @@
         : `REVIEW (${e.warnings.length}) · ADVISORY`;
     }
 
-    // Lighting Mode Buttons
     const isNight = cfg.lightingView === 'night';
     document.getElementById('btn-day-mode').classList.toggle('btn-ink-active', !isNight);
     document.getElementById('btn-day-mode').setAttribute('aria-pressed', !isNight ? 'true' : 'false');
     document.getElementById('btn-night-mode').classList.toggle('btn-ink-active', isNight);
     document.getElementById('btn-night-mode').setAttribute('aria-pressed', isNight ? 'true' : 'false');
 
-    // Active View Routing
     const stageCad = document.getElementById('stage-cad-views');
     const sideCard = document.getElementById('side-drawing-card');
     const stagePhoto = document.getElementById('stage-photo-view');
@@ -285,6 +515,8 @@
       e,
       tenant
     );
+
+    scheduleDraftSave();
   }
 
   function bindDirectSvgDrag() {
@@ -524,6 +756,38 @@
     });
   }
 
+  // Shareable Permalink Button
+  const btnCopyLink = document.getElementById('btn-copy-project-link');
+  if (btnCopyLink) {
+    btnCopyLink.addEventListener('click', function () {
+      const shareUrl = buildShareableProjectUrl();
+      try {
+        window.history.replaceState(null, '', shareUrl);
+      } catch (_e) {}
+      navigator.clipboard.writeText(shareUrl).then(function () {
+        const orig = btnCopyLink.textContent;
+        btnCopyLink.textContent = 'Link Copied';
+        setTimeout(function () {
+          btnCopyLink.textContent = orig;
+        }, 1800);
+      });
+    });
+  }
+
+  // Reset Button
+  document.getElementById('btn-reset-spec').addEventListener('click', function () {
+    Object.assign(cfg, createDefaultConfig());
+    try {
+      localStorage.removeItem(DRAFT_KEY);
+      window.history.replaceState(null, '', window.location.href.split('#')[0]);
+    } catch (_e) {}
+    photoCalibrator.loadSampleArchitecturalFacade();
+    hydrateDomFromConfig();
+    document.getElementById('dispatch-panel').hidden = true;
+    document.getElementById('quote-form-msg').hidden = true;
+    updateAllViews();
+  });
+
   document.getElementById('btn-toggle-grid').addEventListener('click', function () {
     cfg.showGrid = !cfg.showGrid;
     updateAllViews();
@@ -577,17 +841,21 @@
   function syncRefRuler() {
     const refIn = readFtInPair('inp-ref-ft', 'inp-ref-in');
     photoCalibrator.setRefInches(Math.max(6, refIn));
+    scheduleDraftSave();
   }
   document.getElementById('inp-ref-ft').addEventListener('input', syncRefRuler);
   document.getElementById('inp-ref-in').addEventListener('input', syncRefRuler);
 
-  document.getElementById('btn-export-photo-png').addEventListener('click', function () {
+  function downloadPhotoProofPng() {
     const dataUrl = photoCalibrator.exportPngDataUrl();
     const a = document.createElement('a');
     a.href = dataUrl;
-    a.download = `storefront-scaled-proof-${Date.now()}.png`;
+    a.download = `${tenant.slug}-photo-scale-proof.png`;
+    document.body.appendChild(a);
     a.click();
-  });
+    document.body.removeChild(a);
+  }
+  document.getElementById('btn-export-photo-png').addEventListener('click', downloadPhotoProofPng);
 
   function downloadSubmittalSvg() {
     const svgContent = Cad.buildCompleteSubmittalSvg(cfg, latestEng, tenant);
@@ -632,10 +900,51 @@
     if (ev.target === intModal) intModal.hidden = true;
   });
 
-  function buildEstimatorPacketText() {
+  // ==========================================================================
+  // PRODUCTION PACKET BUILDER + WEBHOOK + MULTI-CHANNEL DISPATCH
+  // ==========================================================================
+
+  function buildEstimatorPacketText(shareUrl, compactForUrl) {
     const e = latestEng;
+    const liveUrl = shareUrl || buildShareableProjectUrl();
+
+    if (compactForUrl) {
+      return [
+        `${tenant.shopName.toUpperCase()} — SIGN QUOTE & CAD SUBMITTAL`,
+        `Open Interactive CAD & 11x17 Vector Drawing:`,
+        liveUrl,
+        ``,
+        `CLIENT: ${cfg.clientName || 'N/A'} (${cfg.clientCompany || 'N/A'}) | ${cfg.clientEmail || 'N/A'} | ${cfg.clientPhone || 'N/A'}`,
+        `SITE: ${cfg.installAddress || 'N/A'} (${cfg.criteriaStatus})`,
+        `SYSTEM: ${e.systemLabel}`,
+        `COPY: "${e.line1Text}" (${Cad.formatInchesOnly(e.l1H)})${
+          e.line2Text ? ` / "${e.line2Text}" (${Cad.formatInchesOnly(e.l2H)})` : ''
+        }`,
+        `ENVELOPE: ${Cad.formatFtIn(e.overallWidthIn, true)} W x ${Cad.formatFtIn(
+          e.overallHeightIn,
+          true
+        )} H (${e.signAreaSqFt.toFixed(1)} SF)`,
+        e.isMonument
+          ? `MONUMENT: Base ${Cad.formatFtIn(cfg.monBaseHeightIn)} | ${cfg.monFaces} | ${cfg.monAddress}`
+          : `FASCIA: ${Cad.formatFtIn(e.fasciaW)}x${Cad.formatFtIn(e.fasciaH)} | AFF ${Cad.formatFtIn(
+              e.affIn
+            )} (${shortRiggingLabel(e.equipmentSpec)}) | ${cfg.mounting.toUpperCase()} on ${
+              e.substrateSpec.label
+            }`,
+        e.isIlluminated
+          ? `UL 48 ELEC: ${e.kelvinSpec.label} | ${e.estWatts}W (${e.class2Drivers60W}x 60W Class 2) | ${e.primaryAmps}A @ ${e.voltage}V`
+          : `ELEC: Non-Illuminated (${cfg.returnDepthIn}" Plate)`,
+        cfg.notes ? `NOTES: ${cfg.notes}` : ''
+      ]
+        .filter(Boolean)
+        .join('\n');
+    }
+
     const lines = [
       `${tenant.shopName.toUpperCase()} — COMMERCIAL SIGN SPEC & SITE SURVEY PACKET`,
+      `===================================================================`,
+      `LIVE INTERACTIVE CAD & 11x17 VECTOR SUBMITTAL LINK (1-CLICK REOPEN):`,
+      liveUrl,
       `===================================================================`,
       `1. CLIENT & INSTALL LOCATION`,
       `• Contact: ${cfg.clientName || 'N/A'} (${cfg.clientCompany || 'N/A'})`,
@@ -692,13 +1001,27 @@
       const msg = document.getElementById('quote-form-msg');
       msg.hidden = false;
       msg.style.color = 'var(--ok-ink)';
-      msg.textContent = 'Specification summary copied to clipboard.';
+      msg.textContent = 'Full specification + live CAD link copied to clipboard.';
     });
   });
 
-  document.getElementById('quote-intake-form').addEventListener('submit', function (ev) {
+  document.getElementById('btn-copy-full-packet').addEventListener('click', function () {
+    const txt = buildEstimatorPacketText();
+    navigator.clipboard.writeText(txt).then(function () {
+      const btn = document.getElementById('btn-copy-full-packet');
+      const orig = btn.textContent;
+      btn.textContent = 'Copied ✓';
+      setTimeout(function () {
+        btn.textContent = orig;
+      }, 1600);
+    });
+  });
+
+  document.getElementById('quote-intake-form').addEventListener('submit', async function (ev) {
     ev.preventDefault();
     const msg = document.getElementById('quote-form-msg');
+    const dispatchPanel = document.getElementById('dispatch-panel');
+
     if (!cfg.clientName || !cfg.clientEmail || !cfg.installAddress) {
       msg.hidden = false;
       msg.style.color = 'var(--err-ink)';
@@ -706,20 +1029,81 @@
       return;
     }
 
-    const body = buildEstimatorPacketText();
-    const subj = `Sign Quote & Submittal Spec: ${
-      cfg.clientCompany || latestEng.line1Text
-    } (${Cad.formatFtIn(latestEng.overallWidthIn, true)} ${latestEng.systemLabel})`;
-    const mailto = `mailto:${tenant.estimatorEmail}?subject=${encodeURIComponent(
-      subj
-    )}&body=${encodeURIComponent(body)}`;
+    const shareUrl = buildShareableProjectUrl();
+    try {
+      window.history.replaceState(null, '', shareUrl);
+    } catch (_e) {}
 
+    const subj = `Sign Quote & CAD Spec: ${cfg.clientCompany || latestEng.line1Text} (${Cad.formatFtIn(
+      latestEng.overallWidthIn,
+      true
+    )} ${latestEng.systemLabel})`;
+    const compactBody = buildEstimatorPacketText(shareUrl, true);
+    const fullBody = buildEstimatorPacketText(shareUrl, false);
+
+    // Populate zero-fail multi-channel web & native compose links
+    const encTo = encodeURIComponent(tenant.estimatorEmail);
+    const encSub = encodeURIComponent(subj);
+    const encCompact = encodeURIComponent(compactBody);
+
+    document.getElementById(
+      'lnk-dispatch-gmail'
+    ).href = `https://mail.google.com/mail/?view=cm&fs=1&to=${encTo}&su=${encSub}&body=${encCompact}`;
+    document.getElementById(
+      'lnk-dispatch-outlook'
+    ).href = `https://outlook.office.com/mail/deeplink/compose?to=${encTo}&subject=${encSub}&body=${encCompact}`;
+    document.getElementById(
+      'lnk-dispatch-mailto'
+    ).href = `mailto:${tenant.estimatorEmail}?subject=${encSub}&body=${encCompact}`;
+
+    if (document.getElementById('chk-auto-download').checked) {
+      downloadSubmittalSvg();
+      if (photoCalibrator.state && photoCalibrator.state.isCustomUserPhoto) {
+        setTimeout(downloadPhotoProofPng, 350);
+      }
+    }
+
+    // Optional Direct HTTPS Webhook POST when configured for live production domain
+    if (tenant.intakeEndpoint) {
+      try {
+        msg.hidden = false;
+        msg.style.color = 'var(--crouwel)';
+        msg.textContent = 'Transmitting submittal packet to estimating server...';
+        const res = await fetch(tenant.intakeEndpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            shop: tenant.slug,
+            subject: subj,
+            liveCadUrl: shareUrl,
+            client: {
+              name: cfg.clientName,
+              company: cfg.clientCompany,
+              email: cfg.clientEmail,
+              phone: cfg.clientPhone,
+              address: cfg.installAddress
+            },
+            summaryText: fullBody,
+            submittalSvg: Cad.buildCompleteSubmittalSvg(cfg, latestEng, tenant)
+          })
+        });
+        if (res.ok) {
+          msg.style.color = 'var(--ok-ink)';
+          msg.textContent = `Submittal delivered directly to ${tenant.shopName} (${tenant.estimatorEmail})!`;
+          dispatchPanel.hidden = false;
+          return;
+        }
+      } catch (_err) {}
+    }
+
+    dispatchPanel.hidden = false;
     msg.hidden = false;
     msg.style.color = 'var(--ok-ink)';
-    msg.textContent = `Opening email to ${tenant.estimatorEmail}... (Attach your downloaded .SVG or PDF Submittal Sheet!)`;
-    window.location.href = mailto;
+    msg.textContent =
+      '11"×17" Vector .SVG & Live CAD Re-Open Link prepared — click your email channel below to send.';
   });
 
   bindInputs();
+  restoreInitialState();
   updateAllViews();
 })();
